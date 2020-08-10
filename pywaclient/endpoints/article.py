@@ -20,7 +20,7 @@ class Article(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'article/%s'
+        self.path = 'article/{0}'
 
     def get(self, identifier: str, **kwargs) -> Dict:
         """Get the metadata of a specific article.

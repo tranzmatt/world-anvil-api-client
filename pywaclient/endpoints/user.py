@@ -22,9 +22,9 @@ class User(Endpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
         self.auth_user_path = 'user'
-        self.path = 'user/%s'
-        self.path_manuscripts = 'user/%s/manuscripts'
-        self.path_worlds = 'user/%s/worlds'
+        self.path = 'user/{0}'
+        self.path_manuscripts = 'user/{0}/manuscripts'
+        self.path_worlds = 'user/{0}/worlds'
         self.authenticated_user_id = self.get()['id']
 
     def get(self, identifier: Union[str, None] = None) -> Dict[str, Any]:
@@ -42,7 +42,16 @@ class User(Endpoint):
         :param identifier: Identifier of a specific user or None.
         :return: List of minimalist manuscript metadata.
         """
-        return self._request(self.path_manuscripts.format(self.authenticated_user_id if identifier is None else identifier))['manuscripts']
+        identifier = self.authenticated_user_id if identifier is None else identifier
+        path = self.path_manuscripts.format(identifier)
+        manuscripts = self._request(path)
+        if 'manuscripts' in manuscripts:
+            return manuscripts['manuscripts']
+        else:
+            return [{
+                'status': manuscripts['status'],
+                'error': f'No manuscripts found for request: {path}.'
+            }]
 
     def worlds(self, identifier: Union[str, None] = None) -> List[Dict[str, Any]]:
         """Get a list of all the worlds of the authorized user or the user by id.
@@ -50,4 +59,10 @@ class User(Endpoint):
         :param identifier: Identifier of a specific user or None.
         :return: List of minimalist worlds metadata.
         """
-        return self._request(self.path_manuscripts.format(self.authenticated_user_id if identifier is None else identifier))['worlds']
+        identifier = self.authenticated_user_id if identifier is None else identifier
+        path = self.path_worlds.format(identifier)
+        worlds_collection = self._request(path)
+        if 'worlds' in worlds_collection:
+            return worlds_collection['worlds']
+        else:
+            return worlds_collection

@@ -21,10 +21,10 @@ class World(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'world/%s'
-        self.path_articles = 'world/%s/articles'
-        self.path_blocks = 'world/%s/blocks'
-        self.path_images = 'world/%s/images'
+        self.path = 'world/{0}'
+        self.path_articles = 'world/{0}/articles'
+        self.path_blocks = 'world/{0}/blocks'
+        self.path_images = 'world/{0}/images'
 
     def get(self, identifier: str) -> Dict:
         """Get the metadata of a specific world.

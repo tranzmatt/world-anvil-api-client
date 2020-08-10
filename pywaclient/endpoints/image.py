@@ -22,7 +22,7 @@ class Image(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'image/%s'
+        self.path = 'image/{0}'
 
     def get(self, identifier: str) -> Dict[str, Any]:
         """Get the metadata for a specific image.

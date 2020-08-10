@@ -21,7 +21,7 @@ class Block(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'block/%s'
+        self.path = 'block/{0}'
 
     def get(self, identifier: str) -> Dict[str, Any]:
         """Get a specific block by id.

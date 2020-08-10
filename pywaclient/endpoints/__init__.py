@@ -13,6 +13,7 @@
 #    limitations under the License.
 
 import requests
+import logging
 import json
 from typing import Dict, Any, Iterable
 
@@ -23,11 +24,15 @@ class Endpoint:
         self.client = client
 
     def _request(self, path: str, **kwargs) -> Dict[str, Any]:
+        logging.debug(f'Requesting {self.client.base_url + path} with headers {self.client.headers} and {kwargs}')
         response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
         if response.ok:
             return json.loads(response.text)
         else:
-            raise Exception()
+            return {
+                'status': response.status_code,
+                'error': response.reason
+            }
 
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50

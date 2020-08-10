@@ -20,9 +20,9 @@ class Manuscript(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'manuscript/%s'
-        self.path_version = 'manuscript/version/%s'
-        self.path_version_export = 'manuscript/version/%s/export'
+        self.path = 'manuscript/{0}'
+        self.path_version = 'manuscript/version/{0}'
+        self.path_version_export = 'manuscript/version/{0}/export'
 
     def get(self, identifier: str) -> Dict[str, Any]:
         """Get a manuscript by id.
