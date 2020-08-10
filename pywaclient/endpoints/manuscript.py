@@ -13,9 +13,7 @@
 #    limitations under the License.
 
 from typing import Dict, List, Any
-
-from src.pywaclient.api import AragornApiClient
-from src.pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import Endpoint
 
 
 class Manuscript(Endpoint):

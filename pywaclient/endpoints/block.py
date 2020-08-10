@@ -14,31 +14,19 @@
 
 from typing import Dict, Any
 
-import requests
-
-from src.pywaclient.api import AragornApiClient
-from src.pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import Endpoint
 
 
-class Image(Endpoint):
+class Block(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'image/%s'
+        self.path = 'block/%s'
 
     def get(self, identifier: str) -> Dict[str, Any]:
-        """Get the metadata for a specific image.
+        """Get a specific block by id.
 
-        :param identifier: Identifier of the image.
-        :return: Image metadata.
+        :param identifier: Identifier of the block.
+        :return: Block metadata.
         """
         return self._request(self.path.format(identifier))
-
-    def get_binary(self, identifier: str) -> bytes:
-        """Get the image binary by identifier
-
-        :param identifier: Identifier of the image.
-        :return: Image binary data.
-        """
-        metadata = self._request(self.path.format(identifier))
-        return requests.get(metadata['url']).content

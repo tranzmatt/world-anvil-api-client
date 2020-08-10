@@ -14,8 +14,7 @@
 
 from typing import Dict, Union, Any, List
 
-from src.pywaclient.api import AragornApiClient
-from src.pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import Endpoint
 
 
 class User(Endpoint):

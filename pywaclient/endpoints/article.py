@@ -12,22 +12,23 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from typing import Dict, Any
-
-from src.pywaclient.api import AragornApiClient
-from src.pywaclient.endpoints import Endpoint
+from typing import Dict
+from pywaclient.endpoints import Endpoint
 
 
-class Block(Endpoint):
+class Article(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'block/%s'
+        self.path = 'article/%s'
 
-    def get(self, identifier: str) -> Dict[str, Any]:
-        """Get a specific block by id.
+    def get(self, identifier: str, **kwargs) -> Dict:
+        """Get the metadata of a specific article.
 
-        :param identifier: Identifier of the block.
-        :return: Block metadata.
+        :param identifier: The identifier of the article.
+        :keyword load_all_properties: Set to true to retrieve even empty fields. Use only for development.
+        :return: article metadata
         """
-        return self._request(self.path.format(identifier))
+        for key in kwargs:
+            assert key == 'load_all_properties'
+        return self._request(self.path.format(identifier), **kwargs)

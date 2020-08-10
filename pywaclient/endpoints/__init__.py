@@ -16,12 +16,10 @@ import requests
 import json
 from typing import Dict, Any, Iterable
 
-from src.pywaclient.api import AragornApiClient
-
 
 class Endpoint:
 
-    def __init__(self, client: AragornApiClient):
+    def __init__(self, client: 'AragornApiClient'):
         self.client = client
 
     def _request(self, path: str, **kwargs) -> Dict[str, Any]:

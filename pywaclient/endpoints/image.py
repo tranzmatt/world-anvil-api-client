@@ -12,25 +12,31 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from typing import Dict
+from typing import Dict, Any
 
-from src.pywaclient.api import AragornApiClient
-from src.pywaclient.endpoints import Endpoint
+import requests
+from pywaclient.endpoints import Endpoint
 
 
-class Article(Endpoint):
+class Image(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'article/%s'
+        self.path = 'image/%s'
 
-    def get(self, identifier: str, **kwargs) -> Dict:
-        """Get the metadata of a specific article.
+    def get(self, identifier: str) -> Dict[str, Any]:
+        """Get the metadata for a specific image.
 
-        :param identifier: The identifier of the article.
-        :keyword load_all_properties: Set to true to retrieve even empty fields. Use only for development.
-        :return: article metadata
+        :param identifier: Identifier of the image.
+        :return: Image metadata.
         """
-        for key in kwargs:
-            assert key == 'load_all_properties'
-        return self._request(self.path.format(identifier), **kwargs)
+        return self._request(self.path.format(identifier))
+
+    def get_binary(self, identifier: str) -> bytes:
+        """Get the image binary by identifier
+
+        :param identifier: Identifier of the image.
+        :return: Image binary data.
+        """
+        metadata = self._request(self.path.format(identifier))
+        return requests.get(metadata['url']).content

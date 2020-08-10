@@ -12,12 +12,12 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from src.pywaclient.endpoints.article import Article
-from src.pywaclient.endpoints.block import Block
-from src.pywaclient.endpoints import Image
-from src.pywaclient.endpoints import Manuscript
-from src.pywaclient.endpoints.user import User
-from src.pywaclient.endpoints.world import World
+from pywaclient.endpoints.article import Article
+from pywaclient.endpoints.block import Block
+from pywaclient.endpoints.image import Image
+from pywaclient.endpoints.manuscript import Manuscript
+from pywaclient.endpoints.user import User
+from pywaclient.endpoints.world import World
 
 
 class AragornApiClient:
