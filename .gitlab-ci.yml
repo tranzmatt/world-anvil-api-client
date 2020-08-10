@@ -2,9 +2,6 @@ build-package:
   stage: deploy
   image: python:3.7
   script:
-    - echo $TWINE_USERNAME
-    - echo $TWINE_PASSWORD
-    - echo $TWINE_REPOSITORY_URL
     - pip install twine
     - python setup.py bdist_wheel
     - python -m twine upload -u $TWINE_USERNAME -p $TWINE_PASSWORD --repository-url $TWINE_REPOSITORY_URL --non-interactive dist/*
