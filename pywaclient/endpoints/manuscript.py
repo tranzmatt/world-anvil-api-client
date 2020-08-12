@@ -65,7 +65,7 @@ class Manuscript(Endpoint):
         :param identifier: Identifier of the manuscript.
         :return: Parts of the active manuscript version with content.
         """
-        return self.export_version(self.get_active_version(identifier)['id'])['parts']
+        return self.export_version(self.get_active_version(identifier)['id'])
 
     def export_version(self, identifier: str) -> Dict[str, Any]:
         """Export the content of a specific manuscript version.

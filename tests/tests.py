@@ -17,6 +17,7 @@ import logging
 import os
 import sys
 from collections import Iterable
+from typing import Dict
 
 from pywaclient import AragornApiClient
 
@@ -51,6 +52,11 @@ class TestEndpoints(unittest.TestCase):
         images = self.client.world.images(self.client.user.worlds()[0]['id'])
         byte_stream = self.client.image.get_binary(next(images)['id'])
         self.assertTrue(isinstance(byte_stream, Iterable))
+
+    def testManuscriptEndpointExport(self):
+        manuscript = self.client.user.manuscripts(self.client.user.authenticated_user_id)[0]
+        manuscript_export = self.client.manuscript.export(manuscript['id'])
+        self.assertTrue(isinstance(manuscript_export, Dict))
 
 
 if __name__ == '__main__':
