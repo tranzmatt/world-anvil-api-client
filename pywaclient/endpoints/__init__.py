@@ -37,10 +37,24 @@ class Endpoint:
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
-        items = self._request(path, **kwargs)[collection_tag]
-        while len(items) > 0:
-            for item in items:
-                yield item
-            offset += 1
-            kwargs['offset'] = offset * limit
-            items = self._request(path, **kwargs)[collection_tag]
+
+        result = self._request(path, **kwargs)
+        if collection_tag in result:
+            items = result[collection_tag]
+            while len(items) > 0:
+                for item in items:
+                    yield item
+                offset += 1
+                kwargs['offset'] = offset * limit
+
+                result = self._request(path, **kwargs)
+                if collection_tag not in result:
+                    return
+                items = result[collection_tag]
+
+    @staticmethod
+    def _download_binary(url: str, **kwargs) -> Iterable[bytes]:
+        with requests.get(url, stream=True) as r:
+            r.raise_for_status()
+            for chunk in r.iter_content(chunk_size=kwargs['chunk_size'] if 'chunk_size' in kwargs else 8192):
+                yield chunk

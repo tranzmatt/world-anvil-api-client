@@ -12,9 +12,8 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from typing import Dict, Any
+from typing import Dict, Any, Iterable
 
-import requests
 from pywaclient.endpoints import Endpoint
 
 
@@ -32,11 +31,11 @@ class Image(Endpoint):
         """
         return self._request(self.path.format(identifier))
 
-    def get_binary(self, identifier: str) -> bytes:
+    def get_binary(self, identifier: str) -> Iterable[bytes]:
         """Get the image binary by identifier
 
         :param identifier: Identifier of the image.
-        :return: Image binary data.
+        :return: Iterable of image binary chunks.
         """
         metadata = self._request(self.path.format(identifier))
-        return requests.get(metadata['url']).content
+        return Endpoint._download_binary(metadata['url'])
