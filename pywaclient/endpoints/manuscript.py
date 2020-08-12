@@ -38,7 +38,7 @@ class Manuscript(Endpoint):
         :param identifier: Identifier of the manuscript.
         :return: Manuscript version metadata.
         """
-        return self.get(identifier)['active_version']
+        return self.get(identifier)['active_version'][0]
 
     def get_versions(self, identifier: str) -> List[Dict[str, str]]:
         """Get the versions of a specific manuscript.
