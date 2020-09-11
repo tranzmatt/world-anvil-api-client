@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-
+import json
 import unittest
 import logging
 import os
@@ -34,6 +34,7 @@ class TestEndpoints(unittest.TestCase):
             authentication_token=os.environ.get('WA_AUTH_TOKEN'),
             version='0.1.0'
         )
+        self.maxDiff = None
 
     def testAuthenticatedUser(self):
         self.assertEqual('42eb1d6a-021b-49b4-bbbb-f7ddf6b135a4', self.client.user.authenticated_user_id)
@@ -57,6 +58,11 @@ class TestEndpoints(unittest.TestCase):
         manuscript = self.client.user.manuscripts(self.client.user.authenticated_user_id)[0]
         manuscript_export = self.client.manuscript.export(manuscript['id'])
         self.assertTrue(isinstance(manuscript_export, Dict))
+
+    def testArticleEndpointGet(self):
+        article = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c', load_all_properties="true")
+        article2 = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c')
+        self.assertEqual(article, article2)
 
 
 if __name__ == '__main__':
