@@ -13,13 +13,12 @@
 #    limitations under the License.
 from typing import Dict, Any
 
-from pywaclient import AragornApiClient
 from pywaclient.models.entity import Entity
 
 
 class Article(Entity):
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         super().__init__(client, metadata)
         self._full_render = self._metadata['full_render']
         del self._metadata['full_render']

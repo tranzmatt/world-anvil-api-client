@@ -15,13 +15,12 @@ from typing import Optional, Dict, Iterable
 
 from models.article import Article
 from models.block import Block
-from pywaclient import AragornApiClient
 from pywaclient.models.entity import Entity
 
 
 class World(Entity):
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, str]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, str]):
         super().__init__(client, metadata)
 
     @property

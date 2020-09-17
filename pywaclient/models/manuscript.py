@@ -14,13 +14,12 @@
 from typing import Dict, Any
 
 from models.user import User
-from pywaclient import AragornApiClient
 from pywaclient.models.entity import Entity
 
 
 class ManuscriptVersion(Entity):
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         super().__init__(client, metadata)
 
     @property
@@ -35,7 +34,7 @@ class ManuscriptVersion(Entity):
 
 class ManuscriptExport(Entity):
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         """
 
         :param client:
@@ -59,10 +58,10 @@ class ManuscriptExport(Entity):
 class Manuscript(Entity):
 
     @classmethod
-    def from_id(cls, client: AragornApiClient, identifier: str):
-        return Manuscript(client,client.manuscript.get(identifier))
+    def from_id(cls, client: 'AragornApiClient', identifier: str):
+        return Manuscript(client, client.manuscript.get(identifier))
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         """
 
         :param client:

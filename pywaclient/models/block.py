@@ -12,14 +12,12 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 from typing import Dict, Any
-
-from pywaclient import AragornApiClient
 from pywaclient.models.entity import Entity
 
 
 class Block(Entity):
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         super().__init__(client, metadata)
 
     @property

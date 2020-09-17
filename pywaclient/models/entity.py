@@ -15,12 +15,10 @@
 import json
 from typing import Dict, Any
 
-from pywaclient import AragornApiClient
-
 
 class Entity:
 
-    def __init__(self, client: AragornApiClient, metadata: Dict[str, Any]):
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         self._client = client
         self._metadata = metadata
 

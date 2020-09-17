@@ -11,17 +11,16 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Optional, List, Iterable
+from typing import Optional, Iterable
 
 from models.manuscript import Manuscript
 from models.world import World
-from pywaclient import AragornApiClient
 from pywaclient.models.entity import Entity
 
 
 class User(Entity):
 
-    def __init__(self, client: AragornApiClient, identifier: Optional[str] = None):
+    def __init__(self, client: 'AragornApiClient', identifier: Optional[str] = None):
         metadata = client.user.get(identifier)
         super().__init__(client, metadata)
 
