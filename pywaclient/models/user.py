@@ -13,8 +13,8 @@
 #    limitations under the License.
 from typing import Optional, Iterable
 
-from models.manuscript import Manuscript
-from models.world import World
+from pywaclient.models.manuscript import Manuscript
+from pywaclient.models.world import World
 from pywaclient.models.entity import Entity
 
 

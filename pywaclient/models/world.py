@@ -13,8 +13,8 @@
 #    limitations under the License.
 from typing import Optional, Dict, Iterable
 
-from models.article import Article
-from models.block import Block
+from pywaclient.models.article import Article
+from pywaclient.models.block import Block
 from pywaclient.models.entity import Entity
 
 

@@ -11,15 +11,14 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-import json
-import unittest
 import logging
 import os
 import sys
+import unittest
 from collections import Iterable
 from typing import Dict
 
-from pywaclient import AragornApiClient
+from pywaclient.api import AragornApiClient
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
 

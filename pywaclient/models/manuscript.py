@@ -13,7 +13,7 @@
 #    limitations under the License.
 from typing import Dict, Any
 
-from models.user import User
+from pywaclient.models.user import User
 from pywaclient.models.entity import Entity
 
 
