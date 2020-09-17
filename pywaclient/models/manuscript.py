@@ -12,8 +12,6 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 from typing import Dict, Any
-
-from pywaclient.models.user import User
 from pywaclient.models.entity import Entity
 
 
@@ -86,7 +84,7 @@ class Manuscript(Entity):
         return self._metadata['status']
 
     @property
-    def author(self) -> User:
+    def author(self) -> 'User':
         """The author of this manuscript.
 
         :return: User

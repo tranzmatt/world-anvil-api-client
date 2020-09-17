@@ -11,7 +11,6 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-
 from pywaclient.endpoints.article import Article
 from pywaclient.endpoints.block import Block
 from pywaclient.endpoints.image import Image
