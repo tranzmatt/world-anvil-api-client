@@ -13,12 +13,14 @@
 #    limitations under the License.
 
 from typing import Dict
+
+from pywaclient import AragornApiClient
 from pywaclient.endpoints import Endpoint
 
 
 class Article(Endpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: AragornApiClient):
         super().__init__(client)
         self.path = 'article/{0}'
 

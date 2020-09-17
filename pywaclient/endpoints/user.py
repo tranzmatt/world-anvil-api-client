@@ -12,8 +12,9 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from typing import Dict, Union, Any, List
+from typing import Dict, Union, Any, List, Optional
 
+from pywaclient import AragornApiClient
 from pywaclient.endpoints import Endpoint
 
 
@@ -53,7 +54,7 @@ class User(Endpoint):
                 'error': f'No manuscripts found for request: {path}.'
             }]
 
-    def worlds(self, identifier: Union[str, None] = None) -> List[Dict[str, Any]]:
+    def worlds(self, identifier: Union[str, None] = None) -> Optional[List[Dict[str, Any]]]:
         """Get a list of all the worlds of the authorized user or the user by id.
 
         :param identifier: Identifier of a specific user or None.
@@ -65,4 +66,4 @@ class User(Endpoint):
         if 'worlds' in worlds_collection:
             return worlds_collection['worlds']
         else:
-            return worlds_collection
+            return None
