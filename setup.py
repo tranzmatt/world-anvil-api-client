@@ -12,7 +12,7 @@ with open('README.md', 'r') as fp:
         long_description=fp.read(),
         long_description_content_type="text/markdown",
         url="https://gitlab.com/SoulLink/world-anvil-api-client",
-        packages=['pywaclient', 'pywaclient.endpoints'],
+        packages=['pywaclient', 'pywaclient.endpoints', 'pywaclient.models'],
         install_requires=['requests'],
         license='Apache 2.0',
         classifiers=[
