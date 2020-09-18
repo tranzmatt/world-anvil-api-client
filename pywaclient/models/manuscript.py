@@ -64,6 +64,7 @@ class Manuscript(Entity):
 
         :param client:
         :param metadata:
+        .:param author:
         """
         super().__init__(client, metadata)
 
@@ -89,7 +90,7 @@ class Manuscript(Entity):
 
         :return: User
         """
-        return User(self._client, self._client.user.get(self._metadata['author']['id']))
+        return User(self._client, self._metadata['author']['id'])
 
     @property
     def active_version(self) -> ManuscriptVersion:
@@ -107,3 +108,5 @@ class Manuscript(Entity):
         """
         return ManuscriptExport(self._client, self._client.manuscript.export(self.id))
 
+
+from pywaclient.models.user import User

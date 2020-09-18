@@ -13,9 +13,9 @@
 #    limitations under the License.
 from typing import Optional, Iterable
 
+from pywaclient.models.entity import Entity
 from pywaclient.models.manuscript import Manuscript
 from pywaclient.models.world import World
-from pywaclient.models.entity import Entity
 
 
 class User(Entity):

@@ -20,8 +20,11 @@ class Article(Entity):
 
     def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         super().__init__(client, metadata)
-        self._full_render = self._metadata['full_render']
-        del self._metadata['full_render']
+        if 'full_render' in self._metadata:
+            self._full_render = self._metadata['full_render']
+            del self._metadata['full_render']
+        else:
+            self._full_render = ""
 
     @property
     def title(self) -> str:
