@@ -42,7 +42,7 @@ class TestEndpoints(unittest.TestCase):
         self.assertEqual('8f312eff-fdcc-49d1-9626-a98af28ada54', self.client.user.worlds()[0]['id'])
 
     def testUserEndpointManuscripts(self):
-        self.assertEqual('09ecd340-4cf4-4940-85d9-99648d221c29', self.client.user.manuscripts()[0]['id'])
+        self.assertEqual('6c63f740-5a47-455d-b51f-8750008c84e4', self.client.user.manuscripts()[0]['id'])
 
     def testWorldEndpointArticles(self):
         articles = self.client.world.articles(self.client.user.worlds()[0]['id'])

@@ -17,7 +17,7 @@ from typing import Dict, Any, Iterable
 from pywaclient.endpoints import Endpoint
 
 
-class World(Endpoint):
+class WorldEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)

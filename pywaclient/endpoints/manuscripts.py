@@ -15,7 +15,7 @@ from typing import Dict, List, Any
 from pywaclient.endpoints import Endpoint
 
 
-class Manuscript(Endpoint):
+class ManuscriptEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)

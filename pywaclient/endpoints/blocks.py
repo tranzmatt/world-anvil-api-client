@@ -11,29 +11,20 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, Iterable
+from typing import Dict, Any
 from pywaclient.endpoints import Endpoint
 
 
-class Image(Endpoint):
+class BlockEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'image/{0}'
+        self.path = 'block/{0}'
 
     def get(self, identifier: str) -> Dict[str, Any]:
-        """Get the metadata for a specific image.
+        """Get a specific block by id.
 
-        :param identifier: Identifier of the image.
-        :return: Image metadata.
+        :param identifier: Identifier of the block.
+        :return: Block metadata.
         """
         return self._request(self.path.format(identifier))
-
-    def get_binary(self, identifier: str) -> Iterable[bytes]:
-        """Get the image binary by identifier
-
-        :param identifier: Identifier of the image.
-        :return: Iterable of image binary chunks.
-        """
-        metadata = self._request(self.path.format(identifier))
-        return Endpoint._download_binary(metadata['url'])

@@ -11,12 +11,12 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from pywaclient.endpoints.article import Article
-from pywaclient.endpoints.block import Block
-from pywaclient.endpoints.image import Image
-from pywaclient.endpoints.manuscript import Manuscript
-from pywaclient.endpoints.user import User
-from pywaclient.endpoints.world import World
+from pywaclient.endpoints.articles import ArticleEndpoint
+from pywaclient.endpoints.blocks import BlockEndpoint
+from pywaclient.endpoints.images import ImageEndpoint
+from pywaclient.endpoints.manuscripts import ManuscriptEndpoint
+from pywaclient.endpoints.users import UserEndpoint
+from pywaclient.endpoints.worlds import WorldEndpoint
 
 
 class AragornApiClient:
@@ -35,9 +35,9 @@ class AragornApiClient:
             'User-Agent': f'{name} ({url}, {version})'
         }
         self.base_url = 'https://www.worldanvil.com/api/aragorn/'
-        self.block = Block(self)
-        self.article = Article(self)
-        self.image = Image(self)
-        self.manuscript = Manuscript(self)
-        self.user = User(self)
-        self.world = World(self)
+        self.block = BlockEndpoint(self)
+        self.article = ArticleEndpoint(self)
+        self.image = ImageEndpoint(self)
+        self.manuscript = ManuscriptEndpoint(self)
+        self.user = UserEndpoint(self)
+        self.world = WorldEndpoint(self)
