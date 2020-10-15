@@ -90,6 +90,8 @@ class Manuscript(Entity):
 
         :return: User
         """
+        # this import is here because of circular imports.
+        from pywaclient.models.user import User
         return User(self._client, self._metadata['author']['id'])
 
     @property
@@ -107,6 +109,3 @@ class Manuscript(Entity):
         :return: ManuscriptExport
         """
         return ManuscriptExport(self._client, self._client.manuscript.export(self.id))
-
-
-from pywaclient.models.user import User

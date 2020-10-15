@@ -19,6 +19,7 @@ from collections import Iterable
 from typing import Dict
 
 from pywaclient.api import AragornApiClient
+from pywaclient.models.user import User
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
 
@@ -34,6 +35,7 @@ class TestEndpoints(unittest.TestCase):
             version='0.1.0'
         )
         self.maxDiff = None
+        self.user = User(self.client)
 
     def testAuthenticatedUser(self):
         self.assertEqual('42eb1d6a-021b-49b4-bbbb-f7ddf6b135a4', self.client.user.authenticated_user_id)
@@ -62,6 +64,11 @@ class TestEndpoints(unittest.TestCase):
         article = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c', load_all_properties="true")
         article2 = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c')
         self.assertEqual(article, article2)
+
+    def testManuscript(self):
+        manuscript = [x for x in self.user.manuscripts()][0]
+        user = manuscript.author
+        self.assertEqual(user.id, self.user.id)
 
 
 if __name__ == '__main__':
