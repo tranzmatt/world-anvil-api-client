@@ -70,6 +70,11 @@ class TestEndpoints(unittest.TestCase):
         user = manuscript.author
         self.assertEqual(user.id, self.user.id)
 
+    def testArticle(self):
+        world = [x for x in self.user.worlds()][0]
+        article = [x for x in world.articles()][0]
+        self.assertTrue(article.full_render != '')
+
 
 if __name__ == '__main__':
     unittest.main()

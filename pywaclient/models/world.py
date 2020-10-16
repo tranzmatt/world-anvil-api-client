@@ -41,8 +41,10 @@ class World(Entity):
 
     def articles(self) -> Iterable[Article]:
         for article in self._client.world.articles(self.id):
+            article = self._client.article.get(article['id'])
             yield Article(self._client, article)
 
     def blocks(self) -> Iterable[Block]:
         for block in self._client.world.blocks(self.id):
+            block = self._client.block.get(block['id'])
             yield Block(self._client, block)
