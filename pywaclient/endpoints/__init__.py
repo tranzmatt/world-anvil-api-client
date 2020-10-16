@@ -14,7 +14,7 @@
 import requests
 import logging
 import json
-from typing import Dict, Any, Iterable
+from typing import Dict, Any, Iterable, Optional
 
 
 class Endpoint:
@@ -22,16 +22,25 @@ class Endpoint:
     def __init__(self, client: 'AragornApiClient'):
         self.client = client
 
-    def _request(self, path: str, **kwargs) -> Dict[str, Any]:
+    def _request(self, path: str, **kwargs) -> Optional[Dict[str, Any]]:
+        if 'return_error' in kwargs:
+            return_error = kwargs['return_error']
+            del kwargs['return_error']
+        else:
+            return_error = False
+
         logging.debug(f'Requesting {self.client.base_url + path} with headers {self.client.headers} and {kwargs}')
         response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
         if response.ok:
             return json.loads(response.text)
         else:
-            return {
-                'status': response.status_code,
-                'error': response.reason
-            }
+            if return_error:
+                return {
+                    'status': response.status_code,
+                    'error': response.reason
+                }
+            else:
+                return None
 
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50

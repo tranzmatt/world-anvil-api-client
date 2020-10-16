@@ -28,6 +28,6 @@ class ArticleEndpoint(Endpoint):
         :keyword load_all_properties: Set to true to retrieve even empty fields. Use only for development.
         :return: article metadata
         """
-        for key in kwargs:
-            assert key == 'load_all_properties'
+        if 'load_all_properties' not in kwargs:
+            kwargs['load_all_properties'] = False
         return self._request(self.path.format(identifier), **kwargs)
