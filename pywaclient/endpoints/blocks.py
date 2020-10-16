@@ -21,10 +21,10 @@ class BlockEndpoint(Endpoint):
         super().__init__(client)
         self.path = 'block/{0}'
 
-    def get(self, identifier: str) -> Dict[str, Any]:
+    def get(self, identifier: str, **kwargs) -> Dict[str, Any]:
         """Get a specific block by id.
 
         :param identifier: Identifier of the block.
         :return: Block metadata.
         """
-        return self._request(self.path.format(identifier))
+        return self._request(self.path.format(identifier), **kwargs)
