@@ -34,7 +34,7 @@ class UserEndpoint(Endpoint):
         """
         return self._request(self.auth_user_path if identifier is None else self.path.format(identifier))
 
-    def manuscripts(self, identifier: Union[str, None] = None) -> List[Dict[str, Any]]:
+    def manuscripts(self, identifier: Union[str, None] = None, **kwargs) -> Optional[List[Dict[str, Any]]]:
         """Get a list of all the manuscripts of the authorized user or the user by id.
 
         :param identifier: Identifier of a specific user or None.
@@ -42,14 +42,11 @@ class UserEndpoint(Endpoint):
         """
         identifier = self.authenticated_user_id if identifier is None else identifier
         path = self.path_manuscripts.format(identifier)
-        manuscripts = self._request(path)
-        if 'manuscripts' in manuscripts:
+        manuscripts = self._request(path, **kwargs)
+        if manuscripts is not None and 'manuscripts' in manuscripts:
             return manuscripts['manuscripts']
         else:
-            return [{
-                'status': manuscripts['status'],
-                'error': f'No manuscripts found for request: {path}.'
-            }]
+            return None
 
     def worlds(self, identifier: Union[str, None] = None) -> Optional[List[Dict[str, Any]]]:
         """Get a list of all the worlds of the authorized user or the user by id.

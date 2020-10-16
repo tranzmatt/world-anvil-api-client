@@ -36,8 +36,9 @@ class User(Entity):
 
     def manuscripts(self) -> Iterable[Manuscript]:
         result = self._client.user.manuscripts(self.id)
-        for manuscript in result:
-            manuscript = self._client.manuscript.get(manuscript['id'])
-            yield Manuscript(self._client, manuscript)
+        if result:
+            for manuscript in result:
+                manuscript = self._client.manuscript.get(manuscript['id'])
+                yield Manuscript(self._client, manuscript)
 
 
