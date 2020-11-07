@@ -28,10 +28,14 @@ class User(Entity):
     def username(self) -> str:
         return self._metadata['username']
 
+    def world(self, identifier: str) -> World:
+        return World(self._client, self._client.world.get(identifier))
+
     def worlds(self) -> Iterable[World]:
         result = self._client.user.worlds(self.id)
         if result:
             for world in result:
+                world = self._client.world.world.get(world['id'])
                 yield World(self._client, world)
 
     def manuscripts(self) -> Iterable[Manuscript]:
