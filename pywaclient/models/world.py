@@ -29,6 +29,11 @@ class World(Entity):
         return self._metadata['name']
 
     @property
+    def url(self) -> str:
+        """Absolute url to the worlds homepage."""
+        return self._metadata['url']
+
+    @property
     def display_css(self) -> Optional[str]:
         """Property to get the world CSS if present.
 
