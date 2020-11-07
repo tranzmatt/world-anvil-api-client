@@ -55,7 +55,11 @@ class Article(Entity):
     @property
     def tags(self) -> List[str]:
         """A list of all the tags on this article."""
-        return self._metadata['tags'].split(',')
+        tags = self._metadata['tags']
+        if tags is None:
+            return list()
+        else:
+            return tags.split(',')
 
     @property
     def category(self) -> str:
