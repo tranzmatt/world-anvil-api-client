@@ -48,6 +48,11 @@ class Article(Entity):
         return self._metadata['state']
 
     @property
+    def wordcount(self) -> int:
+        """Wordcount within the article."""
+        return self._metadata['wordcount']
+
+    @property
     def url(self) -> str:
         """Absolute url of the article."""
         return self._metadata['url']
