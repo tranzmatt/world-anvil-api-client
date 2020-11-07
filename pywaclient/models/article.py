@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, List
 
 from pywaclient.models.entity import Entity
 
@@ -29,6 +29,33 @@ class Article(Entity):
     @property
     def title(self) -> str:
         return self._metadata['title']
+
+    @property
+    def template(self) -> str:
+        return self._metadata['template']
+
+    @property
+    def is_draft(self) -> bool:
+        return self._metadata['is_draft']
+
+    @property
+    def is_wip(self) -> bool:
+        return self._metadata['is_wip']
+
+    @property
+    def state(self) -> str:
+        """State of the article: 'private' or 'public'."""
+        return self._metadata['state']
+
+    @property
+    def url(self) -> str:
+        """Absolute url of the article."""
+        return self._metadata['url']
+
+    @property
+    def tags(self) -> List[str]:
+        """A list of all the tags on this article."""
+        return self._metadata['tags'].split(',')
 
     @property
     def category(self) -> str:
