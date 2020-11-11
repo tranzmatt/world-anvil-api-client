@@ -53,8 +53,11 @@ class World(Entity):
     @property
     def genres(self) -> List[Genre]:
         """The genres of this world."""
-        for genre in self._metadata['genres']:
-            yield Genre(genre)
+        if 'genres' in self._metadata:
+            for genre in self._metadata['genres']:
+                yield Genre(genre)
+        else:
+            return []
 
     def articles(self) -> Iterable[Article]:
         for article in self._client.world.articles(self.id):
