@@ -35,7 +35,7 @@ class User(Entity):
         result = self._client.user.worlds(self.id)
         if result:
             for world in result:
-                world = self._client.world.world.get(world['id'])
+                world = self._client.world.get(world['id'])
                 yield World(self._client, world)
 
     def manuscripts(self) -> Iterable[Manuscript]:

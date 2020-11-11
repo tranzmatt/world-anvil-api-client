@@ -18,6 +18,7 @@ import unittest
 from collections import Iterable
 from typing import Dict
 
+from models.world import World
 from pywaclient.api import AragornApiClient
 from pywaclient.models.user import User
 
@@ -44,7 +45,7 @@ class TestEndpoints(unittest.TestCase):
         self.assertEqual('8f312eff-fdcc-49d1-9626-a98af28ada54', self.client.user.worlds()[0]['id'])
 
     def testUserEndpointManuscripts(self):
-        self.assertEqual('6c63f740-5a47-455d-b51f-8750008c84e4', self.client.user.manuscripts()[0]['id'])
+        self.assertEqual('59ef0bd5-3771-4ef7-a2b8-fe7c66966a9f', self.client.user.manuscripts()[0]['id'])
 
     def testWorldEndpointArticles(self):
         articles = self.client.world.articles(self.client.user.worlds()[0]['id'])
@@ -75,6 +76,11 @@ class TestEndpoints(unittest.TestCase):
         article = [x for x in world.articles()][0]
         self.assertTrue(article.full_render != '')
 
+        world = article.world
+        self.assertTrue(isinstance(world, World))
+
+        author = article.author
+        self.assertTrue(isinstance(author, User))
 
 if __name__ == '__main__':
     unittest.main()

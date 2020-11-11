@@ -74,8 +74,22 @@ class Article(Entity):
             return 'NO_CATEGORY'
 
     @property
+    def author_id(self) -> str:
+        return self._metadata['author']['id']
+
+    @property
+    def author(self) -> 'User':
+        from models.user import User
+        return User(self._client, self._client.user.get(self.author_id))
+
+    @property
     def world_id(self) -> str:
         return self._metadata['world']['id']
+
+    @property
+    def world(self) -> 'World':
+        from models.world import World
+        return World(self._client, self._client.world.get(self.world_id))
 
     @property
     def full_render(self) -> str:

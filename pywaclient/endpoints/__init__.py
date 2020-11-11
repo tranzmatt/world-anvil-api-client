@@ -28,8 +28,6 @@ class Endpoint:
             del kwargs['return_error']
         else:
             return_error = False
-
-        logging.debug(f'Requesting {self.client.base_url + path} with headers {self.client.headers} and {kwargs}')
         response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
         if response.ok:
             return json.loads(response.text)
