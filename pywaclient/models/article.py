@@ -80,7 +80,7 @@ class Article(Entity):
     @property
     def author(self) -> 'User':
         from pywaclient.models.user import User
-        return User(self._client, self._client.user.get(self.author_id))
+        return User(self._client, self.author_id)
 
     @property
     def world_id(self) -> str:
