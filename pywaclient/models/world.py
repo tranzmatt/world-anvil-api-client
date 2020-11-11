@@ -11,8 +11,9 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Optional, Dict, Iterable
+from typing import Optional, Dict, Iterable, List
 
+from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
 from pywaclient.models.block import Block
 from pywaclient.models.entity import Entity
@@ -43,6 +44,17 @@ class World(Entity):
             return self._metadata['display_css']
         else:
             return None
+
+    @property
+    def locale(self) -> str:
+        """The language setting of this world as code (e.g. en, de, es etc)."""
+        return self._metadata['locale']
+
+    @property
+    def genres(self) -> List[Genre]:
+        """The genres of this world."""
+        for genre in self._metadata['genres']:
+            yield Genre(genre)
 
     def articles(self) -> Iterable[Article]:
         for article in self._client.world.articles(self.id):
