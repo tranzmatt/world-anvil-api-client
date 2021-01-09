@@ -95,6 +95,13 @@ class Article(Entity):
     def full_render(self) -> str:
         return self._full_render
 
+    @property
+    def excerpt(self) -> str:
+        if "excerpt" in self._metadata["sections"]:
+            return self._metadata["sections"]["excerpt"]["content"]
+        else:
+            return ""
+
     def to_json(self, indent='    ', ensure_ascii: bool = False, include_full_render: bool = False) -> str:
         if include_full_render:
             self._metadata['full_render'] = self._full_render

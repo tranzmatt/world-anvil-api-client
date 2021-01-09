@@ -45,7 +45,7 @@ class TestEndpoints(unittest.TestCase):
         self.assertEqual('42eb1d6a-021b-49b4-bbbb-f7ddf6b135a4', self.client.user.authenticated_user_id)
 
     def testUserEndpointWorlds(self):
-        self.assertEqual('8f312eff-fdcc-49d1-9626-a98af28ada54', self.client.user.worlds()[0]['id'])
+        self.assertEqual('a86b6da9-6ba2-413a-87d9-ee98cbc6d9b9', self.client.user.worlds()[0]['id'])
 
     def testUserEndpointManuscripts(self):
         self.assertEqual('59ef0bd5-3771-4ef7-a2b8-fe7c66966a9f', self.client.user.manuscripts()[0]['id'])
