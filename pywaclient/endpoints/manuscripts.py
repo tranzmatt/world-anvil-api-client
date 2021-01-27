@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Union
 from pywaclient.endpoints import Endpoint
 
 
@@ -66,13 +66,17 @@ class ManuscriptEndpoint(Endpoint):
         """
         return self.export_version(self.get_active_version(identifier)['id'])
 
-    def export_version(self, identifier: str) -> Dict[str, Any]:
+    def export_version(self, identifier: str) -> Union[Dict[str, Any], None]:
         """Export the content of a specific manuscript version.
 
         - Exports at most four levels of folders and scenes (e.g. Act -> Chapter -> Section -> Scene).
         - Ignores any folders and scenes not under the manuscript root folder.
 
         :param identifier: Identifier of the manuscript version.
-        :return: Parts of the manuscript version with content.
+        :return: Parts of the manuscript version with content or none if there are no parts.
         """
-        return self._request(self.path_version_export.format(identifier))['parts']
+        manuscript = self._request(self.path_version_export.format(identifier))
+        if 'parts' in manuscript:
+            return manuscript['parts']
+        else:
+            return None
