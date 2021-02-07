@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Union
 
 from pywaclient.models.entity import Entity
 
@@ -85,18 +85,34 @@ class Article(Entity):
             return False
 
     @property
-    def parent_article_title(self) -> str:
-        try:
-            return self._metadata['relations']['articleParent']['items']['title']
-        except KeyError:
-            return ''
+    def parent_article_id(self) -> str:
+        """Returns the parent article id or an empty string if it is not defined."""
+        if self.has_parent_article:
+            try:
+                return self._metadata['relations']['articleParent']['items']['id']
+            except KeyError:
+                return self._metadata['relations']['articleParent']['id']
+        else:
+            ''
 
     @property
-    def parent_article_id(self) -> str:
+    def parent_article_title(self) -> str:
+        """Returns the parent article title or an empty string if it is not defined."""
+        if self.has_parent_article:
+            try:
+                return self._metadata['relations']['articleParent']['items']['title']
+            except KeyError:
+                return self._metadata['relations']['articleParent']['title']
+        else:
+            ''
+
+    def get_parent_article(self) -> Union['Article', None]:
+        """Get the model of the parent article in full. This makes a  GET request to WorldAnvil."""
         try:
-            return self._metadata['relations']['articleParent']['items']['id']
+            identifier = self.parent_article_id
+            return Article(self._client, self._client.article.get(identifier))
         except KeyError:
-            return ''
+            return None
 
     @property
     def author_id(self) -> str:
