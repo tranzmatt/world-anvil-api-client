@@ -67,11 +67,36 @@ class Article(Entity):
             return tags.split(',')
 
     @property
+    def has_category(self) -> bool:
+        return 'category' in self._metadata
+
+    @property
     def category(self) -> str:
         if 'category' in self._metadata:
             return self._metadata['category']['title']
         else:
-            return 'NO_CATEGORY'
+            return ''
+
+    @property
+    def has_parent_article(self) -> bool:
+        if 'relations' in self._metadata:
+            return 'articleParent' in self._metadata['relations']
+        else:
+            return False
+
+    @property
+    def parent_article_title(self) -> str:
+        try:
+            return self._metadata['relations']['articleParent']['items']['title']
+        except KeyError:
+            return ''
+
+    @property
+    def parent_article_id(self) -> str:
+        try:
+            return self._metadata['relations']['articleParent']['items']['id']
+        except KeyError:
+            return ''
 
     @property
     def author_id(self) -> str:
