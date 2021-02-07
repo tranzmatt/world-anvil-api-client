@@ -108,10 +108,12 @@ class Article(Entity):
 
     def get_parent_article(self) -> Union['Article', None]:
         """Get the model of the parent article in full. This makes a  GET request to WorldAnvil."""
-        try:
+        if self.has_parent_article:
             identifier = self.parent_article_id
+            if identifier == '':
+                return None
             return Article(self._client, self._client.article.get(identifier))
-        except KeyError:
+        else:
             return None
 
     @property
