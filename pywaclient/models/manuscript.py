@@ -33,7 +33,8 @@ class ManuscriptPart(Entity):
     @property
     def title(self) -> str:
         """The title of the part."""
-        return self._metadata['title']
+        return self._metadata['title'] if self._metadata['title'] is not None else ''
+
 
     @property
     def content(self) -> str:
@@ -81,8 +82,6 @@ class ManuscriptPart(Entity):
             return self.content
         else:
             return f'<h1>{self.title}</h1>\n'
-
-
 
 
 class ManuscriptExport(Entity):
