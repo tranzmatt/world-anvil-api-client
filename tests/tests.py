@@ -47,9 +47,6 @@ class TestEndpoints(unittest.TestCase):
     def testUserEndpointWorlds(self):
         self.assertEqual('a86b6da9-6ba2-413a-87d9-ee98cbc6d9b9', self.client.user.worlds()[0]['id'])
 
-    def testUserEndpointManuscripts(self):
-        self.assertEqual('59ef0bd5-3771-4ef7-a2b8-fe7c66966a9f', self.client.user.manuscripts()[0]['id'])
-
     def testWorldEndpointArticles(self):
         articles = self.client.world.articles(self.client.user.worlds()[0]['id'])
         self.assertTrue(isinstance(articles, Iterable))
@@ -59,20 +56,10 @@ class TestEndpoints(unittest.TestCase):
         byte_stream = self.client.image.get_binary(next(images)['id'])
         self.assertTrue(isinstance(byte_stream, Iterable))
 
-    def testManuscriptEndpointExport(self):
-        manuscript = self.client.user.manuscripts(self.client.user.authenticated_user_id)[0]
-        manuscript_export = self.client.manuscript.export(manuscript['id'])
-        self.assertTrue(isinstance(manuscript_export, Dict))
-
     def testArticleEndpointGet(self):
         article = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c', load_all_properties="true")
         article2 = self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c')
         self.assertEqual(article, article2)
-
-    def testManuscript(self):
-        manuscript = [x for x in self.user.manuscripts()][0]
-        user = manuscript.author
-        self.assertEqual(user.id, self.user.id)
 
     def testArticle(self):
         article = Article(self.client, self.client.article.get('4d8c93bc-bdb4-418c-b3d0-8c14fa1bf59c'))

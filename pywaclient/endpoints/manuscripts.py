@@ -69,7 +69,7 @@ class ManuscriptEndpoint(Endpoint):
     def export_version(self, identifier: str) -> Union[Dict[str, Any], None]:
         """Export the content of a specific manuscript version.
 
-        - Exports at most four levels of folders and scenes (e.g. Act -> Chapter -> Section -> Scene).
+        - Exports at most four levels of folders and scenes.
         - Ignores any folders and scenes not under the manuscript root folder.
 
         :param identifier: Identifier of the manuscript version.
