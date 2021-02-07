@@ -82,7 +82,7 @@ class TestEndpoints(unittest.TestCase):
         manuscript = Manuscript(self.client, self.manuscript)
         export = manuscript.active_export
         part = list(export.parts)[0]
-        self.assertEqual(None, part.content)
+        self.assertEqual('', part.content)
 
     def testManuscriptExportPartChildren(self):
         manuscript = Manuscript(self.client, self.manuscript)

@@ -44,7 +44,7 @@ class ManuscriptPart(Entity):
         - Text: Text
         - Image: Caption Text
         """
-        return self._metadata['content']
+        return self._metadata['content'] if self._metadata['content'] is not None else ''
 
     @property
     def has_image(self) -> bool:
