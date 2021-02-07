@@ -11,6 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+import logging
 from typing import Optional, Iterable
 
 from pywaclient.models.entity import Entity
@@ -36,13 +37,19 @@ class User(Entity):
         if result:
             for world in result:
                 world = self._client.world.get(world['id'])
-                yield World(self._client, world)
+                if world is not None:
+                    yield World(self._client, world)
+                else:
+                    logging.error("Could not retrieve a world because of an error in the API.")
 
     def manuscripts(self) -> Iterable[Manuscript]:
         result = self._client.user.manuscripts(self.id)
         if result:
             for manuscript in result:
                 manuscript = self._client.manuscript.get(manuscript['id'])
-                yield Manuscript(self._client, manuscript)
+                if manuscript is not None:
+                    yield Manuscript(self._client, manuscript)
+                else:
+                    logging.error("Could not retrieve a manuscript because of an error in the API.")
 
 
