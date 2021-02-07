@@ -11,8 +11,107 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, Iterable, Union
 from pywaclient.models.entity import Entity
+
+
+class ManuscriptPart(Entity):
+
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
+        """
+
+        :param client:
+        :param metadata:
+        """
+        super().__init__(client, metadata)
+
+    @property
+    def type(self) -> str:
+        """The type of this part. It is one value of folder, text and image."""
+        return self._metadata['type']
+
+    @property
+    def title(self) -> str:
+        """The title of the part."""
+        return self._metadata['title']
+
+    @property
+    def content(self) -> str:
+        """The content of this part.
+
+        - Folder: None
+        - Text: Text
+        - Image: Caption Text
+        """
+        return self._metadata['content']
+
+    @property
+    def has_image(self) -> bool:
+        """Checks if an image is present or not."""
+        return self.type == 'image' and 'image' in self._metadata
+
+    @property
+    def image_url(self) -> Union[str, None]:
+        """The url of the image if this is an image part."""
+        if self.has_image:
+            return self._metadata['image']['url']
+        else:
+            return None
+
+    @property
+    def image_id(self) -> Union[int, None]:
+        """The id of the image if this is an image part."""
+        if self.has_image:
+            return self._metadata['image']['id']
+        else:
+            return None
+
+    def children(self) -> Iterable['ManuscriptPart']:
+        if 'children' in self._metadata:
+            for key in self._metadata['children']:
+                yield ManuscriptPart(self._client, self._metadata['children'][key])
+
+    def to_html(self) -> str:
+        if self.type == 'image':
+            if self.has_image:
+                return f'<img src="{self.image_url}" alt="{self.content}">\n'
+            else:
+                return ''
+        elif self.type == 'text':
+            return self.content
+        else:
+            return f'<h1>{self.title}</h1>\n'
+
+
+
+
+class ManuscriptExport(Entity):
+
+    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any], manuscript: 'Manuscript' = None):
+        """
+
+        :param client:
+        :param metadata:
+        """
+        super().__init__(client, metadata)
+        self._manuscript = manuscript
+
+    @property
+    def manuscript(self) -> 'Manuscript':
+        if self._manuscript is None:
+            return Manuscript.from_id(self._client, self._metadata['manuscript']['id'])
+        else:
+            return self._manuscript
+
+    @property
+    def version(self) -> 'ManuscriptVersion':
+        return ManuscriptVersion(self._client, self._metadata['version'])
+
+    @property
+    def parts(self) -> Iterable['ManuscriptPart']:
+        if 'parts' in self._metadata:
+            for key in self._metadata['parts']:
+                yield ManuscriptPart(self._client, self._metadata['parts'][key])
 
 
 class ManuscriptVersion(Entity):
@@ -28,29 +127,6 @@ class ManuscriptVersion(Entity):
     def state(self) -> str:
         """"""
         return self._metadata['state']
-
-
-class ManuscriptExport(Entity):
-
-    def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
-        """
-
-        :param client:
-        :param metadata:
-        """
-        super().__init__(client, metadata)
-
-    @property
-    def manuscript(self) -> 'Manuscript':
-        return Manuscript.from_id(self._client, self._metadata['manuscript']['id'])
-
-    @property
-    def version(self) -> ManuscriptVersion:
-        return ManuscriptVersion(self._client, self._metadata['version'])
-
-    @property
-    def parts(self) -> Dict[str, Any]:
-        return self._metadata['parts']
 
 
 class Manuscript(Entity):
@@ -108,4 +184,4 @@ class Manuscript(Entity):
 
         :return: ManuscriptExport
         """
-        return ManuscriptExport(self._client, self._client.manuscript.export(self.id))
+        return ManuscriptExport(self._client, self._client.manuscript.export_version(self.active_version.id), self)

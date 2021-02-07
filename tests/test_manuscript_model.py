@@ -18,7 +18,7 @@ import sys
 import unittest
 
 from pywaclient.api import AragornApiClient
-from pywaclient.models.manuscript import Manuscript
+from pywaclient.models.manuscript import Manuscript, ManuscriptPart
 from pywaclient.models.user import User
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
@@ -60,3 +60,38 @@ class TestEndpoints(unittest.TestCase):
         with open('data/test_manuscript_export.json', 'r') as fp:
             self.assertEqual(fp.read(),
                              manuscript.active_export.to_json(indent=None))
+
+    def testManuscriptExportParts(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        self.assertEqual(2, len(list(export.parts)))
+
+    def testManuscriptExportPartTitle(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        part = list(export.parts)[0]
+        self.assertEqual('Chapter 1', part.title)
+
+    def testManuscriptExportPartType(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        part = list(export.parts)[0]
+        self.assertEqual('folder', part.type)
+
+    def testManuscriptExportPartContent(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        part = list(export.parts)[0]
+        self.assertEqual(None, part.content)
+
+    def testManuscriptExportPartChildren(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        part = list(export.parts)[0]
+        self.assertIsInstance(list(part.children())[0], ManuscriptPart)
+
+    def testManuscriptExportPartToHTML(self):
+        manuscript = Manuscript(self.client, self.manuscript)
+        export = manuscript.active_export
+        part = list(export.parts)[0].to_html()
+        self.assertEqual('<h1>Chapter 1</h1>\n', part)

@@ -75,8 +75,4 @@ class ManuscriptEndpoint(Endpoint):
         :param identifier: Identifier of the manuscript version.
         :return: Parts of the manuscript version with content or none if there are no parts.
         """
-        manuscript = self._request(self.path_version_export.format(identifier))
-        if 'parts' in manuscript:
-            return manuscript['parts']
-        else:
-            return None
+        return self._request(self.path_version_export.format(identifier))
