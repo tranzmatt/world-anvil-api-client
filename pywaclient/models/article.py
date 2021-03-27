@@ -55,7 +55,10 @@ class Article(Entity):
     @property
     def url(self) -> str:
         """Absolute url of the article."""
-        return self._metadata['url']
+        if 'url' in self._metadata:
+            return self._metadata['url']
+        else:
+            return ''
 
     @property
     def tags(self) -> List[str]:
