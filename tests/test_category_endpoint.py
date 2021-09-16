@@ -17,7 +17,6 @@ import unittest
 
 from models.user import User
 from pywaclient.api import AragornApiClient
-from pywaclient.models.article import Article
 
 
 class TestCategoryEndpoint(unittest.TestCase):
