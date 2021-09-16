@@ -23,6 +23,7 @@ class WorldEndpoint(Endpoint):
         super().__init__(client)
         self.path = 'world/{0}'
         self.path_articles = 'world/{0}/articles'
+        self.path_categories = 'world/{0}/categories'
         self.path_blocks = 'world/{0}/blocks'
         self.path_images = 'world/{0}/images'
 
@@ -53,6 +54,24 @@ class WorldEndpoint(Endpoint):
             if key == 'trajectory':
                 assert kwargs[key] in ['ASC', 'DESC']
         return self._scroll_collection(self.path_articles.format(identifier), 'articles', **kwargs)
+
+    def categories(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
+        """Returns a generator for all the categories in the world with the given identifier.
+        Each category object contains the full category entity.
+
+        :param identifier: Identifier of the world.
+        :keyword term: A string to query in the data.
+        :keyword order_by: Categories can be ordered by 'name' (default) or 'creation date'
+        :keyword trajectory: 'ASC' (DEFAULT) | 'DESC'
+        :return: Iterator for categories.
+        """
+        for key in kwargs:
+            assert key in ['term', 'order_by', 'trajectory']
+            if key == 'order_by':
+                assert kwargs[key] in ['name', 'creation_date']
+            if key == 'trajectory':
+                assert kwargs[key] in ['ASC', 'DESC']
+        return self._scroll_collection(self.path_categories.format(identifier), 'categories', **kwargs)
 
     def blocks(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
         """Retrieve all the block metadata from a world.
