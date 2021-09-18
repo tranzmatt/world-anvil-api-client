@@ -74,11 +74,26 @@ class Article(Entity):
         return 'category' in self._metadata
 
     @property
-    def category(self) -> str:
+    def category_title(self) -> str:
         if 'category' in self._metadata:
             return self._metadata['category']['title']
         else:
             return ''
+
+    @property
+    def category_id(self) -> str:
+        if 'category' in self._metadata:
+            return self._metadata['category']['id']
+        else:
+            return ''
+
+    @property
+    def category(self) -> Union['Category', None]:
+        if self.has_category:
+            from models.category import Category
+            return Category(self._client, self._client.category.get(self.category_id))
+        else:
+            return None
 
     @property
     def has_parent_article(self) -> bool:

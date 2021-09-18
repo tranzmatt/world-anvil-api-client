@@ -45,6 +45,12 @@ class TestArticleModel(unittest.TestCase):
         parent = article.get_parent_article()
         self.assertEqual(parent.title, 'Test Parent Article')
 
+    def test_get_category(self):
+        article = Article(self.client, self.client.article.get('7583923f-ef7d-4813-8265-b109ce3c45cb'))
+        self.assertEqual(article.category_title, 'Parent Category')
+        self.assertEqual(article.category_id, '99e5083f-1217-47b4-80f1-b21da6a656d5')
+        self.assertEqual(article.category.title, 'Parent Category')
+
 
 if __name__ == '__main__':
     unittest.main()
