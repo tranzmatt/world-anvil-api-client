@@ -13,7 +13,6 @@
 #    limitations under the License.
 from typing import Dict, Any
 
-from pywaclient.models.world import World
 from pywaclient.models.entity import Entity
 from pywaclient.exceptions import NoParentCategoryException
 
@@ -103,8 +102,9 @@ class Category(Entity):
             return ""
 
     @property
-    def world(self) -> World:
+    def world(self) -> 'World':
         """The world this category is a part of."""
         if self._world is None:
+            from pywaclient.models.world import World
             self._world = World(self._client, self._client.world.get(self._metadata['world']['id']))
         return self._world

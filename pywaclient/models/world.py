@@ -13,10 +13,11 @@
 #    limitations under the License.
 from typing import Optional, Dict, Iterable, List
 
+from pywaclient.models.entity import Entity
 from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
+from pywaclient.models.category import Category
 from pywaclient.models.block import Block
-from pywaclient.models.entity import Entity
 
 
 class World(Entity):
@@ -58,6 +59,11 @@ class World(Entity):
                 yield Genre(genre)
         else:
             return []
+
+    def categories(self) -> Iterable['Category']:
+        for category in self._client.world.categories(self.id):
+            if category is not None:
+                yield Category(self._client, category)
 
     def articles(self) -> Iterable[Article]:
         for article in self._client.world.articles(self.id):
