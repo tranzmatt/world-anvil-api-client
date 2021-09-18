@@ -90,7 +90,7 @@ class Article(Entity):
     @property
     def category(self) -> Union['Category', None]:
         if self.has_category:
-            from models.category import Category
+            from pywaclient.models.category import Category
             return Category(self._client, self._client.category.get(self.category_id))
         else:
             return None
