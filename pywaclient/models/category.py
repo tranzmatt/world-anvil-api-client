@@ -13,9 +13,9 @@
 #    limitations under the License.
 from typing import Dict, Any
 
-from exceptions import NoParentCategoryException
-from models.world import World
+from pywaclient.models.world import World
 from pywaclient.models.entity import Entity
+from pywaclient.exceptions import NoParentCategoryException
 
 
 class Category(Entity):
