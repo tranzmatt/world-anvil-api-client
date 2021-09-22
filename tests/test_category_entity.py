@@ -38,5 +38,6 @@ class TestCategoryEntity(unittest.TestCase):
         world = self.category.world
         self.assertIsInstance(world, World)
 
+
 if __name__ == '__main__':
     unittest.main()

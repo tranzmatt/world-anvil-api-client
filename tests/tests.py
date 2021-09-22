@@ -16,14 +16,14 @@ import os
 import sys
 import unittest
 from collections import Iterable
-from typing import Dict
 
-from pywaclient.models.article import Article
+import requests
 
-from pywaclient.models.genre import Genre
-from pywaclient.models.world import World
 from pywaclient.api import AragornApiClient
+from pywaclient.models.article import Article
+from pywaclient.models.genre import Genre
 from pywaclient.models.user import User
+from pywaclient.models.world import World
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
 
