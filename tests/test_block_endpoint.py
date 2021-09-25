@@ -16,7 +16,8 @@ import os
 import sys
 import unittest
 
-from models.world import World
+from pywaclient.exceptions import InternalServerException
+from pywaclient.models.world import World
 from pywaclient.api import AragornApiClient
 from pywaclient.models.user import User
 
@@ -38,8 +39,5 @@ class TestEndpoints(unittest.TestCase):
         self.world = World(self.client, self.client.world.get('daae0a12-f3c3-4978-b571-b5313e3c1741'))
 
     def testGetBlockById(self):
-        self.block = self.client.block.get('678589')
-        self.assertEqual(
-            None,
-            self.block
-        )
+        with self.assertRaises(InternalServerException):
+            self.client.block.get('678589')

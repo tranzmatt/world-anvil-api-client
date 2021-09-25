@@ -15,6 +15,10 @@ import json
 from typing import Dict, Any, Iterable, Optional
 
 import requests
+from requests import RequestException
+
+from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalServerException, \
+    UnexpectedStatusException, ConnectionException
 
 
 class Endpoint:
@@ -23,27 +27,24 @@ class Endpoint:
         self.client = client
 
     def _request(self, path: str, **kwargs) -> Optional[Dict[str, Any]]:
-        if 'return_error' in kwargs:
-            return_error = kwargs['return_error']
-            del kwargs['return_error']
-        else:
-            return_error = False
-        response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
-        if response.ok:
-            return json.loads(response.text)
-        else:
-            if return_error:
-                return {
-                    'status': response.status_code,
-                    'error': response.reason
-                }
+        try:
+            response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
+            if response.ok:
+                return json.loads(response.text)
+            elif response.status_code == 403:
+                raise AccessForbidden(path)
+            elif response.status_code == 404:
+                raise ResourceNotFound(path)
+            elif response.status_code == 500:
+                raise InternalServerException(path)
             else:
-                return None
+                raise UnexpectedStatusException(response.status_code, response.reason, path)
+        except RequestException as err:
+            raise ConnectionException(str(err))
 
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
-
         result = self._request(path, **kwargs)
         if collection_tag in result:
             items = result[collection_tag]
