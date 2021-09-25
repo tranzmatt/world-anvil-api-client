@@ -11,16 +11,12 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-import logging
 import os
-import sys
 import unittest
-from collections import Iterable
-from typing import Dict
 
 from models.user import User
-from pywaclient.models.article import Article
 from pywaclient.api import AragornApiClient
+from pywaclient.models.article import Article
 
 
 class TestArticleModel(unittest.TestCase):
