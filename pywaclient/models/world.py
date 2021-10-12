@@ -11,8 +11,10 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+import logging
 from typing import Optional, Dict, Iterable, List
 
+from exceptions import AccessForbidden
 from pywaclient.models.entity import Entity
 from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
@@ -67,9 +69,13 @@ class World(Entity):
 
     def articles(self) -> Iterable[Article]:
         for article in self._client.world.articles(self.id):
-            article = self._client.article.get(article['id'], return_error=False)
-            if article is not None:
-                yield Article(self._client, article)
+            try:
+                article = self._client.article.get(article['id'], return_error=False)
+                if article is not None:
+                    yield Article(self._client, article)
+            except AccessForbidden as err:
+                logging.error(f"Access Forbidden: {err}.")
+                yield None
 
     def blocks(self) -> Iterable[Block]:
         for block in self._client.world.blocks(self.id):
