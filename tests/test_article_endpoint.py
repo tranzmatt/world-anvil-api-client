@@ -35,13 +35,6 @@ class TestArticleEndpoint(unittest.TestCase):
         article = self.client.article.get('0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
         self.assertEqual(article['id'], '0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
 
-    def test_get_amelies_article(self):
-        article = self.client.article.get('5fbfa9fe-5550-4df4-9177-88186553af50')
-        self.assertEqual(article['id'], '5fbfa9fe-5550-4df4-9177-88186553af50')
-
-    def test_amelies_world(self):
-        world = self.client.world.get('7940b9b9-4f4f-4d58-8cd4-d2b7d4e1644c')
-        self.assertEqual(world['id'], '7940b9b9-4f4f-4d58-8cd4-d2b7d4e1644c')
 
 if __name__ == '__main__':
     unittest.main()
