@@ -14,7 +14,7 @@
 import logging
 from typing import Optional, Dict, Iterable, List
 
-from exceptions import AccessForbidden
+from pywaclient.exceptions import AccessForbidden
 from pywaclient.models.entity import Entity
 from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
