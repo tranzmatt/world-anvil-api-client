@@ -14,7 +14,7 @@
 import logging
 from typing import Optional, Dict, Iterable, List
 
-from pywaclient.exceptions import AccessForbidden
+from pywaclient.exceptions import AccessForbidden, InternalServerException
 from pywaclient.models.entity import Entity
 from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
@@ -79,6 +79,9 @@ class World(Entity):
 
     def blocks(self) -> Iterable[Block]:
         for block in self._client.world.blocks(self.id):
-            block = self._client.block.get(block['id'], return_error=False)
-            if block is not None:
-                yield Block(self._client, block)
+            try:
+                block = self._client.block.get(block['id'], return_error=False)
+                if block is not None:
+                    yield Block(self._client, block)
+            except InternalServerException as err:
+                logging.error(f"Internal Server Error: {err}")
