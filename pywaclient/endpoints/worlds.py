@@ -35,6 +35,15 @@ class WorldEndpoint(Endpoint):
         """
         return self._request(self.path.format(identifier))
 
+    def patch(self, identifier: str, content: Dict[str, Any]):
+        """Patch the world configurations.
+
+        :param identifier: The identifier of the world.
+        :param content: Check the documentation for the accepted fields.
+        :return: The id of the updated world.
+        """
+        return self._patch_request(self.path.format(identifier), content)
+
     def articles(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
         """Retrieve all the article metadata from a world.
 

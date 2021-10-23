@@ -35,6 +35,33 @@ class TestWorldEndpoint(unittest.TestCase):
         for category in categories:
             self.assertIn('title', category)
 
+    def test_patch_world(self):
+        content = {
+            'name': 'API Client Test World',
+            'state': 'public',
+            'subtitle': 'Subtitle',
+            'description': 'This is a description of the world. This world is used to test the API.',
+            'copyright': 'No copyright. Its all random stuff anyway...',
+            'global_announcement':
+                '[h4]Global Announcement[/h4]\nThis text appears in every article at the top of the sidebar.',
+            'global_header': '[center]Global Header[/h4]',
+            'global_sidebar_footer': '[h4]See Also[/h4]',
+            'global_article_introduction': 'This World is for test purposes only. Nothing to see here!',
+            'world_sidebar_content': 'What is this?',
+            'display_css': '/* A comment for CSS */',
+            'display_panel_css': '/* A comment for CSS */',
+            'tags': '#TEST,#DONOTCLICK'
+        }
+        response = self.client.world.patch('daae0a12-f3c3-4978-b571-b5313e3c1741', content)
+        self.assertEqual(response, 'daae0a12-f3c3-4978-b571-b5313e3c1741')
+
+    def test_illegal_state(self):
+        content = {
+            'state': 'illegal'
+        }
+        response = self.client.world.patch('daae0a12-f3c3-4978-b571-b5313e3c1741', content)
+        self.assertEqual(response, 'daae0a12-f3c3-4978-b571-b5313e3c1741')
+
 
 if __name__ == '__main__':
     unittest.main()

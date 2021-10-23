@@ -42,6 +42,23 @@ class Endpoint:
         except RequestException as err:
             raise ConnectionException(str(err))
 
+    def _patch_request(self, path: str, content: Dict[str, Any]) -> str:
+        try:
+            response = requests.patch(self.client.base_url + path, json=content,
+                                      headers=self.client.headers)
+            if response.ok:
+                return response.json()['id']
+            elif response.status_code == 403:
+                raise AccessForbidden(path)
+            elif response.status_code == 404:
+                raise ResourceNotFound(path)
+            elif response.status_code == 500:
+                raise InternalServerException(path)
+            else:
+                raise UnexpectedStatusException(response.status_code, response.reason, path)
+        except RequestException as err:
+            raise ConnectionException(str(err))
+
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
