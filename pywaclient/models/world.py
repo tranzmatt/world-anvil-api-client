@@ -32,6 +32,12 @@ class World(Entity):
         """Get the name of the world"""
         return self._metadata['name']
 
+    @name.setter
+    def name(self, name: str, update: bool = True):
+        self._metadata['name'] = name
+        if update:
+            self._client.world.patch(self.id, {'name': name})
+
     @property
     def url(self) -> str:
         """Absolute url to the worlds homepage."""
@@ -47,6 +53,12 @@ class World(Entity):
             return self._metadata['display_css']
         else:
             return None
+
+    @display_css.setter
+    def display_css(self, css: str, update: bool = True):
+        self._metadata['display_css'] = css
+        if update:
+            self._client.world.patch(self.id, {'display_css': css})
 
     @property
     def locale(self) -> str:
