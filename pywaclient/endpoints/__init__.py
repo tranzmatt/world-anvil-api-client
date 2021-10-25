@@ -21,6 +21,21 @@ from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalSer
     UnexpectedStatusException, ConnectionException
 
 
+def _parse_response(path, response) -> str:
+    if response.ok:
+        data = response.json()
+        if 'id' in data:
+            return data['id']
+    elif response.status_code == 403:
+        raise AccessForbidden(path)
+    elif response.status_code == 404:
+        raise ResourceNotFound(path)
+    elif response.status_code == 500:
+        raise InternalServerException(path)
+    else:
+        raise UnexpectedStatusException(response.status_code, response.reason, path)
+
+
 class Endpoint:
 
     def __init__(self, client: 'AragornApiClient'):
@@ -46,16 +61,25 @@ class Endpoint:
         try:
             response = requests.patch(self.client.base_url + path, json=content,
                                       headers=self.client.headers)
-            if response.ok:
-                return response.json()['id']
-            elif response.status_code == 403:
-                raise AccessForbidden(path)
-            elif response.status_code == 404:
-                raise ResourceNotFound(path)
-            elif response.status_code == 500:
-                raise InternalServerException(path)
-            else:
-                raise UnexpectedStatusException(response.status_code, response.reason, path)
+            return _parse_response(path, response)
+        except RequestException as err:
+            raise ConnectionException(str(err))
+
+    def _post_request(self, path: str, content: Dict[str, Any]) -> str:
+        try:
+            response = requests.post(self.client.base_url + path, json=content,
+                                     headers=self.client.headers)
+            return _parse_response(path, response)
+
+        except RequestException as err:
+            raise ConnectionException(str(err))
+
+    def _delete_request(self, path: str):
+        try:
+            response = requests.delete(self.client.base_url + path,
+                                       headers=self.client.headers)
+            return _parse_response(path, response)
+
         except RequestException as err:
             raise ConnectionException(str(err))
 

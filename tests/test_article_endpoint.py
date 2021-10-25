@@ -13,6 +13,7 @@
 #    limitations under the License.
 import os
 import unittest
+from time import sleep
 
 from models.user import User
 from pywaclient.api import AragornApiClient
@@ -34,6 +35,14 @@ class TestArticleEndpoint(unittest.TestCase):
     def test_get_private_article_by_co_owner(self):
         article = self.client.article.get('0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
         self.assertEqual(article['id'], '0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
+
+    def test_post_article(self):
+        identifier = self.client.article.post(
+            {'title': 'Test Article Creation', 'template': 'article', 'world': 'daae0a12-f3c3-4978-b571-b5313e3c1741'}
+        )
+        self.client.article.patch(identifier, {'content': 'Some Content'})
+        sleep(1)
+        self.client.article.delete(identifier)
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict
+from typing import Dict, Any
 from pywaclient.endpoints import Endpoint
 
 
@@ -20,6 +20,7 @@ class ArticleEndpoint(Endpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
         self.path = 'article/{0}'
+        self.post_path = 'article'
 
     def get(self, identifier: str, **kwargs) -> Dict:
         """Get the metadata of a specific article.
@@ -31,3 +32,12 @@ class ArticleEndpoint(Endpoint):
         if 'load_all_properties' not in kwargs:
             kwargs['load_all_properties'] = False
         return self._request(self.path.format(identifier), **kwargs)
+
+    def patch(self, identifier: str, content: Dict[str, Any]) -> str:
+        return self._patch_request(self.path.format(identifier), content)
+
+    def post(self, content: Dict[str, Any]) -> str:
+        return self._post_request(self.post_path, content)
+
+    def delete(self, identifier: str):
+        self._delete_request(self.path.format(identifier))
