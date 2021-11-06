@@ -35,6 +35,11 @@ class TestWorldEndpoint(unittest.TestCase):
         for category in categories:
             self.assertIn('title', category)
 
+    def test_articles_list(self):
+        for article in self.client.world.articles('daae0a12-f3c3-4978-b571-b5313e3c1741'):
+            if article['id'] == '48d301ff-9547-4593-8647-bea70070dc6c':
+                self.assertTrue(False)
+
     def test_patch_world(self):
         content = {
             'name': 'API Client Test World',

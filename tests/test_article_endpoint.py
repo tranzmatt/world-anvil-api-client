@@ -36,6 +36,10 @@ class TestArticleEndpoint(unittest.TestCase):
         article = self.client.article.get('0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
         self.assertEqual(article['id'], '0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
 
+    def test_article(self):
+        article = self.client.article.get('48d301ff-9547-4593-8647-bea70070dc6c')
+        self.assertEqual(article['id'], '48d301ff-9547-4593-8647-bea70070dc6c')
+
     def test_post_article(self):
         identifier = self.client.article.post(
             {'title': 'Test Article Creation', 'template': 'article', 'world': 'daae0a12-f3c3-4978-b571-b5313e3c1741'}
