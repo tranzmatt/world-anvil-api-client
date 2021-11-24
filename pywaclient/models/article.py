@@ -70,6 +70,16 @@ class Article(Entity):
             return tags.split(',')
 
     @property
+    def last_update(self) -> str:
+        """The date when the article was update the last time."""
+        if 'last_update' in self._metadata:
+            return self._metadata['last_update']['date']
+        elif 'update_date' in self._metadata:
+            return self._metadata['update_date']['date']
+        else:
+            return ''
+
+    @property
     def has_category(self) -> bool:
         return 'category' in self._metadata
 

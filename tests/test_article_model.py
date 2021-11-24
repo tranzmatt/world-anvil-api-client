@@ -47,6 +47,13 @@ class TestArticleModel(unittest.TestCase):
         self.assertEqual(article.category_id, '99e5083f-1217-47b4-80f1-b21da6a656d5')
         self.assertEqual(article.category.title, 'Parent Category')
 
+    def test_last_update(self):
+        article = Article(self.client, self.client.article.get('7c6b1e91-210f-4519-929e-bb6c79c92899'))
+        self.assertEqual(article.last_update, '2021-02-07 11:25:51.000000')
+
+        article = Article(self.client, self.client.article.get('e1da4cf0-601e-4920-85dd-33e024de98a4'))
+        self.assertEqual(article.last_update, '2020-02-25 01:18:20.000000')
+
 
 if __name__ == '__main__':
     unittest.main()
