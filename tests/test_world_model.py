@@ -34,3 +34,8 @@ class TestWorldEntity(unittest.TestCase):
     def test_world_category_list_generator(self):
         generator = self.world.categories()
         self.assertIsInstance(generator, Generator)
+
+    def test_world_secret_generator_property(self):
+        generator = self.world.secrets()
+        self.assertIsInstance(generator, Generator)
+

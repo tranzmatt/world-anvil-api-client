@@ -20,6 +20,7 @@ from pywaclient.models.genre import Genre
 from pywaclient.models.article import Article
 from pywaclient.models.category import Category
 from pywaclient.models.block import Block
+from pywaclient.models.secret import Secret
 
 
 class World(Entity):
@@ -95,5 +96,14 @@ class World(Entity):
                 block = self._client.block.get(block['id'], return_error=False)
                 if block is not None:
                     yield Block(self._client, block)
+            except InternalServerException as err:
+                logging.error(f"Internal Server Error: {err}")
+
+    def secrets(self) -> Iterable[Secret]:
+        for secret in self._client.world.secrets(self.id):
+            try:
+                secret = self._client.secret.get(secret['id'], return_error=False)
+                if secret is not None:
+                    yield Secret(self._client, secret)
             except InternalServerException as err:
                 logging.error(f"Internal Server Error: {err}")

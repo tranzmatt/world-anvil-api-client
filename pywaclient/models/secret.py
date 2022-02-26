@@ -14,7 +14,6 @@
 from typing import Dict, Any, List
 
 from pywaclient.models.entity import Entity
-from pywaclient.models.user import User
 
 
 class Secret(Entity):
@@ -47,7 +46,7 @@ class Secret(Entity):
         return self._metadata['author']['id']
 
     @property
-    def author(self) -> User:
+    def author(self) -> 'User':
         from pywaclient.models.user import User
         return User(self._client, self.author_id)
 
