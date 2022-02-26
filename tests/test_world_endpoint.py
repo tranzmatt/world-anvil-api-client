@@ -11,11 +11,9 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-import json
 import os
 import unittest
 
-from models.user import User
 from pywaclient.api import AragornApiClient
 
 
@@ -66,6 +64,11 @@ class TestWorldEndpoint(unittest.TestCase):
         }
         response = self.client.world.patch('daae0a12-f3c3-4978-b571-b5313e3c1741', content)
         self.assertEqual(response, 'daae0a12-f3c3-4978-b571-b5313e3c1741')
+
+    def test_secrets(self):
+        response = self.client.world.secrets('daae0a12-f3c3-4978-b571-b5313e3c1741')
+        for secret in response:
+            self.assertIn('title', secret)
 
 
 if __name__ == '__main__':

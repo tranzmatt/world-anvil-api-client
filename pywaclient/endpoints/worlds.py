@@ -24,6 +24,7 @@ class WorldEndpoint(Endpoint):
         self.path = 'world/{0}'
         self.path_articles = 'world/{0}/articles'
         self.path_categories = 'world/{0}/categories'
+        self.path_secrets = 'world/{0}/secrets'
         self.path_blocks = 'world/{0}/blocks'
         self.path_images = 'world/{0}/images'
 
@@ -81,6 +82,15 @@ class WorldEndpoint(Endpoint):
             if key == 'trajectory':
                 assert kwargs[key] in ['ASC', 'DESC']
         return self._scroll_collection(self.path_categories.format(identifier), 'categories', **kwargs)
+
+    def secrets(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
+        """Returns a generator for all the secrets in the world with the given identifier.
+        Each secret object contains the full secret entity.
+
+        :param identifier: Identifier of the world.
+        :return: Iterator for secrets.
+        """
+        return self._scroll_collection(self.path_secrets.format(identifier), 'secrets', **kwargs)
 
     def blocks(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
         """Retrieve all the block metadata from a world.
