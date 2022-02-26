@@ -21,10 +21,11 @@ class SecretEndpoint(Endpoint):
         super().__init__(client)
         self.path = 'secret/{0}'
 
-    def get(self, identifier: str) -> Dict[str, Any]:
+    def get(self, identifier: str, **kwargs) -> Dict[str, Any]:
         """Get the metadata for a specific secret.
 
         :param identifier: Identifier of the secret.
+        :keyword return_error: bool - determines if the function returns errors or not.
         :return: Image metadata.
         """
-        return self._request(self.path.format(identifier))
+        return self._request(self.path.format(identifier), **kwargs)
