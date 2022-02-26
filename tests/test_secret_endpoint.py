@@ -14,7 +14,7 @@
 import os
 import unittest
 
-from models.user import User
+from pywaclient.models.user import User
 from pywaclient.api import AragornApiClient
 
 
