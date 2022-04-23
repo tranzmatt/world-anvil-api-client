@@ -4,6 +4,11 @@ The World Anvil API provides endpoints to interact with the World Anvil data bas
 
 [API Documentation](https://www.worldanvil.com/api/aragorn/documentation)
 
+## Installation
+The package is published on PYPI and can be installed with pip.
+
+`pip --install pywaclient`
+
 ## Usage
 
 This library can be used either by accessing the json data returned by the 
