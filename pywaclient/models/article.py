@@ -72,10 +72,26 @@ class Article(Entity):
     @property
     def last_update(self) -> str:
         """The date when the article was update the last time."""
-        if 'last_update' in self._metadata:
+        if 'last_update' in self._metadata and 'date' in self._metadata['last_update']:
             return self._metadata['last_update']['date']
-        elif 'update_date' in self._metadata:
+        elif 'update_date' in self._metadata and 'date' in self._metadata['update_date']:
             return self._metadata['update_date']['date']
+        else:
+            return ''
+
+    @property
+    def creation_date(self) -> str:
+        """The date when this article was created."""
+        if 'creation_date' in self._metadata and 'date' in self._metadata['creation_date']:
+            return self._metadata['creation_date']['date']
+        else:
+            return ''
+
+    @property
+    def notification_date(self) -> str:
+        """The date when the last notification was sent out."""
+        if 'notification_date' in self._metadata and 'date' in self._metadata['notification_date']:
+            return self._metadata['notification_date']['date']
         else:
             return ''
 
