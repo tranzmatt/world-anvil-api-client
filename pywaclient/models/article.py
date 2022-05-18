@@ -192,8 +192,8 @@ class Article(Entity):
 
     @property
     def excerpt(self) -> str:
-        if 'sections' in self._metadata and 'excerpt' in self._metadata['sections']:
-            return self._metadata['sections']['excerpt']['content']
+        if 'excerpt' in self._metadata:
+            return self._metadata['excerpt']
         else:
             return ''
 

@@ -54,6 +54,18 @@ class TestArticleModel(unittest.TestCase):
         article = Article(self.client, self.client.article.get('e1da4cf0-601e-4920-85dd-33e024de98a4'))
         self.assertEqual(article.last_update, '2020-02-25 01:18:20.000000')
 
+    def test_creation_date(self):
+        article = Article(self.client, self.client.article.get('7c6b1e91-210f-4519-929e-bb6c79c92899'))
+        self.assertEqual(article.creation_date, '2021-02-07 11:22:33.000000')
+
+    def test_notification_date(self):
+        article = Article(self.client, self.client.article.get('7c6b1e91-210f-4519-929e-bb6c79c92899'))
+        self.assertEqual(article.notification_date, '')
+
+    def test_excerpt(self):
+        article = Article(self.client, self.client.article.get('7c6b1e91-210f-4519-929e-bb6c79c92899'))
+        self.assertEqual(article.excerpt, 'This articles for tests with a child article.')
+
 
 if __name__ == '__main__':
     unittest.main()
