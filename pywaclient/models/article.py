@@ -82,16 +82,24 @@ class Article(Entity):
     @property
     def creation_date(self) -> str:
         """The date when this article was created."""
-        if 'creation_date' in self._metadata and 'date' in self._metadata['creation_date']:
-            return self._metadata['creation_date']['date']
+        if 'creation_date' in self._metadata:
+            value = self._metadata['creation_date']
+            if value is None:
+                return ''
+            else:
+                return self._metadata['creation_date']['date']
         else:
             return ''
 
     @property
     def notification_date(self) -> str:
         """The date when the last notification was sent out."""
-        if 'notification_date' in self._metadata and 'date' in self._metadata['notification_date']:
-            return self._metadata['notification_date']['date']
+        if 'notification_date' in self._metadata:
+            value = self._metadata['notification_date']
+            if value is None:
+                return ''
+            else:
+                return self._metadata['notification_date']['date']
         else:
             return ''
 
