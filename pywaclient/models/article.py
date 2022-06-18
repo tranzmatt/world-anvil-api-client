@@ -20,9 +20,9 @@ class Article(Entity):
 
     def __init__(self, client: 'AragornApiClient', metadata: Dict[str, Any]):
         super().__init__(client, metadata)
-        if 'full_render' in self._metadata:
-            self._full_render = self._metadata['full_render']
-            del self._metadata['full_render']
+        if 'fullRender' in self._metadata:
+            self._full_render = self._metadata['fullRender']
+            del self._metadata['fullRender']
         else:
             self._full_render = ""
 
@@ -36,11 +36,11 @@ class Article(Entity):
 
     @property
     def is_draft(self) -> bool:
-        return self._metadata['is_draft']
+        return self._metadata['isDraft']
 
     @property
     def is_wip(self) -> bool:
-        return self._metadata['is_wip']
+        return self._metadata['isWip']
 
     @property
     def state(self) -> str:
@@ -72,34 +72,46 @@ class Article(Entity):
     @property
     def last_update(self) -> str:
         """The date when the article was update the last time."""
-        if 'last_update' in self._metadata and 'date' in self._metadata['last_update']:
-            return self._metadata['last_update']['date']
-        elif 'update_date' in self._metadata and 'date' in self._metadata['update_date']:
-            return self._metadata['update_date']['date']
+        if 'lastUpdate' in self._metadata and 'date' in self._metadata['lastUpdate']:
+            return self._metadata['lastUpdate']['date']
+        elif 'updateDate' in self._metadata and 'date' in self._metadata['updateDate']:
+            return self._metadata['updateDate']['date']
         else:
             return ''
 
     @property
     def creation_date(self) -> str:
         """The date when this article was created."""
-        if 'creation_date' in self._metadata:
-            value = self._metadata['creation_date']
+        if 'creationDate' in self._metadata:
+            value = self._metadata['creationDate']
             if value is None:
                 return ''
             else:
-                return self._metadata['creation_date']['date']
+                return self._metadata['creationDate']['date']
         else:
             return ''
 
     @property
     def notification_date(self) -> str:
         """The date when the last notification was sent out."""
-        if 'notification_date' in self._metadata:
-            value = self._metadata['notification_date']
+        if 'notificationDate' in self._metadata:
+            value = self._metadata['notificationDate']
             if value is None:
                 return ''
             else:
-                return self._metadata['notification_date']['date']
+                return self._metadata['notificationDate']['date']
+        else:
+            return ''
+
+    @property
+    def publication_date(self) -> str:
+        """The date when the last notification was sent out."""
+        if 'publicationDate' in self._metadata:
+            value = self._metadata['publicationDate']
+            if value is None:
+                return ''
+            else:
+                return self._metadata['publicationDate']['date']
         else:
             return ''
 
@@ -199,5 +211,5 @@ class Article(Entity):
 
     def to_json(self, indent='    ', ensure_ascii: bool = False, include_full_render: bool = False) -> str:
         if include_full_render:
-            self._metadata['full_render'] = self._full_render
+            self._metadata['fullRender'] = self._full_render
         return super().to_json(indent, ensure_ascii)
