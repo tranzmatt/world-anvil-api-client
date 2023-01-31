@@ -71,7 +71,7 @@ class Category(Entity):
     @property
     def has_parent_category(self) -> bool:
         """Has this category a parent category?"""
-        return 'parent' in self._metadata
+        return 'parent' in self._metadata and self._metadata['parent'] is not None
 
     @property
     def parent_category(self) -> 'Category':
