@@ -71,7 +71,7 @@ class Category(Entity):
     @property
     def has_parent_category(self) -> bool:
         """Has this category a parent category?"""
-        return 'parent_category' in self._metadata
+        return 'parent' in self._metadata
 
     @property
     def parent_category(self) -> 'Category':
@@ -81,7 +81,7 @@ class Category(Entity):
         :raises NoParentCategoryException: No parent category present.
         """
         if self.has_parent_category:
-            return Category(self._client, self._client.category.get(self._metadata['parent_category']['id']))
+            return Category(self._client, self._client.category.get(self._metadata['parent']['id']))
         else:
             raise NoParentCategoryException(f"The category {self.title} has no parent category.")
 
