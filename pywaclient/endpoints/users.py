@@ -19,20 +19,35 @@ class UserEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.auth_user_path = 'user'
-        self.path = 'user/{0}'
+        self.identity_path = 'identity'
+        self.path = 'user'
         self.path_manuscripts = 'user/{0}/manuscripts'
         self.path_worlds = 'user/{0}/worlds'
-        self.authenticated_user_id = self.get()['id']
+        self.authenticated_user_id = self.identity()['id']
 
-    def get(self, identifier: Union[str, None] = None) -> Dict[str, Any]:
+    def identity(self):
+        """Get the user that is associated with the authentication token provided."""
+        return self._get_request(self.identity_path, {})
+
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get a specific user with its identifier or the authenticated user of the access token if
         no identifier is given.
 
-        :param identifier: Identifier of a specific user or None.
-        :return: User metadata.
+        :param identifier:  Identifier of a specific user or None.
+        :param granularity: A value between -1 and 0. Determines the returned metadata.
+        :return:            User metadata.
         """
-        return self._request(self.auth_user_path if identifier is None else self.path.format(identifier))
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+
+    def update(self, identifier: str, content: Dict[str, Any]) -> Dict[str, str]:
+        """
+
+        :param identifier:
+        :param content:
+        :return:
+        """
+
+
 
     def manuscripts(self, identifier: Union[str, None] = None, **kwargs) -> Optional[List[Dict[str, Any]]]:
         """Get a list of all the manuscripts of the authorized user or the user by id.
@@ -42,7 +57,7 @@ class UserEndpoint(Endpoint):
         """
         identifier = self.authenticated_user_id if identifier is None else identifier
         path = self.path_manuscripts.format(identifier)
-        manuscripts = self._request(path, **kwargs)
+        manuscripts = self._get_request(path, **kwargs)
         if manuscripts is not None and 'manuscripts' in manuscripts:
             return manuscripts['manuscripts']
         else:
@@ -56,7 +71,7 @@ class UserEndpoint(Endpoint):
         """
         identifier = self.authenticated_user_id if identifier is None else identifier
         path = self.path_worlds.format(identifier)
-        worlds_collection = self._request(path)
+        worlds_collection = self._get_request(path)
         if 'worlds' in worlds_collection:
             return worlds_collection['worlds']
         else:

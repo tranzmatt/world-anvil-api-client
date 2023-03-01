@@ -34,7 +34,7 @@ class WorldEndpoint(Endpoint):
         :param identifier: Identifier of the world.
         :return: World metadata.
         """
-        return self._request(self.path.format(identifier))
+        return self._get_request(self.path.format(identifier))
 
     def patch(self, identifier: str, content: Dict[str, Any]):
         """Patch the world configurations.

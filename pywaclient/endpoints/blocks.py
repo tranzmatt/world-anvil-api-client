@@ -27,4 +27,4 @@ class BlockEndpoint(Endpoint):
         :param identifier: Identifier of the block.
         :return: Block metadata.
         """
-        return self._request(self.path.format(identifier), **kwargs)
+        return self._get_request(self.path.format(identifier), **kwargs)

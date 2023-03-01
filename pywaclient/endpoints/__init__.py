@@ -24,8 +24,10 @@ from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalSer
 def _parse_response(path, response) -> str:
     if response.ok:
         data = response.json()
-        if 'id' in data:
-            return data['id']
+        if data['success']:
+            return data
+        else:
+            raise UnexpectedStatusException(response.status_code, data['error'], path)
     elif response.status_code == 403:
         raise AccessForbidden(path)
     elif response.status_code == 404:
@@ -41,36 +43,33 @@ class Endpoint:
     def __init__(self, client: 'AragornApiClient'):
         self.client = client
 
-    def _request(self, path: str, **kwargs) -> Optional[Dict[str, Any]]:
+    def _get_request(self, path: str, params: Dict[str, str]) -> Optional[Dict[str, Any]]:
         try:
-            response = requests.get(self.client.base_url + path, params=kwargs, headers=self.client.headers)
-            if response.ok:
-                return json.loads(response.text)
-            elif response.status_code == 403:
-                raise AccessForbidden(path)
-            elif response.status_code == 404:
-                raise ResourceNotFound(path)
-            elif response.status_code == 500:
-                raise InternalServerException(path)
-            else:
-                raise UnexpectedStatusException(response.status_code, response.reason, path)
+            response = requests.get(self.client.base_url + path, params=params, headers=self.client.headers)
+            return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _patch_request(self, path: str, content: Dict[str, Any]) -> str:
+    def _put_request(self, path: str, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         try:
-            response = requests.patch(self.client.base_url + path, json=content,
+            response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers)
+            return _parse_response(path, response)
+        except RequestException as err:
+            raise ConnectionException(str(err))
+
+    def _patch_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        try:
+            response = requests.patch(self.client.base_url + path, params=params, json=content,
                                       headers=self.client.headers)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _post_request(self, path: str, content: Dict[str, Any]) -> str:
+    def _post_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         try:
-            response = requests.post(self.client.base_url + path, json=content,
+            response = requests.post(self.client.base_url + path, params=params, json=content,
                                      headers=self.client.headers)
             return _parse_response(path, response)
-
         except RequestException as err:
             raise ConnectionException(str(err))
 
@@ -79,14 +78,13 @@ class Endpoint:
             response = requests.delete(self.client.base_url + path,
                                        headers=self.client.headers)
             return _parse_response(path, response)
-
         except RequestException as err:
             raise ConnectionException(str(err))
 
     def _scroll_collection(self, path: str, collection_tag: str, **kwargs) -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
-        result = self._request(path, **kwargs)
+        result = self._get_request(path, **kwargs)
         if collection_tag in result:
             items = result[collection_tag]
             while len(items) > 0:
@@ -95,7 +93,7 @@ class Endpoint:
                 offset += 1
                 kwargs['offset'] = offset * limit
 
-                result = self._request(path, **kwargs)
+                result = self._get_request(path, **kwargs)
                 if collection_tag not in result:
                     return
                 items = result[collection_tag]

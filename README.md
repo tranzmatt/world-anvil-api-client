@@ -17,11 +17,12 @@ api client or use the class wrapper with properties and access points.
 Instantiate the client:
 
 ```python
-from pywaclient.api import AragornApiClient
+from pywaclient.api import BoromirApiClient
 
-client = AragornApiClient(
+client = BoromirApiClient(
     '<YourScriptName>',
-    '<link-to-your-website-or-bot-repository>', '<version>', os.environ['WA_APPLICATION_KEY'], os.environ['WA_AUTH_TOKEN']
+    '<link-to-your-website-or-bot-repository>', '<version>', os.environ['WA_APPLICATION_KEY'],
+    os.environ['WA_AUTH_TOKEN']
 )
 ```
 

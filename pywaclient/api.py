@@ -21,7 +21,7 @@ from pywaclient.endpoints.users import UserEndpoint
 from pywaclient.endpoints.worlds import WorldEndpoint
 
 
-class AragornApiClient:
+class BoromirApiClient:
 
     def __init__(self,
                  name: str,
@@ -36,7 +36,7 @@ class AragornApiClient:
             'Accept': 'application/json',
             'User-Agent': f'{name} ({url}, {version})'
         }
-        self.base_url = 'https://www.worldanvil.com/api/aragorn/'
+        self.base_url = 'https://www.worldanvil.com/api/external/boromir/'
         self.block = BlockEndpoint(self)
         self.article = ArticleEndpoint(self)
         self.image = ImageEndpoint(self)

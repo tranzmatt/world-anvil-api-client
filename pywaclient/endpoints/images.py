@@ -27,7 +27,7 @@ class ImageEndpoint(Endpoint):
         :param identifier: Identifier of the image.
         :return: Image metadata.
         """
-        return self._request(self.path.format(identifier))
+        return self._get_request(self.path.format(identifier))
 
     def get_binary(self, identifier: str) -> Iterable[bytes]:
         """Get the image binary by identifier
@@ -35,5 +35,5 @@ class ImageEndpoint(Endpoint):
         :param identifier: Identifier of the image.
         :return: Iterable of image binary chunks.
         """
-        metadata = self._request(self.path.format(identifier))
+        metadata = self._get_request(self.path.format(identifier))
         return Endpoint._download_binary(metadata['url'])

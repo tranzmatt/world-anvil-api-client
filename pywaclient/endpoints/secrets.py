@@ -28,4 +28,4 @@ class SecretEndpoint(Endpoint):
         :keyword return_error: bool - determines if the function returns errors or not.
         :return: Image metadata.
         """
-        return self._request(self.path.format(identifier), **kwargs)
+        return self._get_request(self.path.format(identifier), **kwargs)

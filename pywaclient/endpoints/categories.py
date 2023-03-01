@@ -27,4 +27,4 @@ class CategoryEndpoint(Endpoint):
         :param identifier: The identifier of the category.
         :return: category metadata
         """
-        return self._request(self.path.format(identifier), **kwargs)
+        return self._get_request(self.path.format(identifier), **kwargs)

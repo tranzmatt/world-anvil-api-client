@@ -21,8 +21,8 @@ from pywaclient.models.world import World
 
 class User(Entity):
 
-    def __init__(self, client: 'AragornApiClient', identifier: Optional[str] = None):
-        metadata = client.user.get(identifier)
+    def __init__(self, client: 'AragornApiClient', identifier: str):
+        metadata = client.user.get(identifier, 0)
         super().__init__(client, metadata)
 
     @property

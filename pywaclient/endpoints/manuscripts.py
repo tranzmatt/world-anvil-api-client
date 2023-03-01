@@ -29,7 +29,7 @@ class ManuscriptEndpoint(Endpoint):
         :param identifier: Identifier of the manuscript.
         :return: Manuscript metadata.
         """
-        return self._request(self.path.format(identifier))
+        return self._get_request(self.path.format(identifier))
 
     def get_active_version(self, identifier: str) -> Dict[str, str]:
         """Get the current active version of the manuscript.
@@ -53,7 +53,7 @@ class ManuscriptEndpoint(Endpoint):
         :param identifier: Identifier of the manuscript version.
         :return: Manuscript version metadata.
         """
-        return self._request(self.path_version.format(identifier))
+        return self._get_request(self.path_version.format(identifier))
 
     def export(self, identifier: str) -> Dict[str, Any]:
         """Export the content of the active manuscript version.
@@ -75,4 +75,4 @@ class ManuscriptEndpoint(Endpoint):
         :param identifier: Identifier of the manuscript version.
         :return: Parts of the manuscript version with content or none if there are no parts.
         """
-        return self._request(self.path_version_export.format(identifier))
+        return self._get_request(self.path_version_export.format(identifier))
