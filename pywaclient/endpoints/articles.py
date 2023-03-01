@@ -28,7 +28,6 @@ class ArticleEndpoint(Endpoint):
         :param identifier:  The identifier of the article.
         :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
                             api.
-        :keyword *          Any other params for the request if necessary.
         :return:            Article metadata
         """
         return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
