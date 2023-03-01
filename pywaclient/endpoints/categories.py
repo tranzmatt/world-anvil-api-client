@@ -19,12 +19,63 @@ class CategoryEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'category/{0}'
+        self.path = 'category'
+        self.path_articles = 'category/articles'
 
-    def get(self, identifier: str, **kwargs) -> Dict[str, Any]:
+    def get(self, identifier: str, granularity: int) -> Dict:
         """Get the metadata of a specific category.
 
-        :param identifier: The identifier of the category.
-        :return: category metadata
+        :param identifier:  The identifier of the category.
+        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
+                            api.
+        :return:            Category metadata
         """
-        return self._get_request(self.path.format(identifier), **kwargs)
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+
+    def put(self, content: Dict[str, Any]) -> Dict:
+        """Create a new category. Required parameters for the creation of this entity are "title" and "world".
+
+        :param content:     The content to create the category.
+        :return:            Category metadata
+        """
+        return self._put_request(self.path, content)
+
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Update (patch) the content of a category.
+
+        {
+            "state":"private",
+            "bookcover":{
+                "id":{{imageId}}
+            }
+        }
+
+        :param identifier:  The id of the category to be updated.
+        :param content:     All the fields that should be updated.
+        :return:            Metadata of the updated category.
+        """
+        return self._patch_request(self.path, {'id': identifier}, content)
+
+    def delete(self, identifier: str):
+        """
+        Delete a category.
+
+        :param identifier:  The id of the category to be deleted.
+        """
+        self._delete_request(self.path, {'id': identifier})
+
+    def post(self, world_id: str, category_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+        """
+        List all articles by a category given, filtered with a limit of entities shown and an offset.
+
+        :param world_id:    The id of the world the articles should be returned from.
+        :param category_id: The id of the category to return the articles from. To get articles without a category set
+                            this value to -1.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        return self._post_request(self.path_articles,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})
