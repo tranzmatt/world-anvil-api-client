@@ -19,12 +19,68 @@ class BlockEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'block/{0}'
+        self.path = 'block'
+        self.path_blockfolders = 'blockfolder/blocks'
 
-    def get(self, identifier: str, **kwargs) -> Dict[str, Any]:
-        """Get a specific block by id.
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
+        """Get the metadata of a specific block.
 
-        :param identifier: Identifier of the block.
-        :return: Block metadata.
+        :param identifier:  The identifier of the block.
+        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
+                            api.
+        :return:            Block data
         """
-        return self._get_request(self.path.format(identifier), **kwargs)
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+
+    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Create a new statblock. Required parameters for the creation of this entity are "title" and "RPGSRD" (RPG system).
+
+        {
+            "title":"New Block",
+            "RPGSRD":{
+                "id":"{{RPGSRDId}}"
+            }
+        }
+
+        :param content:     Data of the new block with at least the required fields.
+        :return:            Data of the created block with the id.
+        """
+        return self._put_request(self.path, content)
+
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Update (patch) the content of a statblock.
+
+        {
+            "title": "Updated Block"
+        }
+
+        :param identifier:  The id of the statblock to be updated.
+        :param content:     All the fields that should be updated.
+        :return:            Data of the statblock.
+        """
+        return self._patch_request(self.path, {'id': identifier}, content)
+
+    def delete(self, identifier: str):
+        """
+        Delete a statblock.
+
+        :param identifier:  The id of the statblock to be deleted.
+        """
+        self._delete_request(self.path, {'id': identifier})
+
+    def post(self, world_id: str, folder_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+        """
+        List all statblocks by a world given, filtered with a limit of entities shown and an offset.
+
+        :param world_id:    The id of the world the articles should be returned from.
+        :param folder_id: The id of the category to return the articles from. To get articles without a category set
+                            this value to -1.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        return self._post_request(self.path_articles,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset, 'category': {'id': folder_id}})
