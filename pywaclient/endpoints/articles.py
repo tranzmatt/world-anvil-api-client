@@ -22,7 +22,7 @@ class ArticleEndpoint(Endpoint):
         super().__init__(client)
         self.path = 'article'
 
-    def get(self, identifier: str, granularity: int) -> Dict:
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific article.
 
         :param identifier:  The identifier of the article.
@@ -32,7 +32,7 @@ class ArticleEndpoint(Endpoint):
         """
         return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
-    def put(self, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
         Create a new article. Required parameters for the creation of this entity are "title", "templateType" and "world".
 
@@ -49,7 +49,7 @@ class ArticleEndpoint(Endpoint):
         """
         return self._put_request(self.path, content)
 
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
         """
         Update (patch) the content of an article.
 
