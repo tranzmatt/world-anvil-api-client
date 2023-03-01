@@ -82,17 +82,17 @@ class Endpoint:
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _scroll_collection(self, path: str, collection_tag: str) -> Iterable[Dict[str, Any]]:
+    def _scroll_collection(self, path: str, params: Dict[str, str], collection_tag: str) -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
-        collection = self._post_request(path, {}, {'limit': limit, 'offset': offset})
+        collection = self._post_request(path, params, {'limit': limit, 'offset': offset})
         if collection['success']:
             items = collection[collection_tag]
             while len(items) > 0:
                 for item in items:
                     yield item
                 offset = offset + limit
-                collection = self._post_request(path, {}, {'limit': limit, 'offset': offset})
+                collection = self._post_request(path, params, {'limit': limit, 'offset': offset})
                 items = collection[collection_tag]
 
     @staticmethod
