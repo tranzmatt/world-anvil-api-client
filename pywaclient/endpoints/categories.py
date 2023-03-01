@@ -65,7 +65,7 @@ class CategoryEndpoint(Endpoint):
         """
         self._delete_request(self.path, {'id': identifier})
 
-    def post(self, world_id: str, category_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+    def articles(self, world_id: str, category_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
         """
         List all articles by a category given, filtered with a limit of entities shown and an offset.
 

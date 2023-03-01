@@ -70,7 +70,23 @@ class BlockEndpoint(Endpoint):
         """
         self._delete_request(self.path, {'id': identifier})
 
-    def post(self, world_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+
+    def blocks(self, world_id: str, folder_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+        """
+        List all statblocks by a world and folder id given, filtered with a limit of entities shown and an offset.
+
+        :param world_id:    The id of the world the articles should be returned from.
+        :param folder_id: The id of the category to return the articles from. To get articles without a category set
+                            this value to -1.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        return self._post_request(self.path,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset, 'category': {'id': folder_id}})
+
+    def folders(self, world_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
         """
         List all block folders by a world given, filtered with a limit of entities shown and an offset.
 
