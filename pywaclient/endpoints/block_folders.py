@@ -84,17 +84,4 @@ class BlockEndpoint(Endpoint):
         """
         return self._post_request(self.path,
                                   {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'category': {'id': folder_id}})
-
-    def folders(self, world_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
-        """
-        List all block folders by a world given, filtered with a limit of entities shown and an offset.
-
-        :param world_id:    The id of the world the folders should be returned from.
-        :param limit:       Determines how many folders are returned. Value between 1 and 50.
-        :param offset:      Determines the offset at which folders are returned. Has to be a positive integer.
-        :return:
-        """
-        return self._post_request(self.paths,
-                                  {'id': world_id},
-                                  {'limit': limit, 'offset': offset})
+                                  {'limit': limit, 'offset': offset, 'folder': {'id': folder_id}})

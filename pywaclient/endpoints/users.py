@@ -11,7 +11,8 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Union, Any, List, Optional
+from typing import Dict, Any, Iterable
+
 from pywaclient.endpoints import Endpoint
 
 
@@ -21,9 +22,8 @@ class UserEndpoint(Endpoint):
         super().__init__(client)
         self.identity_path = 'identity'
         self.path = 'user'
-        self.path_manuscripts = 'user/{0}/manuscripts'
-        self.path_worlds = 'user/{0}/worlds'
-        self.authenticated_user_id = self.identity()['id']
+        self.path_blocktemplates = 'user/blocktemplates'
+        self.path_worlds = 'user/worlds'
 
     def identity(self):
         """Get the user that is associated with the authentication token provided."""
@@ -40,39 +40,34 @@ class UserEndpoint(Endpoint):
         return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
     def update(self, identifier: str, content: Dict[str, Any]) -> Dict[str, str]:
+        """Update (patch) the content of a user.
+
+        :param identifier:  The identifier of the user.
+        :param content:     The fields to be updated.
+        :return:            Basic user metadata.
         """
+        return self._patch_request(self.path, {'id': identifier}, content)
 
-        :param identifier:
-        :param content:
-        :return:
+    def block_templates(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Returns a list of all the block templates owned by this user.
+
+        :param identifier:  The identifier of the user that the block templates should be returned from.
+        :return:            An iterable of the block template entities.
         """
+        return self._scroll_collection(self.path_blocktemplates, {'id': identifier}, 'entities')
 
+    def worlds(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Returns a list of all worlds owned by this user.
 
-
-    def manuscripts(self, identifier: Union[str, None] = None, **kwargs) -> Optional[List[Dict[str, Any]]]:
-        """Get a list of all the manuscripts of the authorized user or the user by id.
-
-        :param identifier: Identifier of a specific user or None.
-        :return: List of minimalist manuscript metadata.
+        :param identifier:  The identifier of the user that the worlds should be returned from.
+        :return:            An iterable of the world entities.
         """
-        identifier = self.authenticated_user_id if identifier is None else identifier
-        path = self.path_manuscripts.format(identifier)
-        manuscripts = self._get_request(path, **kwargs)
-        if manuscripts is not None and 'manuscripts' in manuscripts:
-            return manuscripts['manuscripts']
-        else:
-            return None
+        return self._scroll_collection(self.path_worlds, {'id': identifier}, 'owned')
 
-    def worlds(self, identifier: Union[str, None] = None) -> Optional[List[Dict[str, Any]]]:
-        """Get a list of all the worlds of the authorized user or the user by id.
+    def authored_worlds(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Returns a list of all worlds that the user can author (co-owner, editor, writer).
 
-        :param identifier: Identifier of a specific user or None.
-        :return: List of minimalist worlds metadata.
+        :param identifier:  The identifier of the user that the worlds should be returned from.
+        :return:            An iterable of the world entities.
         """
-        identifier = self.authenticated_user_id if identifier is None else identifier
-        path = self.path_worlds.format(identifier)
-        worlds_collection = self._get_request(path)
-        if 'worlds' in worlds_collection:
-            return worlds_collection['worlds']
-        else:
-            return None
+        return self._scroll_collection(self.path_worlds, {'id': identifier}, 'author')

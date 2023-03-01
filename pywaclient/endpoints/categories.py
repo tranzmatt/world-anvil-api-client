@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, Iterable
 from pywaclient.endpoints import Endpoint
 
 
@@ -65,17 +65,22 @@ class CategoryEndpoint(Endpoint):
         """
         self._delete_request(self.path, {'id': identifier})
 
-    def articles(self, world_id: str, category_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+    def articles(self, world_id: str, category_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
         List all articles by a category given, filtered with a limit of entities shown and an offset.
 
         :param world_id:    The id of the world the articles should be returned from.
         :param category_id: The id of the category to return the articles from. To get articles without a category set
-                            this value to -1.
+                            this value to -1. This does not return articles that have a parent article instead of a
+                            category.
+        :param complete     Ignore limit and offset and return all the articles as an iterable. Will fetch a new batch
+                            every 50 articles.
         :param limit:       Determines how many articles are returned. Value between 1 and 50.
         :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
         :return:
         """
+        if complete:
+            return self._scroll_collection(self.path_articles, 'entities')
         return self._post_request(self.path_articles,
                                   {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})
+                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})['entities']
