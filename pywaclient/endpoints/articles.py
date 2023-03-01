@@ -12,6 +12,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 from typing import Dict, Any, Optional
+
 from pywaclient.endpoints import Endpoint
 
 
@@ -19,8 +20,7 @@ class ArticleEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'article/{0}'
-        self.path_no_id = 'article'
+        self.path = 'article'
 
     def get(self, identifier: str, granularity: int) -> Dict:
         """Get the metadata of a specific article.
@@ -31,7 +31,7 @@ class ArticleEndpoint(Endpoint):
         :keyword *          Any other params for the request if necessary.
         :return:            Article metadata
         """
-        return self._get_request(self.path.format(identifier), {'granularity': str(granularity)})
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
     def put(self, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
@@ -48,10 +48,9 @@ class ArticleEndpoint(Endpoint):
         :param content:     Metadata of the new article with at least he required fields.
         :return:            Metadata of the created article with the id.
         """
-        return self._put_request(self.path_no_id, content)
+        return self._put_request(self.path, content)
 
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> str:
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
         Update (patch) the content of an article.
 
@@ -66,22 +65,7 @@ class ArticleEndpoint(Endpoint):
         :param content:     All the fields that should be updated.
         :return:            Metadata of the article.
         """
-        return self._patch_request(self.path_no_id, {'id', identifier}, content)
-
-    def post(self, world_id: str, category_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
-        """
-        List all articles by a category given, filtered with a limit of entities shown and an offset.
-
-        :param world_id:    The id of the world the articles should be returned from.
-        :param category_id: The id of the category to return the articles from. To get articles without a category set
-                            this value to -1.
-        :param limit:       Determines how many articles are returned. Value between 1 and 50.
-        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
-        :return:
-        """
-        return self._post_request(self.path_no_id,
-                                  {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})
+        return self._patch_request(self.path, {'id': identifier}, content)
 
     def delete(self, identifier: str):
         """
@@ -89,4 +73,4 @@ class ArticleEndpoint(Endpoint):
 
         :param identifier:  The id of the article to be deleted.
         """
-        self._delete_request(self.path.format(identifier))
+        self._delete_request(self.path, {'id': identifier})

@@ -12,42 +12,57 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 import os
-import unittest
 from time import sleep
 
 from models.user import User
-from pywaclient.api import AragornApiClient
-
-
-class TestArticleEndpoint(unittest.TestCase):
-
-    def setUp(self):
-        self.client = AragornApiClient(
-            name='TEST APPLICATION',
-            url='https://gitlab.com/SoulLink/world-anvil-api-client',
-            application_key=os.environ.get('WA_APPLICATION_KEY'),
-            authentication_token=os.environ.get('WA_AUTH_TOKEN'),
-            version='0.1.0'
-        )
-        self.maxDiff = None
-        self.user = User(self.client)
-
-    def test_get_private_article_by_co_owner(self):
-        article = self.client.article.get('0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
-        self.assertEqual(article['id'], '0de4a4a5-de6e-4e6d-b4e6-82f73257633a')
-
-    def test_article(self):
-        article = self.client.article.get('48d301ff-9547-4593-8647-bea70070dc6c')
-        self.assertEqual(article['id'], '48d301ff-9547-4593-8647-bea70070dc6c')
-
-    def test_post_article(self):
-        identifier = self.client.article.post(
-            {'title': 'Test Article Creation', 'template': 'article', 'world': 'daae0a12-f3c3-4978-b571-b5313e3c1741'}
-        )
-        self.client.article.patch(identifier, {'content': 'Some Content'})
-        sleep(1)
-        self.client.article.delete(identifier)
-
+from pywaclient.api import BoromirApiClient
 
 if __name__ == '__main__':
-    unittest.main()
+    world_id = 'daae0a12-f3c3-4978-b571-b5313e3c1741'
+    client = BoromirApiClient(
+        name='TEST APPLICATION',
+        url='https://gitlab.com/SoulLink/world-anvil-api-client',
+        application_key=os.environ.get('WA_APPLICATION_KEY'),
+        authentication_token=os.environ.get('WA_AUTH_TOKEN'),
+        version='0.1.0'
+    )
+    user = User(client, client.user.authenticated_user_id)
+    test_article_1 = client.article.put(
+        {
+            'title': 'Test Article Creation',
+            'templateType': 'article',
+            'world': {
+                'id': world_id}
+        }
+    )
+    test_article_2 = client.article.put(
+        {
+            'title': 'Test Article Creation 2',
+            'templateType': 'article',
+            'world': {
+                'id': world_id}
+        }
+    )
+    response_patch_article_2 = client.article.patch(
+        test_article_2['id'],
+        {
+            'excerpt': 'This is an excerpt for an article.'
+        }
+    )
+
+    full_test_article_2 = client.article.get(
+        test_article_2['id'],
+        2
+    )
+
+    assert full_test_article_2['excerpt'] == 'This is an excerpt for an article.'
+
+    list_of_articles_without_category = client.article.post(
+        world_id,
+        "-1"
+    )
+
+    print(list_of_articles_without_category)
+
+    client.article.delete(test_article_1['id'])
+    client.article.delete(test_article_2['id'])
