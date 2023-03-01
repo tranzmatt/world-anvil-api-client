@@ -21,107 +21,293 @@ class WorldEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'world/{0}'
-        self.path_articles = 'world/{0}/articles'
-        self.path_categories = 'world/{0}/categories'
-        self.path_secrets = 'world/{0}/secrets'
-        self.path_blocks = 'world/{0}/blocks'
-        self.path_images = 'world/{0}/images'
+        self.path = 'world'
+        self.path_categories = 'world/categories'
+        self.path_block_folders = 'world/blockfolders'
+        self.path_variable_collections = 'world/variablecollections'
+        self.path_subscriber_groups = 'world/subscribergroups'
+        self.path_secrets = 'world/secrets'
+        self.path_manuscripts = 'world/manuscripts'
+        self.path_maps = 'world/maps'
+        self.path_images = 'world/images'
+        self.path_histories = 'world/histories'
+        self.path_timelines = 'world/timelines'
+        self.path_chronicles = 'world/chronicles'
+        self.path_canvases = 'world/canvases'
 
-    def get(self, identifier: str) -> Dict:
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific world.
 
-        :param identifier: Identifier of the world.
-        :return: World metadata.
+        :param identifier:  Identifier of the world.
+        :param granularity: The level of details of the returned metadata. Is a number from -1 to 2.
+        :return:            World metadata.
         """
-        return self._get_request(self.path.format(identifier))
+        assert -1 <= granularity <= 2
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
-    def patch(self, identifier: str, content: Dict[str, Any]):
-        """Patch the world configurations.
-
-        :param identifier: The identifier of the world.
-        :param content: Check the documentation for the accepted fields.
-        :return: The id of the updated world.
+    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        return self._patch_request(self.path.format(identifier), content)
+        Create a new world. Required parameters for the creation of this entity are "title".
 
-    def articles(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
-        """Retrieve all the article metadata from a world.
+        {
+            "title": "A bright new World"
+        }
 
-        :param identifier: Identifier of the world.
-        :keyword term: A string to query in the data. Will exclude any articles which do not contain this
-                        term. Searches the following fields: title, tags, vignette content, sidebar elements,
-                        footer and notes.
-        :keyword order_by: The field the articles should be ordered by. Allowed values:
-                            id (DEFAULT) | title | notification_date | creation_date
-        :keyword trajectory: ASC (DEFAULT) | DESC
-        :return: Iterator over article metadata.
+        :param content:     The fields and their values with which to create the new world.
+        :return:            The entity of the new world.
         """
-        for key in kwargs:
-            assert key in ['term', 'order_by', 'trajectory']
-            if key == 'order_by':
-                assert kwargs[key] in ['id', 'title', 'notification_date', 'creation_date']
-            if key == 'trajectory':
-                assert kwargs[key] in ['ASC', 'DESC']
-        return self._scroll_collection(self.path_articles.format(identifier), 'articles', **kwargs)
+        return self._put_request(self.path, content)
 
-    def categories(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
-        """Returns a generator for all the categories in the world with the given identifier.
-        Each category object contains the full category entity.
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
+        """Update (patch) the world configuration and fields.
 
-        :param identifier: Identifier of the world.
-        :keyword term: A string to query in the data.
-        :keyword order_by: Categories can be ordered by 'name' (default) or 'creation date'
-        :keyword trajectory: 'ASC' (DEFAULT) | 'DESC'
-        :return: Iterator for categories.
+        :param identifier:  The identifier of the world.
+        :param content:     The fields and values which should be updated.
+        :return:            The world entity.
         """
-        for key in kwargs:
-            assert key in ['term', 'order_by', 'trajectory']
-            if key == 'order_by':
-                assert kwargs[key] in ['name', 'creation_date']
-            if key == 'trajectory':
-                assert kwargs[key] in ['ASC', 'DESC']
-        return self._scroll_collection(self.path_categories.format(identifier), 'categories', **kwargs)
+        return self._patch_request(self.path, {'id': identifier}, content)
 
-    def secrets(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
-        """Returns a generator for all the secrets in the world with the given identifier.
-        Each secret object contains the full secret entity.
-
-        :param identifier: Identifier of the world.
-        :return: Iterator for secrets.
+    def delete(self, identifier: str):
         """
-        return self._scroll_collection(self.path_secrets.format(identifier), 'secrets', **kwargs)
+        Delete a world.
 
-    def blocks(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
-        """Retrieve all the block metadata from a world.
-
-        :param identifier: Identifier of the world.
-        :keyword order_by: The field the blocks should be ordered by. Allowed values:
-                            id (DEFAULT) | title
-        :keyword trajectory: ASC (DEFAULT) | DESC
-        :return: Iterator over block metadata.
+        :param identifier:  The id of the world to be deleted.
         """
-        for key in kwargs:
-            assert key in ['order_by', 'trajectory']
-            if key == 'order_by':
-                assert kwargs[key] in ['id', 'title']
-            if key == 'trajectory':
-                assert kwargs[key] in ['ASC', 'DESC']
-        return self._scroll_collection(self.path_blocks.format(identifier), 'blocks', **kwargs)
+        self._delete_request(self.path, {'id': identifier})
 
-    def images(self, identifier: str, **kwargs) -> Iterable[Dict[str, Any]]:
-        """Retrieve all the image metadata from a world.
-
-        :param identifier: Identifier of the world.
-        :keyword order_by: The field the images should be ordered by. Allowed values:
-                            id (DEFAULT) | title
-        :keyword trajectory: ASC (DEFAULT) | DESC
-        :return: Iterator over image metadata.
+    def categories(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
         """
-        for key in kwargs:
-            assert key in ['order_by', 'trajectory']
-            if key == 'order_by':
-                assert kwargs[key] in ['id', 'title']
-            if key == 'trajectory':
-                assert kwargs[key] in ['ASC', 'DESC']
-        return self._scroll_collection(self.path_images.format(identifier), 'images', **kwargs)
+        List all categories by a world given, filtered with a limit of entities shown and an offset.
+
+        :param world_id:    The id of the world the folders should be returned from.
+        :param complete:    Return the entire list of entities as a list. Only loads 50 categories at a time.
+        :param limit:       Determines how many folders are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which folders are returned. Has to be a positive integer.
+        :return:
+        """
+        if complete:
+            return self._scroll_collection(self.path_categories, {'id': world_id}, 'entities')
+        return self._post_request(self.path_categories,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def statblock_folders(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all statblock folders of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of statblock folder entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_block_folders, {'id': world_id}, 'entities')
+        return self._post_request(self.path_block_folders,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def variable_collections(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all variable collections of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of variable collection entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_variable_collections, {'id': world_id}, 'entities')
+        return self._post_request(self.path_variable_collections,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def subscriber_groups(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all subscriber groups of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of subscriber group entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_subscriber_groups, {'id': world_id}, 'entities')
+        return self._post_request(self.path_subscriber_groups,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def secrets(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all secrets of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of secret entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_secrets, {'id': world_id}, 'entities')
+        return self._post_request(self.path_secrets,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def manuscripts(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all manuscripts of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of manuscript entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_manuscripts, {'id': world_id}, 'entities')
+        return self._post_request(self.path_manuscripts,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def maps(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all maps of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of map entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_maps, {'id': world_id}, 'entities')
+        return self._post_request(self.path_maps,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def images(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all images of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of image entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_images, {'id': world_id}, 'entities')
+        return self._post_request(self.path_images,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def histories(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all histories of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of history entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_histories, {'id': world_id}, 'entities')
+        return self._post_request(self.path_histories,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def timelines(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all timelines of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of timeline entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_timelines, {'id': world_id}, 'entities')
+        return self._post_request(self.path_timelines,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def chronicles(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all chronicles of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of chronicle entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_chronicles, {'id': world_id}, 'entities')
+        return self._post_request(self.path_chronicles,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+
+    def canvases(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
+        Dict[str, Any]]:
+        """
+        List all canvases of a specific world.
+
+        :param world_id:    The id of the world
+        :param complete:    Return the entire list of entities as an iterable. This ignores limit and offset when
+                            set to true.
+        :param limit:       The number of entries returned per request. 1 <= limit <= 50
+        :param offset:      The offset in the list of entries to return from. offset >=
+        :return:            An iterable of canvas entities.
+        """
+        assert 1 <= limit <= 50
+        assert offset >= 0
+        if complete:
+            return self._scroll_collection(self.path_canvases, {'id': world_id}, 'entities')
+        return self._post_request(self.path_canvases,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset})['entities']
