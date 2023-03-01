@@ -21,7 +21,7 @@ from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalSer
     UnexpectedStatusException, ConnectionException
 
 
-def _parse_response(path, response) -> str:
+def _parse_response(path, response) -> Dict[str, Any]:
     if response.ok:
         data = response.json()
         if data['success']:
@@ -43,21 +43,21 @@ class Endpoint:
     def __init__(self, client: 'AragornApiClient'):
         self.client = client
 
-    def _get_request(self, path: str, params: Dict[str, str]) -> Optional[Dict[str, Any]]:
+    def _get_request(self, path: str, params: Dict[str, str]) -> Dict[str, Any]:
         try:
             response = requests.get(self.client.base_url + path, params=params, headers=self.client.headers)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _put_request(self, path: str, content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _put_request(self, path: str, content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _patch_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _patch_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.patch(self.client.base_url + path, params=params, json=content,
                                       headers=self.client.headers)
@@ -65,7 +65,7 @@ class Endpoint:
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _post_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _post_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.post(self.client.base_url + path, params=params, json=content,
                                      headers=self.client.headers)
@@ -73,9 +73,10 @@ class Endpoint:
         except RequestException as err:
             raise ConnectionException(str(err))
 
-    def _delete_request(self, path: str):
+    def _delete_request(self, path: str, params: Dict[str, str]):
         try:
             response = requests.delete(self.client.base_url + path,
+                                       params=params,
                                        headers=self.client.headers)
             return _parse_response(path, response)
         except RequestException as err:
