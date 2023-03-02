@@ -25,6 +25,7 @@ from pywaclient.endpoints.users import UserEndpoint
 from pywaclient.endpoints.worlds import WorldEndpoint
 from pywaclient.endpoints.subscriber_groups import SubscriberGroupEndpoint
 from pywaclient.endpoints.histories import HistoryEndpoint
+from pywaclient.endpoints.timelines import TimelineEndpoint
 
 
 class BoromirApiClient:
@@ -59,3 +60,4 @@ class BoromirApiClient:
         self.subscriber_group = SubscriberGroupEndpoint(self)
         self.maps = MapEndpoint(self)
         self.histories = HistoryEndpoint(self)
+        self.timelines = TimelineEndpoint(self)
