@@ -47,3 +47,14 @@ if __name__ == '__main__':
 
     client.article.delete(test_article_1['id'])
     client.article.delete(test_article_2['id'])
+
+    article_with_a_lot_of_views = client.article.put(
+        {
+            'title': 'An article with a lot of views.',
+            'templateType': 'article',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
+    print(client.article.get(article_with_a_lot_of_views['id'], 2))

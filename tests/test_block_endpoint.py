@@ -15,11 +15,17 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
+    block = client.block.get('678589', 2)
+    print(block)
+
     test_block_1 = client.block.put(
         {
             "title": "New Block",
             "RPGSRD": {
                 "id": "273"
+            },
+            'template': {
+                'id': '27'
             }
         }
     )

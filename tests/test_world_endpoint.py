@@ -11,13 +11,82 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+from collections import Counter
 
+from pywaclient.exceptions import UnprocessableDataProvided
 from init_client import client
 
 if __name__ == '__main__':
-    test_world = client.world.put(
-        {
-            'title': 'Temporary Test World'
-        }
-    )
-    client.world.delete(test_world['id'])
+    wbtv = 'a86b6da9-6ba2-413a-87d9-ee98cbc6d9b9'
+
+    result = client.world.get(wbtv, 2)
+
+    counter = Counter()
+    try:
+        for a in client.world.categories(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.chronicles(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.timelines(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.maps(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.manuscripts(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.images(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    # counter = Counter()
+    # try:
+    #     for a in client.world.variable_collections(wbtv):
+    #         counter.update([a['id']])
+    #     print(counter)
+    # except UnprocessableDataProvided as err:
+    #     print(err.status)
+    #     print(err.error_summary)
+    #     print(err.error_tracestack)

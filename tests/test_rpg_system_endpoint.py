@@ -11,10 +11,28 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-
+from pywaclient.exceptions import UnprocessableDataProvided, InternalServerException
 from init_client import client
 
 if __name__ == '__main__':
-
+    keys = set()
     for item in client.rpg_systems.list():
+        if item['id'] not in [274, 267, 14, 18, 288, 287, 501, 358, 366, 372]:
+            try:
+                system = client.rpg_systems.get(item['id'], 2)
+            except UnprocessableDataProvided as err:
+                print(item['id'], item['title'])
+                print(err.status)
+                print(err.error_summary)
+                print(err.error_tracestack)
+            except InternalServerException as err:
+                print('Internal Server Error', item['id'], item['title'])
+        else:
+            print(item['title'], item['id'])
+        keys.update(system.keys())
         assert item['entityClass'] == 'RPGSRD'
+    print(keys)
+
+    {'styles', 'entityClass', 'blockTemplates', 'url', 'publisher', 'author', 'campaigns', 'slug', 'subscribergroups',
+     'folderId', 'state', 'blocks', 'worlds', 'description', 'success', 'icon', 'isDraft', 'heroesEnabled', 'title',
+     'id', 'weight', 'updateDate', 'copyright', 'isWip', 'characters', 'reference', 'logo', 'isEditable', 'tags'}
