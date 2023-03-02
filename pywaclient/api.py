@@ -28,6 +28,8 @@ from pywaclient.endpoints.histories import HistoryEndpoint
 from pywaclient.endpoints.timelines import TimelineEndpoint
 from pywaclient.endpoints.chronicles import ChronicleEndpoint
 from pywaclient.endpoints.canvas import CanvasEndpoint
+from pywaclient.endpoints.block_templates import BlockTemplateEndpoint
+from pywaclient.endpoints.block_template_parts import BlockTemplatePartEndpoint
 
 
 class BoromirApiClient:
@@ -65,3 +67,5 @@ class BoromirApiClient:
         self.timelines = TimelineEndpoint(self)
         self.canvas = CanvasEndpoint(self)
         self.chronicles = ChronicleEndpoint(self)
+        self.block_templates = BlockTemplateEndpoint(self)
+        self.block_template_parts = BlockTemplatePartEndpoint(self)
