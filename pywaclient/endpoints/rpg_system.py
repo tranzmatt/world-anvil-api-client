@@ -20,7 +20,18 @@ class RpgSystemEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'rpgsystems'
+        self.path = 'rpgsystem'
+        self.list_path = 'rpgsystems'
+
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
+        """Get the metadata of a specific rpg system.
+
+        :param identifier:  The identifier of the article.
+        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
+                            api.
+        :return:            RPG System metadata
+        """
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
     def list(self, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
@@ -32,7 +43,7 @@ class RpgSystemEndpoint(Endpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.path, {}, 'entities')
+            return self._scroll_collection(self.list_path, {}, 'entities')
         assert offset >= 0
         assert 1 <= limit <= 50
-        return self._post_request(self.path, {}, {'limit': limit, 'offset': offset})['entities']
+        return self._post_request(self.list_path, {}, {'limit': limit, 'offset': offset})['entities']
