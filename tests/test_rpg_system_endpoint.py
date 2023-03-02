@@ -16,10 +16,10 @@ from init_client import client
 
 if __name__ == '__main__':
     keys = set()
-    for item in client.rpg_systems.list():
+    for item in client.rpg_system.list():
         if item['id'] not in [274, 267, 14, 18, 288, 287, 501, 358, 366, 372]:
             try:
-                system = client.rpg_systems.get(item['id'], 2)
+                system = client.rpg_system.get(item['id'], 2)
             except UnprocessableDataProvided as err:
                 print(item['id'], item['title'])
                 print(err.status)

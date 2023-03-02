@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_histories_1 = client.histories.put(
+    test_histories_1 = client.history.put(
         {
             'title': 'Test Histories Creation',
             "year":"5545",
@@ -24,7 +24,7 @@ if __name__ == '__main__':
             }
         }
     )
-    test_histories_2 = client.histories.put(
+    test_histories_2 = client.history.put(
         {
             'title': 'Test Histories Creation 2',
             'templateType': 'histories',
@@ -32,24 +32,24 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
-    response_patch_histories_2 = client.histories.patch(
+    response_patch_histories_2 = client.history.patch(
         test_histories_2['id'],
         {
             'excerpt': 'This is an excerpt for an histories.'
         }
     )
 
-    full_test_histories_2 = client.histories.get(
+    full_test_histories_2 = client.history.get(
         test_histories_2['id'],
         2
     )
 
     assert full_test_histories_2['excerpt'] == 'This is an excerpt for an histories.'
 
-    client.histories.delete(test_histories_1['id'])
-    client.histories.delete(test_histories_2['id'])
+    client.history.delete(test_histories_1['id'])
+    client.history.delete(test_histories_2['id'])
 
-    histories_with_a_lot_of_views = client.histories.put(
+    histories_with_a_lot_of_views = client.history.put(
         {
             'title': 'An histories with a lot of views.',
             'templateType': 'histories',
@@ -58,4 +58,4 @@ if __name__ == '__main__':
             }
         }
     )
-    print(client.histories.get(histories_with_a_lot_of_views['id'], 2))
+    print(client.history.get(histories_with_a_lot_of_views['id'], 2))

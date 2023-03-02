@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_timelines_1 = client.timelines.put(
+    test_timelines_1 = client.timeline.put(
         {
             'title': 'Test Timelines Creation',
             'world': {
@@ -23,31 +23,31 @@ if __name__ == '__main__':
             }
         }
     )
-    test_timelines_2 = client.timelines.put(
+    test_timelines_2 = client.timeline.put(
         {
             'title': 'Test Timelines Creation 2',
             'world': {
                 'id': world_id}
         }
     )
-    response_patch_timelines_2 = client.timelines.patch(
+    response_patch_timelines_2 = client.timeline.patch(
         test_timelines_2['id'],
         {
             'excerpt': 'This is an excerpt for an timelines.'
         }
     )
 
-    full_test_timelines_2 = client.timelines.get(
+    full_test_timelines_2 = client.timeline.get(
         test_timelines_2['id'],
         2
     )
 
     assert full_test_timelines_2['excerpt'] == 'This is an excerpt for an timelines.'
 
-    client.timelines.delete(test_timelines_1['id'])
-    client.timelines.delete(test_timelines_2['id'])
+    client.timeline.delete(test_timelines_1['id'])
+    client.timeline.delete(test_timelines_2['id'])
 
-    timelines_with_a_lot_of_views = client.timelines.put(
+    timelines_with_a_lot_of_views = client.timeline.put(
         {
             'title': 'An timelines with a lot of views.',
             'templateType': 'timelines',
@@ -56,4 +56,4 @@ if __name__ == '__main__':
             }
         }
     )
-    print(client.timelines.get(timelines_with_a_lot_of_views['id'], 2))
+    print(client.timeline.get(timelines_with_a_lot_of_views['id'], 2))

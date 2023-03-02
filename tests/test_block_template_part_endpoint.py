@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_block_template_part_1 = client.block_template_parts.put(
+    test_block_template_part_1 = client.block_template_part.put(
         {
             'title': 'Test block_template_part Creation',
             'templateType': 'block_template_part',
@@ -23,7 +23,7 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
-    test_block_template_part_2 = client.block_template_parts.put(
+    test_block_template_part_2 = client.block_template_part.put(
         {
             'title': 'Test block_template_part Creation 2',
             'templateType': 'block_template_part',
@@ -31,24 +31,24 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
-    response_patch_block_template_part_2 = client.block_template_parts.patch(
+    response_patch_block_template_part_2 = client.block_template_part.patch(
         test_block_template_part_2['id'],
         {
             'excerpt': 'This is an excerpt for an block_template_part.'
         }
     )
 
-    full_test_block_template_part_2 = client.block_template_parts.get(
+    full_test_block_template_part_2 = client.block_template_part.get(
         test_block_template_part_2['id'],
         2
     )
 
     assert full_test_block_template_part_2['excerpt'] == 'This is an excerpt for an block_template_part.'
 
-    client.block_template_parts.delete(test_block_template_part_1['id'])
-    client.block_template_parts.delete(test_block_template_part_2['id'])
+    client.block_template_part.delete(test_block_template_part_1['id'])
+    client.block_template_part.delete(test_block_template_part_2['id'])
 
-    block_template_part_with_a_lot_of_views = client.block_template_parts.put(
+    block_template_part_with_a_lot_of_views = client.block_template_part.put(
         {
             'title': 'An block_template_part with a lot of views.',
             'templateType': 'block_template_part',
@@ -57,4 +57,4 @@ if __name__ == '__main__':
             }
         }
     )
-    print(client.block_template_parts.get(block_template_part_with_a_lot_of_views['id'], 2))
+    print(client.block_template_part.get(block_template_part_with_a_lot_of_views['id'], 2))

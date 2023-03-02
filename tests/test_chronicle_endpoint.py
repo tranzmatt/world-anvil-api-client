@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_chronicles_1 = client.chronicles.put(
+    test_chronicles_1 = client.chronicle.put(
         {
             "title": "Chronicle of the World",
             "world": {
@@ -23,7 +23,7 @@ if __name__ == '__main__':
             }
         }
     )
-    test_chronicles_2 = client.chronicles.put(
+    test_chronicles_2 = client.chronicle.put(
         {
             'title': 'Test Chronicles Creation 2',
             'templateType': 'chronicles',
@@ -31,24 +31,24 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
-    response_patch_chronicles_2 = client.chronicles.patch(
+    response_patch_chronicles_2 = client.chronicle.patch(
         test_chronicles_2['id'],
         {
             'excerpt': 'This is an excerpt for an chronicles.'
         }
     )
 
-    full_test_chronicles_2 = client.chronicles.get(
+    full_test_chronicles_2 = client.chronicle.get(
         test_chronicles_2['id'],
         2
     )
 
     assert full_test_chronicles_2['excerpt'] == 'This is an excerpt for an chronicles.'
 
-    client.chronicles.delete(test_chronicles_1['id'])
-    client.chronicles.delete(test_chronicles_2['id'])
+    client.chronicle.delete(test_chronicles_1['id'])
+    client.chronicle.delete(test_chronicles_2['id'])
 
-    chronicles_with_a_lot_of_views = client.chronicles.put(
+    chronicles_with_a_lot_of_views = client.chronicle.put(
         {
             'title': 'An chronicles with a lot of views.',
             'templateType': 'chronicles',
@@ -57,4 +57,4 @@ if __name__ == '__main__':
             }
         }
     )
-    print(client.chronicles.get(chronicles_with_a_lot_of_views['id'], 2))
+    print(client.chronicle.get(chronicles_with_a_lot_of_views['id'], 2))

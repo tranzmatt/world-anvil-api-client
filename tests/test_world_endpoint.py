@@ -63,7 +63,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.chronicles(wbtv):
+        for a in client.world.chronicle(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -73,7 +73,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.timelines(wbtv):
+        for a in client.world.timeline(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -83,7 +83,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.histories(wbtv):
+        for a in client.world.history(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -93,7 +93,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.maps(wbtv):
+        for a in client.world.map(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:

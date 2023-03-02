@@ -18,17 +18,17 @@ from init_client import client, world_id
 if __name__ == '__main__':
 
 
-    test_map = client.maps.get('58c3ac4a-6975-483c-b8ad-b81a37178562', 2)
+    test_map = client.map.get('58c3ac4a-6975-483c-b8ad-b81a37178562', 2)
     print(json.dumps(test_map, indent='    ', ensure_ascii=False))
 
-    client.maps.patch(test_map['id'],
-                      {
+    client.map.patch(test_map['id'],
+                     {
                           'isDeleted': True,
                           'displayOnHomepage': False,
                           'views': 10000000,
                       }
-                      )
+                     )
 
 
-    test_map = client.maps.get('58c3ac4a-6975-483c-b8ad-b81a37178562', 2)
+    test_map = client.map.get('58c3ac4a-6975-483c-b8ad-b81a37178562', 2)
     print(json.dumps(test_map, indent='    ', ensure_ascii=False))

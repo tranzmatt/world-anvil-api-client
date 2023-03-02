@@ -30,6 +30,9 @@ from pywaclient.endpoints.chronicles import ChronicleEndpoint
 from pywaclient.endpoints.canvas import CanvasEndpoint
 from pywaclient.endpoints.block_templates import BlockTemplateEndpoint
 from pywaclient.endpoints.block_template_parts import BlockTemplatePartEndpoint
+from pywaclient.endpoints.notes import NoteEndpoint
+from pywaclient.endpoints.notebooks import NotebookEndpoint
+from pywaclient.endpoints.notesections import NoteSectionEndpoint
 
 
 class BoromirApiClient:
@@ -60,12 +63,15 @@ class BoromirApiClient:
         self.category = CategoryEndpoint(self)
         self.variable_collection = VariableCollectionEndpoint(self)
         self.variable = VariableEndpoint(self)
-        self.rpg_systems = RpgSystemEndpoint(self)
+        self.rpg_system = RpgSystemEndpoint(self)
         self.subscriber_group = SubscriberGroupEndpoint(self)
-        self.maps = MapEndpoint(self)
-        self.histories = HistoryEndpoint(self)
-        self.timelines = TimelineEndpoint(self)
+        self.map = MapEndpoint(self)
+        self.history = HistoryEndpoint(self)
+        self.timeline = TimelineEndpoint(self)
         self.canvas = CanvasEndpoint(self)
-        self.chronicles = ChronicleEndpoint(self)
-        self.block_templates = BlockTemplateEndpoint(self)
-        self.block_template_parts = BlockTemplatePartEndpoint(self)
+        self.chronicle = ChronicleEndpoint(self)
+        self.block_template = BlockTemplateEndpoint(self)
+        self.block_template_part = BlockTemplatePartEndpoint(self)
+        self.note = NoteEndpoint(self)
+        self.note_section = NoteSectionEndpoint(self)
+        self.notebook = NotebookEndpoint(self)

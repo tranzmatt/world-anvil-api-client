@@ -15,10 +15,10 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    template = client.block_templates.get('3381', 1)
+    template = client.block_template.get('3381', 1)
     print(template)
 
-    test_block_template_1 = client.block_templates.put(
+    test_block_template_1 = client.block_template.put(
         {
             "title": "5e TEST Block Template",
             "formSchemaParser": "json",
@@ -28,7 +28,7 @@ if __name__ == '__main__':
             }
         }
     )
-    test_block_template_2 = client.block_templates.put(
+    test_block_template_2 = client.block_template.put(
         {
             'title': 'Test block_template Creation 2',
             'templateType': 'block_template',
@@ -36,24 +36,24 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
-    response_patch_block_template_2 = client.block_templates.patch(
+    response_patch_block_template_2 = client.block_template.patch(
         test_block_template_2['id'],
         {
             'excerpt': 'This is an excerpt for an block_template.'
         }
     )
 
-    full_test_block_template_2 = client.block_templates.get(
+    full_test_block_template_2 = client.block_template.get(
         test_block_template_2['id'],
         2
     )
 
     assert full_test_block_template_2['excerpt'] == 'This is an excerpt for an block_template.'
 
-    client.block_templates.delete(test_block_template_1['id'])
-    client.block_templates.delete(test_block_template_2['id'])
+    client.block_template.delete(test_block_template_1['id'])
+    client.block_template.delete(test_block_template_2['id'])
 
-    block_template_with_a_lot_of_views = client.block_templates.put(
+    block_template_with_a_lot_of_views = client.block_template.put(
         {
             'title': 'An block_template with a lot of views.',
             'templateType': 'block_template',
