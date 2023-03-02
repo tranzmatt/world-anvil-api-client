@@ -11,6 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+from pywaclient.endpoints.variables import VariableEndpoint
 from pywaclient.endpoints.variable_collections import VariableCollectionEndpoint
 from pywaclient.endpoints.secrets import SecretEndpoint
 from pywaclient.endpoints.categories import CategoryEndpoint
@@ -47,3 +48,4 @@ class BoromirApiClient:
         self.world = WorldEndpoint(self)
         self.category = CategoryEndpoint(self)
         self.variableCollection = VariableCollectionEndpoint(self)
+        self.variable = VariableEndpoint(self)
