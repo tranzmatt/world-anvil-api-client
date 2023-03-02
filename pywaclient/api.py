@@ -22,6 +22,7 @@ from pywaclient.endpoints.images import ImageEndpoint
 from pywaclient.endpoints.manuscripts import ManuscriptEndpoint
 from pywaclient.endpoints.users import UserEndpoint
 from pywaclient.endpoints.worlds import WorldEndpoint
+from pywaclient.endpoints.subscriber_groups import SubscriberGroupEndpoint
 
 
 class BoromirApiClient:
@@ -39,6 +40,8 @@ class BoromirApiClient:
             'Accept': 'application/json',
             'User-Agent': f'{name} ({url}, {version})'
         }
+        self.headers_post = self.headers.copy()
+        self.headers_post['Content-type'] = 'application/json'
         self.base_url = 'https://www.worldanvil.com/api/external/boromir/'
         self.block = BlockEndpoint(self)
         self.article = ArticleEndpoint(self)
@@ -51,3 +54,4 @@ class BoromirApiClient:
         self.variable_collection = VariableCollectionEndpoint(self)
         self.variable = VariableEndpoint(self)
         self.rpg_systems = RpgSystemEndpoint(self)
+        self.subscriber_groups = SubscriberGroupEndpoint(self)

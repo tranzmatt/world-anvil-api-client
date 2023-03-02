@@ -52,7 +52,7 @@ class Endpoint:
 
     def _put_request(self, path: str, content: Dict[str, Any]) -> Dict[str, Any]:
         try:
-            response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers)
+            response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers_post)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
@@ -60,7 +60,7 @@ class Endpoint:
     def _patch_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.patch(self.client.base_url + path, params=params, json=content,
-                                      headers=self.client.headers)
+                                      headers=self.client.headers_post)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
@@ -68,7 +68,7 @@ class Endpoint:
     def _post_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.post(self.client.base_url + path, params=params, json=content,
-                                     headers=self.client.headers)
+                                     headers=self.client.headers_post)
             return _parse_response(path, response)
         except RequestException as err:
             raise ConnectionException(str(err))
@@ -101,8 +101,8 @@ class Endpoint:
                 items = collection[collection_tag]
 
     @staticmethod
-    def _download_binary(url: str, **kwargs) -> Iterable[bytes]:
+    def _download_binary(url: str, chunk_size: int = 8192) -> Iterable[bytes]:
         with requests.get(url, stream=True) as r:
             r.raise_for_status()
-            for chunk in r.iter_content(chunk_size=kwargs['chunk_size'] if 'chunk_size' in kwargs else 8192):
+            for chunk in r.iter_content(chunk_size=chunk_size):
                 yield chunk
