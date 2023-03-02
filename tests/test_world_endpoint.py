@@ -23,7 +23,37 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
+        for a in client.world.statblock_folders(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.subscriber_groups(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
         for a in client.world.categories(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.secrets(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -44,6 +74,16 @@ if __name__ == '__main__':
     counter = Counter()
     try:
         for a in client.world.timelines(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.histories(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -74,6 +114,16 @@ if __name__ == '__main__':
     counter = Counter()
     try:
         for a in client.world.images(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.canvases(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
