@@ -54,4 +54,4 @@ class BoromirApiClient:
         self.variable_collection = VariableCollectionEndpoint(self)
         self.variable = VariableEndpoint(self)
         self.rpg_systems = RpgSystemEndpoint(self)
-        self.subscriber_groups = SubscriberGroupEndpoint(self)
+        self.subscriber_group = SubscriberGroupEndpoint(self)

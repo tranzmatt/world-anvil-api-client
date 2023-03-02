@@ -26,8 +26,8 @@ class SubscriberGroupEndpoint(Endpoint):
         """Get the metadata of a specific subscriber group.
 
         :param identifier:  The identifier of the subscriber group.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
+        :param granularity: The granularity is between -1 and 2. Determines the amount of
+                                information returned by the api.
         :return:            VariableCollection metadata
         """
         return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
