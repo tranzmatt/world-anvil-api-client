@@ -11,7 +11,8 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, List, Any, Union
+from typing import Dict, Any
+
 from pywaclient.endpoints import Endpoint
 
 
@@ -19,60 +20,48 @@ class ManuscriptEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'manuscript/{0}'
-        self.path_version = 'manuscript/version/{0}'
-        self.path_version_export = 'manuscript/version/{0}/export'
+        self.path = 'manuscript'
 
-    def get(self, identifier: str) -> Dict[str, Any]:
-        """Get a manuscript by id.
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
+        """Get the metadata of a specific manuscript.
 
-        :param identifier: Identifier of the manuscript.
-        :return: Manuscript metadata.
+        :param identifier:  The identifier of the manuscript.
+        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
+                            api.
+        :return:            Manuscript metadata
         """
-        return self._get_request(self.path.format(identifier))
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
 
-    def get_active_version(self, identifier: str) -> Dict[str, str]:
-        """Get the current active version of the manuscript.
-
-        :param identifier: Identifier of the manuscript.
-        :return: Manuscript version metadata.
+    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        return self.get(identifier)['active_version'][0]
+        Create a new manuscript. Required parameters for the creation of this entity are "title" and "world.id".
 
-    def get_versions(self, identifier: str) -> List[Dict[str, str]]:
-        """Get the versions of a specific manuscript.
+        {
+            "title":"Manuscript Title",
+            "world":{
+                "id": "{{worldId}}"
+            }
+        }
 
-        :param identifier: Identifier of the manuscript.
-        :return: List of manuscript version metadata.
+        :param content:     Metadata of the new manuscript with at least he required fields.
+        :return:            Metadata of the created manuscript with the id.
         """
-        return self.get(identifier)['versions']
+        return self._put_request(self.path, content)
 
-    def get_version(self, identifier: str) -> Dict[str, str]:
-        """Get the specific manuscript version metadata.
-
-        :param identifier: Identifier of the manuscript version.
-        :return: Manuscript version metadata.
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        return self._get_request(self.path_version.format(identifier))
+        Update (patch) the content of a manuscript.
 
-    def export(self, identifier: str) -> Dict[str, Any]:
-        """Export the content of the active manuscript version.
-
-        - Exports at most four levels of folders and scenes (e.g. Act -> Chapter -> Section -> Scene).
-        - Ignores any folders and scenes not under the manuscript root folder.
-
-        :param identifier: Identifier of the manuscript.
-        :return: Parts of the active manuscript version with content.
+        :param identifier:  The id of the manuscript to be updated.
+        :param content:     All the fields that should be updated.
+        :return:            Metadata of the manuscript.
         """
-        return self.export_version(self.get_active_version(identifier)['id'])
+        return self._patch_request(self.path, {'id': identifier}, content)
 
-    def export_version(self, identifier: str) -> Union[Dict[str, Any], None]:
-        """Export the content of a specific manuscript version.
-
-        - Exports at most four levels of folders and scenes.
-        - Ignores any folders and scenes not under the manuscript root folder.
-
-        :param identifier: Identifier of the manuscript version.
-        :return: Parts of the manuscript version with content or none if there are no parts.
+    def delete(self, identifier: str):
         """
-        return self._get_request(self.path_version_export.format(identifier))
+        Delete a manuscript.
+
+        :param identifier:  The id of the manuscript to be deleted.
+        """
+        self._delete_request(self.path, {'id': identifier})
