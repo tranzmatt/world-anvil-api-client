@@ -30,11 +30,10 @@ class UserEndpoint(Endpoint):
         return self._get_request(self.identity_path, {})
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get a specific user with its identifier or the authenticated user of the access token if
-        no identifier is given.
+        """Retrieve a user with their identifier.
 
-        :param identifier:  Identifier of a specific user or None.
-        :param granularity: A value between -1 and 0. Determines the returned metadata.
+        :param identifier:  The identifier of the user.
+        :param granularity: A value between -1 and 2. Determines how much metadata is returned.
         :return:            User metadata.
         """
         return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
