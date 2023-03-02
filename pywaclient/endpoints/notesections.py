@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, Iterable
 
 from pywaclient.endpoints import Endpoint
 
@@ -21,6 +21,7 @@ class NoteSectionEndpoint(Endpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
         self.path = 'notesection'
+        self.list_path = 'notesection/notes'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific notesections.
@@ -58,3 +59,19 @@ class NoteSectionEndpoint(Endpoint):
         :param identifier:  The id of the notesections to be deleted.
         """
         self._delete_request(self.path, {'id': identifier})
+
+    def notes(self, note_section_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+        """
+        Retrieve an iterable of all the note references within one section.
+
+        :param note_section_id: The id of the parent note section.
+        :param complete:        Ignore the limit and offsets and return all the entities.
+        :param limit:           The number of returned references between 1 and 50.
+        :param offset:          The offset in the returned list.
+        :return:
+        """
+        if complete:
+            return self._scroll_collection(self.list_path, {'id': note_section_id}, 'entities')
+        assert offset >= 0
+        assert 1 <= limit <= 50
+        return self._post_request(self.list_path, {'id': note_section_id}, {'limit': limit, 'offset': offset})['entities']

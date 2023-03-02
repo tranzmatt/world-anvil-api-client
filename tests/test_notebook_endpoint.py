@@ -18,6 +18,11 @@ if __name__ == '__main__':
     notebook = client.notebook.get('5b794d91-2730-4b76-aa21-dddbabdc1c58', 2)
     print(notebook)
 
+    for s in client.notebook.note_sections(notebook['id']):
+        print(s)
+        for n in client.note_section.notes(s['id']):
+            print(n)
+
     for s in notebook['notesections']:
         section = client.note_section.get(s['id'], 2)
         print(section)
