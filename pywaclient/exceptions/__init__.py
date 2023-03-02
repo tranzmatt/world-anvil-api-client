@@ -1,3 +1,6 @@
+from typing import Dict
+
+
 class WorldAnvilClientException(Exception):
     """Base exception of the library."""
 
@@ -48,3 +51,14 @@ class ResourceNotFound(WorldAnvilServerException):
         self.status = 404
         self.message = "Request resource was not found."
         self.path = path
+
+
+class UnprocessableDataProvided(WorldAnvilServerException):
+    """The request could not be processed."""
+
+    def __init__(self, path: str, data: Dict[str, str]):
+        self.status = 422
+        self.message = data['status']
+        self.path = path
+        self.error_summary = data['error']['summary']
+        self.error_tracestack = data['error']['traceStack']

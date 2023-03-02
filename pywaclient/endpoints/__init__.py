@@ -18,7 +18,7 @@ import requests
 from requests import RequestException
 
 from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalServerException, \
-    UnexpectedStatusException, ConnectionException
+    UnexpectedStatusException, ConnectionException, UnprocessableDataProvided
 
 
 def _parse_response(path, response) -> Dict[str, Any]:
@@ -32,6 +32,8 @@ def _parse_response(path, response) -> Dict[str, Any]:
         raise AccessForbidden(path)
     elif response.status_code == 404:
         raise ResourceNotFound(path)
+    elif response.status_code == 422:
+        raise UnprocessableDataProvided(path, response.json())
     elif response.status_code == 500:
         raise InternalServerException(path)
     else:
