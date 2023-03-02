@@ -34,7 +34,7 @@ class SecretEndpoint(Endpoint):
 
     def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Create a new secret. Required parameters for the creation of this entity are "secret" and "world.id".
+        Create a new secret. Required parameters for the creation of this entity are "title" and "world.id".
 
         {
             "title": "Top Secret",
@@ -69,7 +69,7 @@ class SecretEndpoint(Endpoint):
 
     def delete(self, identifier: str):
         """
-        Delete an secret.
+        Delete a secret.
 
         :param identifier:  The id of the secret to be deleted.
         """
