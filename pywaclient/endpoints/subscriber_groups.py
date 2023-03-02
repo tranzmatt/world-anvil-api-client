@@ -16,16 +16,16 @@ from typing import Dict, Any
 from pywaclient.endpoints import Endpoint
 
 
-class VariableEndpoint(Endpoint):
+class SubscriberGroupEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'variable'
+        self.path = 'subscribergroup'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific variable.
+        """Get the metadata of a specific subscriber group.
 
-        :param identifier:  The identifier of the variable.
+        :param identifier:  The identifier of the subscriber group.
         :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
                             api.
         :return:            VariableCollection metadata
@@ -34,43 +34,40 @@ class VariableEndpoint(Endpoint):
 
     def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Create a new variable . Required parameters for the creation of this entity are "title" and "world".
+        Create a new subscriber group . Required parameters for the creation of this entity are "title" and "world.id".
 
         {
-            "k":"key",
-            "v":"value",
-            "type":"string",
-            "collection":"{{variableCollectionId}}",
-            "world":"{{worldId}}"
+            "title": "Campaign Players",
+            "world": {
+                "id":"{{worldId}}"
+            }
         }
 
-        :param content:     Metadata of the new variable  with at least he required fields.
-        :return:            Metadata of the created variable  with the id.
+        :param content:     Metadata of the new subscriber group  with at least he required fields.
+        :return:            Metadata of the created subscriber group  with the id.
         """
         return self._put_request(self.path, content)
 
     def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Update (patch) the content of a variable.
+        Update (patch) the content of a subscriber group.
 
         {
-            "k":"key",
-            "v":"value",
-            "type":"string",
-            "collection":"{{variableCollectionId}}",
-            "world":"{{worldId}}"
+            "isDefault": false,
+            "isHidden": true,
+            "isAssignable": false
         }
 
-        :param identifier:  The id of the variable to be updated.
+        :param identifier:  The id of the subscriber group to be updated.
         :param content:     All the fields that should be updated.
-        :return:            Metadata of the variable .
+        :return:            Metadata of the subscriber group.
         """
         return self._patch_request(self.path, {'id': identifier}, content)
 
     def delete(self, identifier: str):
         """
-        Delete a variable.
+        Delete a subscriber group.
 
-        :param identifier:  The id of the variable to be deleted.
+        :param identifier:  The id of the subscriber group to be deleted.
         """
         self._delete_request(self.path, {'id': identifier})
