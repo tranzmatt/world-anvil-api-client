@@ -32,7 +32,7 @@ class RpgSystemEndpoint(Endpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.path, 'entities')
+            return self._scroll_collection(self.path, {}, 'entities')
         assert offset >= 0
         assert 1 <= limit <= 50
         return self._post_request(self.path, {}, {'limit': limit, 'offset': offset})['entities']
