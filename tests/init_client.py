@@ -24,4 +24,4 @@ client = BoromirApiClient(
     authentication_token=os.environ.get('WA_AUTH_TOKEN'),
     version='0.1.0'
 )
-user = User(client, client.user.authenticated_user_id)
+user = User(client, client.user.identity()['id'])

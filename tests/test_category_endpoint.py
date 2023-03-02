@@ -45,10 +45,7 @@ if __name__ == '__main__':
 
     assert full_test_category_2['excerpt'] == 'This is an excerpt for an article.'
 
-    list_of_categories_without_category = client.category.post(
-        world_id,
-
-    )
+    list_of_categories_without_category = client.category.articles(world_id, )
 
     print(list_of_categories_without_category)
 
