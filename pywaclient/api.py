@@ -11,6 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+from pywaclient.endpoints.maps import MapEndpoint
 from pywaclient.endpoints.rpg_system import RpgSystemEndpoint
 from pywaclient.endpoints.variables import VariableEndpoint
 from pywaclient.endpoints.variable_collections import VariableCollectionEndpoint
@@ -55,3 +56,4 @@ class BoromirApiClient:
         self.variable = VariableEndpoint(self)
         self.rpg_systems = RpgSystemEndpoint(self)
         self.subscriber_group = SubscriberGroupEndpoint(self)
+        self.maps = MapEndpoint(self)
