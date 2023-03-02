@@ -58,7 +58,11 @@ class UnprocessableDataProvided(WorldAnvilServerException):
 
     def __init__(self, path: str, data: Dict[str, str]):
         self.status = 422
-        self.message = data['status']
         self.path = path
-        self.error_summary = data['error']['summary']
-        self.error_tracestack = data['error']['traceStack']
+        if 'status' in data:
+            self.message = data['status']
+            self.error_summary = data['error']['summary']
+            self.error_tracestack = data['error']['traceStack']
+        else:
+            self.message = data['error']
+            self.error_tracestack = data['trace']
