@@ -47,5 +47,20 @@ if __name__ == '__main__':
 
     assert full_test_variableCollection_2['description'] == 'Update this variable collection with a new excerpt.'
 
-    client.variableCollection.delete(test_variableCollection_1['id'])
+    for i in range(50):
+        test_variable_1 = client.variable.put(
+            {
+                "k": str(i),
+                "t": "title",
+                "v": "value",
+                "type": "string",
+                "collection": test_variableCollection_1['id'],
+                "world": world_id
+            }
+        )
+
+    for x in client.variableCollection.variables(world_id, test_variableCollection_1['id']):
+        print(x)
+
+    # client.variableCollection.delete(test_variableCollection_1['id'])
     client.variableCollection.delete(test_variableCollection_2['id'])
