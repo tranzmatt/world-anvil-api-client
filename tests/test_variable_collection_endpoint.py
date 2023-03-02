@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_variableCollection_1 = client.variableCollection.put(
+    test_variableCollection_1 = client.variable_collection.put(
         {
             "title": "Variables Collection",
             "description": "All variables used in this world.",
@@ -24,7 +24,7 @@ if __name__ == '__main__':
             "state": "public"
         }
     )
-    test_variableCollection_2 = client.variableCollection.put(
+    test_variableCollection_2 = client.variable_collection.put(
         {
             "title": "Variables Collection 2",
             "description": "All variables used in this world.",
@@ -33,14 +33,14 @@ if __name__ == '__main__':
             "state": "public"
         }
     )
-    response_patch_variableCollection_2 = client.variableCollection.patch(
+    response_patch_variableCollection_2 = client.variable_collection.patch(
         test_variableCollection_2['id'],
         {
             'description': 'Update this variable collection with a new excerpt.'
         }
     )
 
-    full_test_variableCollection_2 = client.variableCollection.get(
+    full_test_variableCollection_2 = client.variable_collection.get(
         test_variableCollection_2['id'],
         2
     )
@@ -59,8 +59,8 @@ if __name__ == '__main__':
             }
         )
 
-    for x in client.variableCollection.variables(world_id, test_variableCollection_1['id']):
+    for x in client.variable_collection.variables(world_id, test_variableCollection_1['id']):
         print(x)
 
     # client.variableCollection.delete(test_variableCollection_1['id'])
-    client.variableCollection.delete(test_variableCollection_2['id'])
+    client.variable_collection.delete(test_variableCollection_2['id'])

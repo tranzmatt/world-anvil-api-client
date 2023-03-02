@@ -15,7 +15,7 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_variableCollection_1 = client.variableCollection.put(
+    test_variableCollection_1 = client.variable_collection.put(
         {
             "title": "Variables Collection",
             "description": "All variables used in this world.",
@@ -47,5 +47,5 @@ if __name__ == '__main__':
 
     assert full_test_variable_1['v'] == 'This is a new value for the variable.'
 
-    client.variableCollection.delete(test_variableCollection_1['id'])
+    client.variable_collection.delete(test_variableCollection_1['id'])
     client.variable.delete(test_variable_1['id'])

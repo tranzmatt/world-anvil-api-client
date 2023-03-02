@@ -11,6 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+from pywaclient.endpoints.rpg_system import RpgSystemEndpoint
 from pywaclient.endpoints.variables import VariableEndpoint
 from pywaclient.endpoints.variable_collections import VariableCollectionEndpoint
 from pywaclient.endpoints.secrets import SecretEndpoint
@@ -47,5 +48,6 @@ class BoromirApiClient:
         self.secret = SecretEndpoint(self)
         self.world = WorldEndpoint(self)
         self.category = CategoryEndpoint(self)
-        self.variableCollection = VariableCollectionEndpoint(self)
+        self.variable_collection = VariableCollectionEndpoint(self)
         self.variable = VariableEndpoint(self)
+        self.rpg_systems = RpgSystemEndpoint(self)

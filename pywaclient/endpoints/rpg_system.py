@@ -22,7 +22,7 @@ class RpgSystemEndpoint(Endpoint):
         super().__init__(client)
         self.path = 'rpgsystems'
 
-    def post(self, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+    def list(self, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
         List all RPG systems, filtered with a limit of entities shown and an offset.
 
