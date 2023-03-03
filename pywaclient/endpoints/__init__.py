@@ -87,6 +87,8 @@ class Endpoint:
     def _scroll_collection(self, path: str, params: Dict[str, str], collection_tag: str, parentName: str = '', parentId: str = '') -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
+        if '.' in collection_tag:
+            first, second = collection_tag.split('.')
         if parentName != '':
             content = {'limit': limit, 'offset': offset, parentName: {'id': parentId}}
         else:

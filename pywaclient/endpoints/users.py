@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, Iterable
+from typing import Dict, Any, Iterable, List
 
 from pywaclient.endpoints import Endpoint
 
@@ -55,18 +55,18 @@ class UserEndpoint(Endpoint):
         """
         return self._scroll_collection(self.path_blocktemplates, {'id': identifier}, 'entities')
 
-    def worlds(self, identifier: str) -> Iterable[Dict[str, Any]]:
+    def worlds(self, identifier: str) -> List[Dict[str, Any]]:
         """Returns a list of all worlds owned by this user.
 
         :param identifier:  The identifier of the user that the worlds should be returned from.
         :return:            An iterable of the world entities.
         """
-        return self._scroll_collection(self.path_worlds, {'id': identifier}, 'owned')
+        return self._post_request(self.path_worlds, {'id': identifier}, {})['worlds']['owned']
 
-    def authored_worlds(self, identifier: str) -> Iterable[Dict[str, Any]]:
+    def authored_worlds(self, identifier: str) -> List[Dict[str, Any]]:
         """Returns a list of all worlds that the user can author (co-owner, editor, writer).
 
         :param identifier:  The identifier of the user that the worlds should be returned from.
         :return:            An iterable of the world entities.
         """
-        return self._scroll_collection(self.path_worlds, {'id': identifier}, 'author')
+        return self._post_request(self.path_worlds, {'id': identifier}, {})['worlds']['author']
