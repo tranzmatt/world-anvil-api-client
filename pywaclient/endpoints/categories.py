@@ -80,7 +80,7 @@ class CategoryEndpoint(Endpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities')
+            return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities', 'category', category_id)
         return self._post_request(self.path_articles,
                                   {'id': world_id},
                                   {'limit': limit, 'offset': offset, 'category': {'id': category_id}})['entities']

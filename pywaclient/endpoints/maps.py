@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, Iterable
 
 from pywaclient.endpoints import Endpoint
 
@@ -21,6 +21,8 @@ class MapEndpoint(Endpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
         self.path = 'map'
+        self.path_layers = 'map/layers'
+        self.path_groups = 'map/markergroups'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific map.
@@ -65,3 +67,21 @@ class MapEndpoint(Endpoint):
         :param identifier:  The id of the map to be deleted.
         """
         self._delete_request(self.path, {'id': identifier})
+
+    def marker_groups(self, map_id: str) -> Iterable[Dict[str, Any]]:
+        """
+        List the marker groups of a specific map.
+
+        :param map_id:      The id of the map.
+        :return:            Iterable of all marker groups.
+        """
+        return self._scroll_collection(self.path_groups, {'id': map_id}, 'entities')
+
+    def layers(self, map_id: str) -> Iterable[Dict[str, Any]]:
+        """
+        List the layers of a specific map.
+
+        :param map_id:      The id of the map.
+        :return:            Iterable of all layers.
+        """
+        return self._scroll_collection(self.path_layers, {'id': map_id}, 'entities')
