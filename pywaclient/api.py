@@ -55,7 +55,7 @@ class BoromirApiClient:
         self.headers_post['Content-type'] = 'application/json'
         self.base_url = 'https://www.worldanvil.com/api/external/boromir/'
         self.block = BlockEndpoint(self)
-        self.block_folders = BlockFolderEndpoint(self)
+        self.block_folder = BlockFolderEndpoint(self)
         self.article = ArticleEndpoint(self)
         self.image = ImageEndpoint(self)
         self.manuscript = ManuscriptEndpoint(self)
