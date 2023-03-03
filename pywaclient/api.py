@@ -33,6 +33,7 @@ from pywaclient.endpoints.block_template_parts import BlockTemplatePartEndpoint
 from pywaclient.endpoints.notes import NoteEndpoint
 from pywaclient.endpoints.notebooks import NotebookEndpoint
 from pywaclient.endpoints.notesections import NoteSectionEndpoint
+from pywaclient.endpoints.block_folders import BlockFolderEndpoint
 
 
 class BoromirApiClient:
@@ -54,6 +55,7 @@ class BoromirApiClient:
         self.headers_post['Content-type'] = 'application/json'
         self.base_url = 'https://www.worldanvil.com/api/external/boromir/'
         self.block = BlockEndpoint(self)
+        self.block_folders = BlockFolderEndpoint(self)
         self.article = ArticleEndpoint(self)
         self.image = ImageEndpoint(self)
         self.manuscript = ManuscriptEndpoint(self)

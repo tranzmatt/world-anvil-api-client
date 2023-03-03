@@ -15,7 +15,7 @@ from typing import Dict, Any
 from pywaclient.endpoints import Endpoint
 
 
-class BlockEndpoint(Endpoint):
+class BlockFolderEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
