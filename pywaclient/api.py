@@ -34,6 +34,10 @@ from pywaclient.endpoints.notes import NoteEndpoint
 from pywaclient.endpoints.notebooks import NotebookEndpoint
 from pywaclient.endpoints.notesections import NoteSectionEndpoint
 from pywaclient.endpoints.block_folders import BlockFolderEndpoint
+from pywaclient.endpoints.map_layers import MapLayerEndpoint
+from pywaclient.endpoints.map_marker_groups import MapMarkerGroupEndpoint
+from pywaclient.endpoints.map_markers import MapMarkerEndpoint
+from pywaclient.endpoints.map_marker_types import MapMarkerTypeEndpoint
 
 
 class BoromirApiClient:
@@ -68,6 +72,10 @@ class BoromirApiClient:
         self.rpg_system = RpgSystemEndpoint(self)
         self.subscriber_group = SubscriberGroupEndpoint(self)
         self.map = MapEndpoint(self)
+        self.map_layer = MapLayerEndpoint(self)
+        self.map_marker_group = MapMarkerGroupEndpoint(self)
+        self.map_marker = MapMarkerEndpoint(self)
+        self.map_marker_types = MapMarkerTypeEndpoint(self)
         self.history = HistoryEndpoint(self)
         self.timeline = TimelineEndpoint(self)
         self.canvas = CanvasEndpoint(self)

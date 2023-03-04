@@ -16,7 +16,7 @@ from typing import Dict, Any
 from pywaclient.endpoints import Endpoint
 
 
-class MapLayersEndpoint(Endpoint):
+class MapLayerEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)

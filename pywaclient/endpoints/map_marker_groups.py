@@ -16,7 +16,7 @@ from typing import Dict, Any, Iterable
 from pywaclient.endpoints import Endpoint
 
 
-class MapMarkerGroupsEndpoint(Endpoint):
+class MapMarkerGroupEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
