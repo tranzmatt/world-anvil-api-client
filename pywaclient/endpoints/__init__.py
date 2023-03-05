@@ -28,6 +28,8 @@ def _parse_response(path, response) -> Dict[str, Any]:
             return data
         else:
             raise UnexpectedStatusException(response.status_code, data['error'], path)
+    elif response.status_code == 401:
+        raise AccessForbidden(path)
     elif response.status_code == 403:
         raise AccessForbidden(path)
     elif response.status_code == 404:
