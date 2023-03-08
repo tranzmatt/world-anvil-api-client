@@ -1,4 +1,4 @@
-from typing import Dict
+from typing import Dict, Any
 
 
 class WorldAnvilClientException(Exception):
@@ -56,7 +56,7 @@ class ResourceNotFound(WorldAnvilServerException):
 class UnprocessableDataProvided(WorldAnvilServerException):
     """The request could not be processed."""
 
-    def __init__(self, path: str, data: Dict[str, str]):
+    def __init__(self, path: str, data: Dict[str, Any]):
         self.status = 422
         self.path = path
         if 'status' in data:
@@ -66,3 +66,11 @@ class UnprocessableDataProvided(WorldAnvilServerException):
         else:
             self.message = data['error']
             self.error_tracestack = data['trace']
+class FailedRequest(WorldAnvilServerException):
+    """Status code indicated success, but request failed."""
+
+    def __init__(self, status: int, path: str, message: str, content: Dict[str, Any]):
+        self.status = status
+        self.path = path
+        self.message = message
+        self.content = content

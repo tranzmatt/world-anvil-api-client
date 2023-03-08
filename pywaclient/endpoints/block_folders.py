@@ -11,7 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, List, Iterable
 from pywaclient.endpoints import Endpoint
 
 
@@ -71,17 +71,20 @@ class BlockFolderEndpoint(Endpoint):
         self._delete_request(self.path, {'id': identifier})
 
 
-    def blocks(self, world_id: str, folder_id: str, limit: int = 50, offset: int = 0) -> Dict[str, Any]:
+    def blocks(self, world_id: str, folder_id: str, complete: bool = True,  limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
-        List all statblocks by a world and folder id given, filtered with a limit of entities shown and an offset.
+        A complete list of the statblocks within a folder.
 
-        :param world_id:    The id of the world the articles should be returned from.
-        :param folder_id: The id of the category to return the articles from. To get articles without a category set
-                            this value to -1.
+        :param world_id:    This is the identifier of the parent world.
+        :param folder_id:   This is the identifier of the parent folder. Set this to '-1' to get all statblocks without
+                            a folder.
+        :param complete:    Returns all the folders as an iterable.
         :param limit:       Determines how many articles are returned. Value between 1 and 50.
         :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
         :return:
         """
+        if complete:
+            return self._scroll_collection(self.paths, {'id': world_id}, 'entities', 'blockfolder', folder_id)
         return self._post_request(self.path,
                                   {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'folder': {'id': folder_id}})
+                                  {'limit': limit, 'offset': offset, 'folder': {'id': folder_id}})['entities']

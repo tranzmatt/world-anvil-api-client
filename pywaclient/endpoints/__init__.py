@@ -11,14 +11,13 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-import json
-from typing import Dict, Any, Iterable, Optional
+from typing import Dict, Any, Iterable
 
 import requests
 from requests import RequestException
 
 from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalServerException, \
-    UnexpectedStatusException, ConnectionException, UnprocessableDataProvided
+    UnexpectedStatusException, ConnectionException, UnprocessableDataProvided, FailedRequest
 
 
 def _parse_response(path, response) -> Dict[str, Any]:
@@ -27,7 +26,7 @@ def _parse_response(path, response) -> Dict[str, Any]:
         if data['success']:
             return data
         else:
-            raise UnexpectedStatusException(response.status_code, data['error'], path)
+            raise FailedRequest(response.status_code, path, data['error'], data)
     elif response.status_code == 401:
         raise AccessForbidden(path)
     elif response.status_code == 403:
@@ -89,8 +88,6 @@ class Endpoint:
     def _scroll_collection(self, path: str, params: Dict[str, str], collection_tag: str, parentName: str = '', parentId: str = '') -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
-        if '.' in collection_tag:
-            first, second = collection_tag.split('.')
         if parentName != '':
             content = {'limit': limit, 'offset': offset, parentName: {'id': parentId}}
         else:
