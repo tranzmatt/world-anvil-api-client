@@ -55,18 +55,10 @@ class UserEndpoint(Endpoint):
         """
         return self._scroll_collection(self.path_blocktemplates, {'id': identifier}, 'entities')
 
-    def worlds(self, identifier: str) -> List[Dict[str, Any]]:
+    def worlds(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Returns a list of all worlds owned by this user.
 
         :param identifier:  The identifier of the user that the worlds should be returned from.
         :return:            An iterable of the world entities.
         """
-        return self._post_request(self.path_worlds, {'id': identifier}, {})['worlds']['owned']
-
-    def authored_worlds(self, identifier: str) -> List[Dict[str, Any]]:
-        """Returns a list of all worlds that the user can author (co-owner, editor, writer).
-
-        :param identifier:  The identifier of the user that the worlds should be returned from.
-        :return:            An iterable of the world entities.
-        """
-        return self._post_request(self.path_worlds, {'id': identifier}, {})['worlds']['author']
+        return self._scroll_collection(self.path_worlds, {'id': identifier}, 'entities')

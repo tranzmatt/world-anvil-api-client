@@ -20,9 +20,6 @@ if __name__ == '__main__':
     for w in client.user.worlds(full_user['id']):
         print(w)
 
-    for w in client.user.authored_worlds(full_user['id']):
-        print(w)
-
     for t in client.user.block_templates(full_user['id']):
         print(t)
 
