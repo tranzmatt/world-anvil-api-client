@@ -18,7 +18,8 @@ if __name__ == '__main__':
     full_user = client.user.get(auth_user['id'], 2)
 
     for w in client.user.worlds(full_user['id']):
-        print(w)
+        world = client.world.get(w['id'], 1)
+        print(world)
 
     for t in client.user.block_templates(full_user['id']):
         print(t)

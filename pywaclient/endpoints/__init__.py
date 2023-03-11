@@ -11,6 +11,7 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+import logging
 from typing import Dict, Any, Iterable
 
 import requests
@@ -48,6 +49,7 @@ class Endpoint:
 
     def _get_request(self, path: str, params: Dict[str, str]) -> Dict[str, Any]:
         try:
+            logging.debug('Request: ' + self.client.base_url + path, params)
             response = requests.get(self.client.base_url + path, params=params, headers=self.client.headers)
             return _parse_response(path, response)
         except RequestException as err:
@@ -55,6 +57,7 @@ class Endpoint:
 
     def _put_request(self, path: str, content: Dict[str, Any]) -> Dict[str, Any]:
         try:
+            logging.debug('Request: ' + self.client.base_url + path, content)
             response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers_post)
             return _parse_response(path, response)
         except RequestException as err:
@@ -62,6 +65,7 @@ class Endpoint:
 
     def _patch_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
+            logging.debug('Request: ' + self.client.base_url + path, params, content)
             response = requests.patch(self.client.base_url + path, params=params, json=content,
                                       headers=self.client.headers_post)
             return _parse_response(path, response)
@@ -70,6 +74,7 @@ class Endpoint:
 
     def _post_request(self, path: str, params: Dict[str, str], content: Dict[str, Any]) -> Dict[str, Any]:
         try:
+            logging.debug('Request: ' + self.client.base_url + path, params, content)
             response = requests.post(self.client.base_url + path, params=params, json=content,
                                      headers=self.client.headers_post)
             return _parse_response(path, response)
@@ -78,6 +83,7 @@ class Endpoint:
 
     def _delete_request(self, path: str, params: Dict[str, str]):
         try:
+            logging.debug('Request: ' + self.client.base_url + path, params)
             response = requests.delete(self.client.base_url + path,
                                        params=params,
                                        headers=self.client.headers)
