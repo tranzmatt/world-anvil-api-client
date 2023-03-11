@@ -11,7 +11,8 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, List, Iterable
+from typing import Dict, Any, Iterable
+
 from pywaclient.endpoints import Endpoint
 
 
@@ -20,7 +21,7 @@ class BlockFolderEndpoint(Endpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
         self.path = 'blockfolder'
-        self.paths = 'blockfolders'
+        self.list_path = 'blockfolder/blocks'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific blockfolder.
@@ -71,11 +72,10 @@ class BlockFolderEndpoint(Endpoint):
         self._delete_request(self.path, {'id': identifier})
 
 
-    def blocks(self, world_id: str, folder_id: str, complete: bool = True,  limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+    def blocks(self, folder_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
         A complete list of the statblocks within a folder.
 
-        :param world_id:    This is the identifier of the parent world.
         :param folder_id:   This is the identifier of the parent folder. Set this to '-1' to get all statblocks without
                             a folder.
         :param complete:    Returns all the folders as an iterable.
@@ -84,7 +84,7 @@ class BlockFolderEndpoint(Endpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.paths, {'id': world_id}, 'entities', 'blockfolder', folder_id)
-        return self._post_request(self.path,
-                                  {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'folder': {'id': folder_id}})['entities']
+            return self._scroll_collection(self.list_path, {'id': folder_id}, 'entities')
+        return self._post_request(self.list_path,
+                                  {'id': folder_id},
+                                  {'limit': limit, 'offset': offset})['entities']
