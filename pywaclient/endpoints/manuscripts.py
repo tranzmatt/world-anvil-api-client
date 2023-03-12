@@ -11,8 +11,12 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any
+from typing import Dict, Any, Iterable
 
+from pywaclient.endpoints.manuscript_tags import ManuscriptTagEndpoint
+from pywaclient.endpoints.manuscript_labels import ManuscriptLabelEndpoint
+from pywaclient.endpoints.manuscript_bookmarks import ManuscriptBookmarkEndpoint
+from pywaclient.endpoints.manuscript_versions import ManuscriptVersionEndpoint
 from pywaclient.endpoints import Endpoint
 
 
@@ -20,7 +24,15 @@ class ManuscriptEndpoint(Endpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client)
-        self.path = 'manuscript'
+        self._path = 'manuscript'
+        self.bookmark = ManuscriptBookmarkEndpoint(client)
+        self._path_bookmarks = 'manuscript_bookmarks'
+        self.tag = ManuscriptTagEndpoint(client)
+        self._path_tags = 'manuscript_tags'
+        self.label = ManuscriptLabelEndpoint(client)
+        self._path_labels = 'manuscript_labels'
+        self.version = ManuscriptVersionEndpoint(client)
+        self._path_versions = 'manuscript_versions'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific manuscript.
@@ -30,7 +42,7 @@ class ManuscriptEndpoint(Endpoint):
                             api.
         :return:            Manuscript metadata
         """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+        return self._get_request(self._path, {'id': identifier, 'granularity': str(granularity)})
 
     def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -46,7 +58,7 @@ class ManuscriptEndpoint(Endpoint):
         :param content:     Metadata of the new manuscript with at least he required fields.
         :return:            Metadata of the created manuscript with the id.
         """
-        return self._put_request(self.path, content)
+        return self._put_request(self._path, content)
 
     def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -56,7 +68,7 @@ class ManuscriptEndpoint(Endpoint):
         :param content:     All the fields that should be updated.
         :return:            Metadata of the manuscript.
         """
-        return self._patch_request(self.path, {'id': identifier}, content)
+        return self._patch_request(self._path, {'id': identifier}, content)
 
     def delete(self, identifier: str):
         """
@@ -64,4 +76,32 @@ class ManuscriptEndpoint(Endpoint):
 
         :param identifier:  The id of the manuscript to be deleted.
         """
-        self._delete_request(self.path, {'id': identifier})
+        self._delete_request(self._path, {'id': identifier})
+    def bookmarks(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the bookmarks on a manuscript.
+
+        :param identifier:  Identifier of the manuscript.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self._path_bookmarks, {'id': identifier}, 'entities')
+    def labels(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the labels defined in a manuscript.
+
+        :param identifier:  Identifier of the manuscript.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self._path_labels, {'id': identifier}, 'entities')
+    def tags(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the tags added to a manuscript.
+
+        :param identifier:  Identifier of the manuscript.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self._path_tags, {'id': identifier}, 'entities')
+    def versions(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the versions of a manuscript.
+
+        :param identifier:  Identifier of the manuscript.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self._path_versions, {'id': identifier}, 'entities')
