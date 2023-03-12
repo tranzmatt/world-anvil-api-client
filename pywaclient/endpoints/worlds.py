@@ -34,6 +34,7 @@ class WorldEndpoint(Endpoint):
         self.path_timelines = 'world/timelines'
         self.path_chronicles = 'world/chronicles'
         self.path_canvases = 'world/canvases'
+        self._path_notebooks = 'world/notebooks'
 
     def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
         """Get the metadata of a specific world.
@@ -311,3 +312,12 @@ class WorldEndpoint(Endpoint):
         return self._post_request(self.path_canvases,
                                   {'id': world_id},
                                   {'limit': limit, 'offset': offset})['entities']
+
+
+    def notebooks(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Returns a list of all worlds owned by this user.
+
+        :param identifier:  The identifier of the user that the worlds should be returned from.
+        :return:            An iterable of the world entities.
+        """
+        return self._scroll_collection(self._path_notebooks, {'id': identifier}, 'entities')

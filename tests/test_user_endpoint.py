@@ -24,6 +24,9 @@ if __name__ == '__main__':
     for t in client.user.block_templates(full_user['id']):
         print(t)
 
+    for n in client.user.notebooks(auth_user['id']):
+        print(n)
+
 
 
 

@@ -14,12 +14,17 @@
 from collections import Counter
 
 from pywaclient.exceptions import UnprocessableDataProvided
-from init_client import client
+from init_client import client, user
 
 if __name__ == '__main__':
     wbtv = 'a86b6da9-6ba2-413a-87d9-ee98cbc6d9b9'
 
     result = client.world.get(wbtv, 2)
+
+    for w in client.user.worlds(user['id']):
+        print(w)
+        for n in client.world.notebooks(w['id']):
+            print(n)
 
     counter = Counter()
     try:
