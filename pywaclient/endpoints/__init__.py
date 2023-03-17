@@ -50,14 +50,14 @@ class Endpoint:
     def _get_request(self, path: str, params: Dict[str, str]) -> Dict[str, Any]:
         try:
             response = requests.get(self.client.base_url + path, params=params, headers=self.client.headers)
-            return _parse_response(path, response)
+            return _parse_response(path, response, params, {})
         except RequestException as err:
             raise ConnectionException(str(err))
 
     def _put_request(self, path: str, content: Dict[str, Any]) -> Dict[str, Any]:
         try:
             response = requests.put(self.client.base_url + path, json=content, headers=self.client.headers_post)
-            return _parse_response(path, response)
+            return _parse_response(path, response, {}, content)
         except RequestException as err:
             raise ConnectionException(str(err))
 
@@ -65,7 +65,7 @@ class Endpoint:
         try:
             response = requests.patch(self.client.base_url + path, params=params, json=content,
                                       headers=self.client.headers_post)
-            return _parse_response(path, response)
+            return _parse_response(path, response, params, content)
         except RequestException as err:
             raise ConnectionException(str(err))
 
@@ -73,7 +73,7 @@ class Endpoint:
         try:
             response = requests.post(self.client.base_url + path, params=params, json=content,
                                      headers=self.client.headers_post)
-            return _parse_response(path, response)
+            return _parse_response(path, response, params, content)
         except RequestException as err:
             raise ConnectionException(str(err))
 
@@ -82,7 +82,7 @@ class Endpoint:
             response = requests.delete(self.client.base_url + path,
                                        params=params,
                                        headers=self.client.headers)
-            return _parse_response(path, response)
+            return _parse_response(path, response, params, {})
         except RequestException as err:
             raise ConnectionException(str(err))
 
