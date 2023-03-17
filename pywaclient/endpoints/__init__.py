@@ -15,31 +15,31 @@ import logging
 from typing import Dict, Any, Iterable
 
 import requests
-from requests import RequestException
+from requests import RequestException, Response
 
 from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalServerException, \
     UnexpectedStatusException, ConnectionException, UnprocessableDataProvided, FailedRequest
 
 
-def _parse_response(path, response) -> Dict[str, Any]:
+def _parse_response(path: str, response: Response, params: Dict[str, Any], content: Dict[str, Any]) -> Dict[str, Any]:
     if response.ok:
         data = response.json()
         if data['success']:
             return data
         else:
-            raise FailedRequest(response.status_code, path, data['error'], data)
+            raise FailedRequest(response.status_code, path, data['error'], data, params, content)
     elif response.status_code == 401:
-        raise AccessForbidden(path)
+        raise AccessForbidden(path, params, content)
     elif response.status_code == 403:
-        raise AccessForbidden(path)
+        raise AccessForbidden(path, params, content)
     elif response.status_code == 404:
-        raise ResourceNotFound(path)
+        raise ResourceNotFound(path, params, content)
     elif response.status_code == 422:
-        raise UnprocessableDataProvided(path, response.json())
+        raise UnprocessableDataProvided(path, response.json(), params, content)
     elif response.status_code == 500:
-        raise InternalServerException(path)
+        raise InternalServerException(path, params, content)
     else:
-        raise UnexpectedStatusException(response.status_code, response.reason, path)
+        raise UnexpectedStatusException(response.status_code, response.reason, path, params, content)
 
 
 class Endpoint:

@@ -11,10 +11,14 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
+import json
 
 from init_client import world_id, client
 
 if __name__ == '__main__':
+    article = client.article.get('75f10418-bd08-4593-aa7d-9366edea0a57', 3)
+    print(json.dumps(article))
+
     test_article_1 = client.article.put(
         {
             'title': 'Test Article Creation',
