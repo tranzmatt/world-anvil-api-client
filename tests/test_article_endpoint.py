@@ -16,9 +16,6 @@ import json
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    article = client.article.get('75f10418-bd08-4593-aa7d-9366edea0a57', 3)
-    print(json.dumps(article))
-
     test_article_1 = client.article.put(
         {
             'title': 'Test Article Creation',
@@ -51,14 +48,3 @@ if __name__ == '__main__':
 
     client.article.delete(test_article_1['id'])
     client.article.delete(test_article_2['id'])
-
-    article_with_a_lot_of_views = client.article.put(
-        {
-            'title': 'An article with a lot of views.',
-            'templateType': 'article',
-            'world': {
-                'id': world_id
-            }
-        }
-    )
-    print(client.article.get(article_with_a_lot_of_views['id'], 2))

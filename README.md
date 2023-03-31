@@ -1,22 +1,25 @@
-# World Anvil API Python Client
+# World Anvil API Python Client [WIP]
 
-The World Anvil API provides endpoints to interact with the World Anvil data base.
+I am currently in the process of adapting the library to the next
+version of the API. This next version is not public yet. If you wish to 
+get access please message the team to discuss it.
 
-[API Documentation](https://www.worldanvil.com/api/aragorn/documentation)
+The latest version which works with Aragorn is `0.12.1`. Use the 
+highest tag to work with Boromir.
 
+The World Anvil API provides endpoints to interact with the World Anvil database.
+
+[Aragorn API Documentation](https://www.worldanvil.com/api/aragorn/documentation)
 ## Installation
 The package is published on PYPI and can be installed with pip.
 
 `pip --install pywaclient`
 
 ## Usage
-
-This library can be used either by accessing the json data returned by the 
-api client or use the class wrapper with properties and access points.
-
-Instantiate the client:
+This is a simple example on how to use the endpoints.
 
 ```python
+import os
 from pywaclient.api import BoromirApiClient
 
 client = BoromirApiClient(
@@ -24,29 +27,23 @@ client = BoromirApiClient(
     '<link-to-your-website-or-bot-repository>', '<version>', os.environ['WA_APPLICATION_KEY'],
     os.environ['WA_AUTH_TOKEN']
 )
-```
 
-Load an article:
-```python
+# get your own user id. It is not possible to discover the user ids of other users via the API.
+authenticated_user = client.user.identity()
 
-article_metadata = client.article.get('<article-id>')
-```
+# get the references to all the worlds on your account.
+worlds = [world for world in client.user.worlds(authenticated_user['id'])]
 
-Create article model:
-```python
-from pywaclient.models.article import Article
+# get the references to all the category on the first world.
+categories = [category for category in client.world.categories(worlds[0]['id'])]
 
-article = Article(client, client.article.get('<article-id>'))
-```
+# gets a list of all the articles without a category in the first world
+articles = [article for article in client.category.articles(worlds[0]['id'], '-1')]
 
-The model is a wrapper with some convience properties for the JSON file. Not all fields can be extracted like that, but any fields without an element can be extracted
-with the property name as a dictionary accessor:
+# gets the full content of the first article
+article = client.article.get(articles[0]['id'], 2)
 
-```python
-
-identifier = article.id
-author: User = article.author
-world: World = article.world
-passcode = article['passcode']
+# gets the full content of the first category. Categories and most other resources do not have a granularity of 2.
+category = client.category.get(categories[0]['id'], 1)
 ```
 

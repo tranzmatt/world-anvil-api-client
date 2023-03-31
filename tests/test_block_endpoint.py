@@ -15,9 +15,6 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    block = client.block.get('678589', 2)
-    print(block)
-
     test_block_1 = client.block.put(
         {
             "title": "New Block",
@@ -29,6 +26,7 @@ if __name__ == '__main__':
             }
         }
     )
+    print(test_block_1)
     test_block_2 = client.block.put(
         {
             "title": "New Block",
@@ -37,10 +35,11 @@ if __name__ == '__main__':
             }
         }
     )
+    print(client.block.get(test_block_2['id'], 1))
     response_patch_block_2 = client.block.patch(
         test_block_2['id'],
         {
-            'excerpt': 'This is an excerpt for an block.'
+            'textualdata': 'This is some content for the text block.'
         }
     )
 
@@ -49,7 +48,9 @@ if __name__ == '__main__':
         2
     )
 
-    assert full_test_block_2['excerpt'] == 'This is an excerpt for an block.'
-
+    assert full_test_block_2['textualdata'] == 'This is some content for the text block.'
+    print(full_test_block_2)
     client.block.delete(test_block_1['id'])
     client.block.delete(test_block_2['id'])
+
+    client.block.delete('1203149')

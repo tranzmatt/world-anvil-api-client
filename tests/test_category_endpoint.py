@@ -23,6 +23,7 @@ if __name__ == '__main__':
             }
         }
     )
+    print(test_category_1)
     test_category_2 = client.category.put(
         {
             'title': 'Test Creation Category 2',
@@ -31,18 +32,19 @@ if __name__ == '__main__':
             }
         }
     )
+    print(test_category_2)
     response_patch_article_2 = client.category.patch(
         test_category_2['id'],
         {
             'excerpt': 'This is an excerpt for an article.'
         }
     )
-
+    print(response_patch_article_2)
     full_test_category_2 = client.category.get(
         test_category_2['id'],
         2
     )
-
+    print(full_test_category_2)
     assert full_test_category_2['excerpt'] == 'This is an excerpt for an article.'
 
     list_of_articles = client.category.articles(world_id, test_category_1['id'])

@@ -12,41 +12,42 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from init_client import client
+from init_client import client, world_id
 
 if __name__ == '__main__':
-    notebook = client.notebook.get('5b794d91-2730-4b76-aa21-dddbabdc1c58', 2)
-    print(notebook)
 
-    for s in client.notebook.note_sections(notebook['id']):
-        print(s)
-        for n in client.note_section.notes(s['id']):
-            print(n)
+    notebook = client.notebook.put(
+        {
+            'title': 'A New Notebook',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
+    value = client.notebook.get(notebook['id'], 1)
+    print(value)
 
-    for s in notebook['notesections']:
-        section = client.note_section.get(s['id'], 2)
-        print(section)
+    note_section = client.note_section.put(
+         {
+             'title': 'A new section',
+             'notebook': {
+                 'id': notebook['id']
+             }
+         }
+    )
+    print(client.note_section.get(note_section['id'], 2))
 
-        client.note.put(
-            {'title': 'A new note', 'content': 'Some content', 'notesection': {'id': section['id']}}
-        )
+    note = client.note.put(
+         {
+             'title': "A New Note",
+             'content': 'Some content',
+             'notesection': {
+                 'id': note_section['id']
+             }
+         }
+     )
+    print(client.note.get(note['id'], 2))
 
-    # client.note_section.put(
-    #     {
-    #         'title': 'A new section',
-    #         'notebook': {
-    #             'id': notebook['id']
-    #         }
-    #     }
-    #
-    # )
-
-    # value = client.notebook.put(
-    #     {
-    #         'title': "A New Notebook",
-    #         'owner': {
-    #             'id': '42eb1d6a-021b-49b4-bbbb-f7ddf6b135a4'
-    #         }
-    #     }
-    # )
-    # print(value)
+    client.note.delete(note['id'])
+    client.note_section.delete(note_section['id'])
+    client.notebook.delete(notebook['id'])

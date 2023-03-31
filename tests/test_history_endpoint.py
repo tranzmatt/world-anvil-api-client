@@ -27,15 +27,16 @@ if __name__ == '__main__':
     test_histories_2 = client.history.put(
         {
             'title': 'Test Histories Creation 2',
-            'templateType': 'histories',
+            'year': '2992',
             'world': {
-                'id': world_id}
+                'id': world_id
+            }
         }
     )
     response_patch_histories_2 = client.history.patch(
         test_histories_2['id'],
         {
-            'excerpt': 'This is an excerpt for an histories.'
+            'hour': '2001ad'
         }
     )
 
@@ -44,18 +45,7 @@ if __name__ == '__main__':
         2
     )
 
-    assert full_test_histories_2['excerpt'] == 'This is an excerpt for an histories.'
+    assert full_test_histories_2['hour'] == 2001
 
     client.history.delete(test_histories_1['id'])
     client.history.delete(test_histories_2['id'])
-
-    histories_with_a_lot_of_views = client.history.put(
-        {
-            'title': 'An histories with a lot of views.',
-            'templateType': 'histories',
-            'world': {
-                'id': world_id
-            }
-        }
-    )
-    print(client.history.get(histories_with_a_lot_of_views['id'], 2))

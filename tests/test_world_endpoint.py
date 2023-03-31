@@ -13,11 +13,17 @@
 #    limitations under the License.
 from collections import Counter
 
-from pywaclient.exceptions import UnprocessableDataProvided
 from init_client import client, user
+from pywaclient.exceptions import UnprocessableDataProvided
 
 if __name__ == '__main__':
     wbtv = 'a86b6da9-6ba2-413a-87d9-ee98cbc6d9b9'
+
+    new_world = client.world.put({
+        'title': 'A New Horizon'
+    })
+    print(new_world)
+    client.world.delete(new_world['id'])
 
     result = client.world.get(wbtv, 2)
 
@@ -68,7 +74,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.chronicle(wbtv):
+        for a in client.world.chronicles(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -78,7 +84,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.timeline(wbtv):
+        for a in client.world.timelines(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -88,7 +94,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.history(wbtv):
+        for a in client.world.histories(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -98,7 +104,7 @@ if __name__ == '__main__':
 
     counter = Counter()
     try:
-        for a in client.world.map(wbtv):
+        for a in client.world.maps(wbtv):
             counter.update([a['id']])
         print(counter)
     except UnprocessableDataProvided as err:
@@ -136,12 +142,12 @@ if __name__ == '__main__':
         print(err.error_summary)
         print(err.error_tracestack)
 
-    # counter = Counter()
-    # try:
-    #     for a in client.world.variable_collections(wbtv):
-    #         counter.update([a['id']])
-    #     print(counter)
-    # except UnprocessableDataProvided as err:
-    #     print(err.status)
-    #     print(err.error_summary)
-    #     print(err.error_tracestack)
+    counter = Counter()
+    try:
+        for a in client.world.variable_collections(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
