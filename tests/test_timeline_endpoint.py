@@ -15,25 +15,92 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
-    test_timelines_1 = client.timeline.put(
+    test_article_1 = client.article.put(
         {
-            'title': 'Test Timelines Creation',
+            'title': 'Secret Article',
+            'templateType': 'article',
+            'world': {
+                'id': world_id}
+        }
+    )
+    test_history_1 = client.history.put(
+        {
+            'title': 'Test History Creation',
+            'year': 1000,
             'world': {
                 'id': world_id
             }
+        }
+    )
+
+    # test_category_1 = client.category.put(
+    #     {
+    #         'title': 'Test Category Creation',
+    #         'world': {
+    #             'id': world_id
+    #         }
+    #     }
+    # )
+
+    test_subscriber_group_1 = client.subscriber_group.put(
+        {
+            'title': 'A Secret Subscriber Group',
+            'world': {
+                'id': world_id
+            }
+        })
+
+    test_timelines_1 = client.timeline.put(
+        {
+            'title': 'Test Timelines Creation',
+            'state': 'private',
+            'world': {
+                'id': world_id
+            },
+            'icon': 'fa-solid fa-calendar',
+            'subscribergroups': [
+                {
+                    'id': test_subscriber_group_1['id']
+                }
+            ],
+            'article': {
+                'id': test_article_1['id']
+            },
+            # 'category': {
+            #     'id': test_category_1['id']
+            # },
+            'tags': 'test,test2',
+            'histories': [
+                {
+                    'id': test_history_1['id']
+                }
+            ],
+            'description': 'Test Description',
+            'utdOffset': 0,
+            'type': 'parallel',
+            'showInToC': True,
+            'calendar': {
+                'id': '102144'
+            },
+            # 'eras': [
+            #     {
+            #         'id': '79289b23-3efb-45f8-8f69-4cb4ff6ee3b'
+            #     }
+            # ],
         }
     )
     test_timelines_2 = client.timeline.put(
         {
             'title': 'Test Timelines Creation 2',
             'world': {
-                'id': world_id}
+                'id': world_id
+            }
         }
     )
     response_patch_timelines_2 = client.timeline.patch(
         test_timelines_2['id'],
         {
-            'excerpt': 'This is an excerpt for an timelines.'
+            'title': 'Change the title'
         }
     )
 
@@ -42,18 +109,13 @@ if __name__ == '__main__':
         2
     )
 
-    assert full_test_timelines_2['excerpt'] == 'This is an excerpt for an timelines.'
+    assert full_test_timelines_2['title'] == 'Change the title'
 
     client.timeline.delete(test_timelines_1['id'])
     client.timeline.delete(test_timelines_2['id'])
 
-    timelines_with_a_lot_of_views = client.timeline.put(
-        {
-            'title': 'An timelines with a lot of views.',
-            'templateType': 'timelines',
-            'world': {
-                'id': world_id
-            }
-        }
-    )
-    print(client.timeline.get(timelines_with_a_lot_of_views['id'], 2))
+    client.article.delete(test_article_1['id'])
+    client.history.delete(test_history_1['id'])
+    # client.category.delete(test_category_1['id'])
+    client.subscriber_group.delete(test_subscriber_group_1['id'])
+
