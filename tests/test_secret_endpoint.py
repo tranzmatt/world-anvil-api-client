@@ -23,7 +23,42 @@ if __name__ == '__main__':
                 'id': world_id}
         }
     )
+    test_article_2 = client.article.put(
+        {
+            'title': 'Secret Article 2',
+            'templateType': 'article',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
 
+    test_subscriber_group_1 = client.subscriber_group.put(
+        {
+            'title': 'A Secret Subscriber Group',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
+
+    test_subscriber_group_2 = client.subscriber_group.put(
+        {
+            'title': 'A Secret Subscriber Group 2',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
+
+    test_subscriber_group_3 = client.subscriber_group.put(
+        {
+            'title': 'A Secret Subscriber Group 3',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
 
     test_secret_1 = client.secret.put(
         {
@@ -34,31 +69,75 @@ if __name__ == '__main__':
             },
             'world': {
                 'id': world_id
-            }
+            },
+            'subscribergroups': [
+                {
+                    'id': test_subscriber_group_1['id']
+                }
+            ]
         }
     )
     test_secret_2 = client.secret.put(
         {
             'title': 'Test Secret Creation 2',
             'world': {
-                'id': world_id}
+                'id': world_id
+            }
         }
     )
     response_patch_secret_2 = client.secret.patch(
         test_secret_2['id'],
         {
-            'excerpt': 'This is an excerpt for an secret.'
+            'title': 'New Title',
+            'content': 'The new content for an secret.',
+            'article': {
+                'id': test_article_1['id']
+            },
+            'subscribergroups': [
+                {
+                    'id': test_subscriber_group_2
+                }
+            ],
+            'tags': 'some,other,tags'
         }
     )
 
     full_test_secret_2 = client.secret.get(
         test_secret_2['id'],
-        2
+        1
+    )
+    assert full_test_secret_2['title'] == 'New Title'
+    assert full_test_secret_2['content'] == 'The new content for an secret.'
+    assert full_test_secret_2['tags'] == 'some,other,tags'
+    assert full_test_secret_2['article']['id'] == test_article_1['id']
+    assert full_test_secret_2['subscribergroups'][0]['id'] == test_subscriber_group_2['id']
+    assert len(full_test_secret_2['subscribergroups']) == 1
+
+    full_test_secret_2['subscribergroups'].append(
+        {
+            'id': test_subscriber_group_3['id']
+        }
+    )
+    client.secret.patch(
+        test_secret_2['id'],
+        {
+            'subscribergroups': full_test_secret_2['subscribergroups']
+        }
+    )
+    full_test_secret_2 = client.secret.get(
+        test_secret_2['id'],
+        1
     )
 
-    assert full_test_secret_2['excerpt'] == 'This is an excerpt for an secret.'
+    print(full_test_secret_2)
+    assert len(full_test_secret_2['subscribergroups']) == 2
 
     client.secret.delete(test_secret_1['id'])
     client.secret.delete(test_secret_2['id'])
 
     client.article.delete(test_article_1['id'])
+    client.article.delete(test_article_2['id'])
+
+    client.subscriber_group.delete(test_subscriber_group_1['id'])
+    client.subscriber_group.delete(test_subscriber_group_2['id'])
+    client.subscriber_group.delete(test_subscriber_group_3['id'])
