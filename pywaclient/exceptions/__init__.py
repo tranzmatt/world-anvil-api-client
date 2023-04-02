@@ -5,84 +5,66 @@ class WorldAnvilClientException(Exception):
     """Base exception to the library."""
 
 
-class NoParentCategoryException(WorldAnvilClientException):
-    """When a category does not have a parent category this exception is thrown."""
-
-
 class WorldAnvilServerException(WorldAnvilClientException):
     """Exceptions returned by the server for requests made."""
 
+    def __init__(self, status: int, message: str, path: str = None, params: Dict[str, Any] = None, content: Dict[str, Any] = None):
+        self.status = status
+        self.message = message
+        self.path = path
+        self.content = content
+        self.params = params
 
-class ConnectionException(WorldAnvilClientException):
+
+class ConnectionException(WorldAnvilServerException):
     """Was unable to connect to World Anvil for some reason."""
+
+    def __init__(self, message: str):
+        super().__init__(503, message)
 
 
 class UnexpectedStatusException(WorldAnvilServerException):
     """An unexpected status exception occurred."""
 
     def __init__(self, status: int, message: str, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = status
-        self.message = message
-        self.path = path
-        self.content = content
-        self.params = params
+        super().__init__(status, message, path, params, content)
 
 
 class InternalServerException(WorldAnvilServerException):
     """Internal Server Error in World Anvil Response."""
 
-    def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = 500
-        self.message = "Unable to process the request."
-        self.path = path
-        self.content = content
-        self.params = params
+    def __init__(self, status: int, path: str, params: Dict[str, Any], content: Dict[str, Any]):
+        super().__init__(status, 'World Anvil was unable to process this request.', path, params, content)
 
 
 class AccessForbidden(WorldAnvilServerException):
     """The user does not have permissions for the requested resources."""
 
     def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = 403
-        self.message = "No permission to access the requested resource."
-        self.path = path
-        self.content = content
-        self.params = params
+        super().__init__(403, "Permission denied.", path, params, content)
 
 
 class ResourceNotFound(WorldAnvilServerException):
     """The requested resource does not exist or was moved."""
 
     def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = 404
-        self.message = "Request resource was not found."
-        self.path = path
-        self.content = content
-        self.params = params
+        super().__init__(404, "Requested resource was not found.", path, params, content)
 
 
 class UnprocessableDataProvided(WorldAnvilServerException):
     """The request could not be processed."""
 
     def __init__(self, path: str, data: Dict[str, Any], params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = 422
-        self.path = path
-        self.content = content
-        self.params = params
         if 'status' in data:
-            self.message = data['status']
-            self.error_summary = data['error']['summary']
+            super().__init__(422, data['error']['summary'], path, params, content)
             self.error_tracestack = data['error']['traceStack']
         else:
-            self.message = data['error']
+            super().__init__(422, data['error'], path, params, content)
             self.error_tracestack = data['trace']
+
 class FailedRequest(WorldAnvilServerException):
     """Status code indicated success, but request failed."""
 
     def __init__(self, status: int, path: str, message: str, response: Dict[str, Any], params: Dict[str, Any], content: Dict[str, Any]):
-        self.status = status
-        self.path = path
-        self.message = message
+        super().__init__(status, message, path, params, content)
         self.response = response
-        self.content = content
-        self.params = params
