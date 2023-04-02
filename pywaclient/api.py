@@ -11,33 +11,25 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from pywaclient.endpoints.maps import MapEndpoint
-from pywaclient.endpoints.rpg_system import RpgSystemEndpoint
-from pywaclient.endpoints.variables import VariableEndpoint
-from pywaclient.endpoints.variable_collections import VariableCollectionEndpoint
-from pywaclient.endpoints.secrets import SecretEndpoint
-from pywaclient.endpoints.categories import CategoryEndpoint
-from pywaclient.endpoints.articles import ArticleEndpoint
-from pywaclient.endpoints.blocks import BlockEndpoint
-from pywaclient.endpoints.images import ImageEndpoint
-from pywaclient.endpoints.manuscripts import ManuscriptEndpoint
-from pywaclient.endpoints.users import UserEndpoint
-from pywaclient.endpoints.worlds import WorldEndpoint
-from pywaclient.endpoints.subscriber_groups import SubscriberGroupEndpoint
-from pywaclient.endpoints.histories import HistoryEndpoint
-from pywaclient.endpoints.timelines import TimelineEndpoint
-from pywaclient.endpoints.chronicles import ChronicleEndpoint
-from pywaclient.endpoints.canvas import CanvasEndpoint
-from pywaclient.endpoints.block_templates import BlockTemplateEndpoint
-from pywaclient.endpoints.block_template_parts import BlockTemplatePartEndpoint
-from pywaclient.endpoints.notes import NoteEndpoint
-from pywaclient.endpoints.notebooks import NotebookEndpoint
-from pywaclient.endpoints.notesections import NoteSectionEndpoint
-from pywaclient.endpoints.block_folders import BlockFolderEndpoint
-from pywaclient.endpoints.map_layers import MapLayerEndpoint
-from pywaclient.endpoints.map_marker_groups import MapMarkerGroupEndpoint
-from pywaclient.endpoints.map_markers import MapMarkerEndpoint
-from pywaclient.endpoints.map_marker_types import MapMarkerTypeEndpoint
+from pywaclient.endpoints.articles import ArticleCrudEndpoint
+from pywaclient.endpoints.block_templates import BlockTemplateCrudEndpoint
+from pywaclient.endpoints.blocks import BlockCrudEndpoint, BlockFolderCrudEndpoint
+from pywaclient.endpoints.canvas import CanvasCrudEndpoint
+from pywaclient.endpoints.categories import CategoryCrudEndpoint
+from pywaclient.endpoints.chronicles import ChronicleCrudEndpoint
+from pywaclient.endpoints.histories import HistoryCrudEndpoint
+from pywaclient.endpoints.images import ImageCrudEndpoint
+from pywaclient.endpoints.manuscripts import ManuscriptCrudEndpoint
+from pywaclient.endpoints.map_marker_types import MapMarkerTypeCrudEndpoint
+from pywaclient.endpoints.maps import MapCrudEndpoint
+from pywaclient.endpoints.notebooks import NotebookCrudEndpoint
+from pywaclient.endpoints.rpg_system import RpgSystemCrudEndpoint
+from pywaclient.endpoints.secrets import SecretCrudEndpoint
+from pywaclient.endpoints.subscriber_groups import SubscriberGroupCrudEndpoint
+from pywaclient.endpoints.timelines import TimelineCrudEndpoint
+from pywaclient.endpoints.users import UserCrudEndpoint
+from pywaclient.endpoints.variables import VariableCollectionCrudEndpoint
+from pywaclient.endpoints.worlds import WorldCrudEndpoint
 
 
 class BoromirApiClient:
@@ -58,30 +50,23 @@ class BoromirApiClient:
         self.headers_post = self.headers.copy()
         self.headers_post['Content-type'] = 'application/json'
         self.base_url = 'https://www.worldanvil.com/api/external/boromir/'
-        self.block = BlockEndpoint(self)
-        self.block_folder = BlockFolderEndpoint(self)
-        self.article = ArticleEndpoint(self)
-        self.image = ImageEndpoint(self)
-        self.manuscript = ManuscriptEndpoint(self)
-        self.user = UserEndpoint(self)
-        self.secret = SecretEndpoint(self)
-        self.world = WorldEndpoint(self)
-        self.category = CategoryEndpoint(self)
-        self.variable_collection = VariableCollectionEndpoint(self)
-        self.variable = VariableEndpoint(self)
-        self.rpg_system = RpgSystemEndpoint(self)
-        self.subscriber_group = SubscriberGroupEndpoint(self)
-        self.map = MapEndpoint(self)
-        self.map_layer = MapLayerEndpoint(self)
-        self.map_marker_group = MapMarkerGroupEndpoint(self)
-        self.map_marker = MapMarkerEndpoint(self)
-        self.map_marker_types = MapMarkerTypeEndpoint(self)
-        self.history = HistoryEndpoint(self)
-        self.timeline = TimelineEndpoint(self)
-        self.canvas = CanvasEndpoint(self)
-        self.chronicle = ChronicleEndpoint(self)
-        self.block_template = BlockTemplateEndpoint(self)
-        self.block_template_part = BlockTemplatePartEndpoint(self)
-        self.note = NoteEndpoint(self)
-        self.note_section = NoteSectionEndpoint(self)
-        self.notebook = NotebookEndpoint(self)
+        self.block = BlockCrudEndpoint(self)
+        self.block_folder = BlockFolderCrudEndpoint(self)
+        self.article = ArticleCrudEndpoint(self)
+        self.image = ImageCrudEndpoint(self)
+        self.manuscript = ManuscriptCrudEndpoint(self)
+        self.user = UserCrudEndpoint(self)
+        self.secret = SecretCrudEndpoint(self)
+        self.world = WorldCrudEndpoint(self)
+        self.category = CategoryCrudEndpoint(self)
+        self.variable_collection = VariableCollectionCrudEndpoint(self)
+        self.rpg_system = RpgSystemCrudEndpoint(self)
+        self.subscriber_group = SubscriberGroupCrudEndpoint(self)
+        self.map = MapCrudEndpoint(self)
+        self.map_marker_types = MapMarkerTypeCrudEndpoint(self)
+        self.history = HistoryCrudEndpoint(self)
+        self.timeline = TimelineCrudEndpoint(self)
+        self.canvas = CanvasCrudEndpoint(self)
+        self.chronicle = ChronicleCrudEndpoint(self)
+        self.block_template = BlockTemplateCrudEndpoint(self)
+        self.notebook = NotebookCrudEndpoint(self)

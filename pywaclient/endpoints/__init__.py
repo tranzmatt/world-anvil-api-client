@@ -21,6 +21,12 @@ from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalSer
     UnexpectedStatusException, ConnectionException, UnprocessableDataProvided, FailedRequest
 
 
+def download_binary(url: str, chunk_size: int = 8192) -> Iterable[bytes]:
+    with requests.get(url, stream=True) as r:
+        r.raise_for_status()
+        for chunk in r.iter_content(chunk_size=chunk_size):
+            yield chunk
+
 def _parse_response(path: str, response: Response, params: Dict[str, Any], content: Dict[str, Any]) -> Dict[str, Any]:
     if response.ok:
         data = response.json()
@@ -42,10 +48,11 @@ def _parse_response(path: str, response: Response, params: Dict[str, Any], conte
         raise UnexpectedStatusException(response.status_code, response.reason, path, params, content)
 
 
-class Endpoint:
+class BasicEndpoint:
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'AragornApiClient', base_path: str):
         self.client = client
+        self.path = base_path
 
     def _get_request(self, path: str, params: Dict[str, str]) -> Dict[str, Any]:
         try:
@@ -86,6 +93,7 @@ class Endpoint:
         except RequestException as err:
             raise ConnectionException(str(err))
 
+
     def _scroll_collection(self, path: str, params: Dict[str, str], collection_tag: str, parentName: str = '', parentId: str = '') -> Iterable[Dict[str, Any]]:
         limit = 50
         offset = 0
@@ -104,9 +112,42 @@ class Endpoint:
                 collection = self._post_request(path, params, content)
                 items = collection[collection_tag]
 
-    @staticmethod
-    def _download_binary(url: str, chunk_size: int = 8192) -> Iterable[bytes]:
-        with requests.get(url, stream=True) as r:
-            r.raise_for_status()
-            for chunk in r.iter_content(chunk_size=chunk_size):
-                yield chunk
+    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
+        """Retrieve the metadata of the resources. Use the granularity parameter to determine the amount of information
+        returned by the api.
+
+        :param identifier:  The id of the resource.
+        :param granularity: The granularity of the response. -1: reference only, 0: default, 1: full, 2: extended, 3: special
+        :return:            The metadata of the resource.
+        """
+        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+
+
+class CrudEndpoint(BasicEndpoint):
+
+    def __init__(self, client: 'AragornApiClient', base_path: str):
+        super().__init__(client, base_path)
+
+    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
+        """Create the resource.
+
+        :param content:     The content of the resource. Including required fields.
+        :return:            The reference of the created resource.
+        """
+        return self._put_request(self.path, content)
+
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
+        """Update the resource with the given id. The content should contain the fields that should be overwritten.
+
+        :param identifier:  The id of the resource to be updated.
+        :param content:     The fields that should be overwritten.
+        :return:            The reference of the updated resource.
+        """
+        return self._patch_request(self.path, {'id': identifier}, content)
+
+    def delete(self, identifier: str):
+        """Delete the resource with the given id.
+
+        :param identifier:  The id of the resource to be deleted.
+        """
+        self._delete_request(self.path, {'id': identifier})

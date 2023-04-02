@@ -11,34 +11,24 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, Iterable, List
+from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import BasicEndpoint
 
 
-class UserEndpoint(Endpoint):
+class UserCrudEndpoint(BasicEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
+        super().__init__(client, 'user')
         self.identity_path = 'identity'
-        self.path = 'user'
-        self.path_blocktemplates = 'user/blocktemplates'
-        self.path_worlds = 'user/worlds'
+        self.path_blocktemplates = f'{self.path}/blocktemplates'
+        self.path_worlds = f'{self.path}/worlds'
 
     def identity(self):
         """Get the user that is associated with the authentication token provided."""
         return self._get_request(self.identity_path, {})
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Retrieve a user with their identifier.
-
-        :param identifier:  The identifier of the user.
-        :param granularity: A value between -1 and 2. Determines how much metadata is returned.
-        :return:            User metadata.
-        """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
-
-    def update(self, identifier: str, content: Dict[str, Any]) -> Dict[str, str]:
+    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, str]:
         """Update (patch) the content of a user.
 
         :param identifier:  The identifier of the user.

@@ -13,60 +13,39 @@
 #    limitations under the License.
 from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class MapEndpoint(Endpoint):
+class MapLayerCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'map'
-        self.path_layers = 'map/layers'
-        self.path_groups = 'map/markergroups'
+        super().__init__(client, 'layer')
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific map.
 
-        :param identifier:  The identifier of the map.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Map metadata
+class MapMarkerGroupCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'markergroup')
+        self.path_markers = 'markergroup/markers'
+
+    def markers(self, map_maker_group_id: str) -> Iterable[Dict[str, Any]]:
+        """Iterate over all map markers in a map marker group.
         """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+        return self._scroll_collection(self.path_markers, {'id': map_maker_group_id}, 'entities')
 
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Create a new map. Required parameters for the creation of this entity are "title" and "world.id".
+class MapMarkerCrudEndpoint(CrudEndpoint):
 
-        {
-            "title": "Town Map",
-            "world": {
-                "id":"{{worldId}}"
-            }
-        }
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'marker')
 
-        :param content:     Metadata of the new map with at least he required fields.
-        :return:            Metadata of the created map with the id.
-        """
-        return self._put_request(self.path, content)
 
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of a map.
+class MapCrudEndpoint(CrudEndpoint):
 
-        :param identifier:  The id of the map to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the map.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a map.
-
-        :param identifier:  The id of the map to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'map')
+        self.path_layers = f'{self.path}/layers'
+        self.path_groups = f'{self.path}/markergroups'
+        self.marker_group = MapMarkerGroupCrudEndpoint(client)
 
     def marker_groups(self, map_id: str) -> Iterable[Dict[str, Any]]:
         """

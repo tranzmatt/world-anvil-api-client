@@ -16,7 +16,27 @@ from init_client import world_id, client
 
 if __name__ == '__main__':
 
-    manuscripts = client.world.manuscripts(world_id)
-    for manuscript in manuscripts:
-        for version in client.manuscript.versions(manuscript['id']):
-            print(version)
+    manuscript_1 = client.manuscript.put(
+        {
+            'title': 'Test Manuscript Creation',
+            'world': {
+                'id': world_id}
+
+        })
+
+    bookmark = client.manuscript.bookmark.put(
+        {
+            'title': 'Test Bookmark Creation',
+            'manuscript': {
+                'id': manuscript_1['id']
+            }
+        }
+    )
+    print(bookmark)
+
+    print(manuscript_1)
+    full_manuscript_1 = client.manuscript.get(manuscript_1['id'], 3)
+
+    print(full_manuscript_1)
+    client.manuscript.delete(manuscript_1['id'])
+    client.manuscript.bookmark.delete(bookmark['id'])

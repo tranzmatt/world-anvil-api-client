@@ -12,58 +12,14 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 from typing import Dict, Any, Iterable
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class CategoryEndpoint(Endpoint):
+class CategoryCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'category'
-        self.path_articles = 'category/articles'
-
-    def get(self, identifier: str, granularity: int) -> Dict:
-        """Get the metadata of a specific category.
-
-        :param identifier:  The identifier of the category.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Category metadata
-        """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
-
-    def put(self, content: Dict[str, Any]) -> Dict:
-        """Create a new category. Required parameters for the creation of this entity are "title" and "world".
-
-        :param content:     The content to create the category.
-        :return:            Category metadata
-        """
-        return self._put_request(self.path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of a category.
-
-        {
-            "state":"private",
-            "bookcover":{
-                "id":{{imageId}}
-            }
-        }
-
-        :param identifier:  The id of the category to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the updated category.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a category.
-
-        :param identifier:  The id of the category to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+        super().__init__(client, 'category')
+        self.path_articles = f'{self.path}/articles'
 
     def articles(self, world_id: str, category_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """

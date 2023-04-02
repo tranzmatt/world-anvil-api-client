@@ -13,52 +13,45 @@
 #    limitations under the License.
 from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
-
-class NotebookEndpoint(Endpoint):
+class NoteCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'notebook'
-        self.list_path = 'notebook/notesections'
+        super().__init__(client, 'note')
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific notebook.
 
-        :param identifier:  The identifier of the notebook.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Notebook metadata
+
+class NoteSectionCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'notesection')
+        self.note = NoteCrudEndpoint(client)
+        self.note_sections_path = f'{self.path}/notes'
+
+    def notes(self, note_section_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+        Retrieve an iterable of all the note references within one section.
 
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
+        :param note_section_id: The id of the parent note section.
+        :param complete:        Ignore the limit and offsets and return all the entities.
+        :param limit:           The number of returned references between 1 and 50.
+        :param offset:          The offset in the returned list.
+        :return:
         """
-        Create a new notebook. Required parameters for the creation of this entity is "title".
+        if complete:
+            return self._scroll_collection(self.note_sections_path, {'id': note_section_id}, 'entities')
+        assert offset >= 0
+        assert 1 <= limit <= 50
+        return self._post_request(self.note_sections_path, {'id': note_section_id}, {'limit': limit, 'offset': offset})['entities']
 
-        :param content:     Metadata of the new notebook with at least he required fields.
-        :return:            Metadata of the created notebook with the id.
-        """
-        return self._put_request(self.path, content)
 
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of a notebook.
+class NotebookCrudEndpoint(CrudEndpoint):
 
-        :param identifier:  The id of the notebook to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the notebook.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a notebook.
-
-        :param identifier:  The id of the notebook to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'notebook')
+        self.note_section = NoteSectionCrudEndpoint(client)
+        self.path_notebook_sections = f'{self.path}/notesections'
 
     def note_sections(self, notebook_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
@@ -71,7 +64,7 @@ class NotebookEndpoint(Endpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.list_path, {'id': notebook_id}, 'entities')
+            return self._scroll_collection(self.path_notebook_sections, {'id': notebook_id}, 'entities')
         assert offset >= 0
         assert 1 <= limit <= 50
-        return self._post_request(self.list_path, {'id': notebook_id}, {'limit': limit, 'offset': offset})['entities']
+        return self._post_request(self.path_notebook_sections, {'id': notebook_id}, {'limit': limit, 'offset': offset})['entities']

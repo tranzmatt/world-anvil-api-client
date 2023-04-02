@@ -12,62 +12,35 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 from typing import Dict, Any
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class BlockEndpoint(Endpoint):
+class BlockCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'block'
-        self.path_blockfolders = 'blockfolder/blocks'
+        super().__init__(client, 'block')
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific block.
+class BlockFolderCrudEndpoint(CrudEndpoint):
 
-        :param identifier:  The identifier of the block.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Block data
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'blockfolder')
+        self.path_blocks = f'{self.path}/blocks'
+        self.block = BlockCrudEndpoint(client)
+
+    def blocks(self, folder_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
+        A complete list of the statblocks within a folder.
 
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
+        :param folder_id:   This is the identifier of the parent folder. Set this to '-1' to get all statblocks without
+                            a folder.
+        :param complete:    Returns all the folders as an iterable.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
         """
-        Create a new statblock. Required parameters for the creation of this entity are "title" and "RPGSRD" (RPG system).
-
-        {
-            "title":"New Block",
-            "RPGSRD":{
-                "id":"{{RPGSRDId}}"
-            }
-        }
-
-        :param content:     Data of the new block with at least the required fields.
-        :return:            Data of the created block with the id.
-        """
-        return self._put_request(self.path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of a statblock.
-
-        {
-            "title": "Updated Block"
-        }
-
-        :param identifier:  The id of the statblock to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Data of the statblock.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a statblock.
-
-        :param identifier:  The id of the statblock to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
-
+        if complete:
+            return self._scroll_collection(self.path_blocks, {'id': folder_id}, 'entities')
+        return self._post_request(self.path_blocks,
+                                  {'id': folder_id},
+                                  {'limit': limit, 'offset': offset})['entities']
 

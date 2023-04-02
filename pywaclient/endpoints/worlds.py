@@ -14,67 +14,26 @@
 
 from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class WorldEndpoint(Endpoint):
+class WorldCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'world'
-        self.path_categories = 'world/categories'
-        self.path_block_folders = 'world/blockfolders'
-        self.path_variable_collections = 'world/variablecollections'
-        self.path_subscriber_groups = 'world/subscribergroups'
-        self.path_secrets = 'world/secrets'
-        self.path_manuscripts = 'world/manuscripts'
-        self.path_maps = 'world/maps'
-        self.path_images = 'world/images'
-        self.path_histories = 'world/histories'
-        self.path_timelines = 'world/timelines'
-        self.path_chronicles = 'world/chronicles'
-        self.path_canvases = 'world/canvases'
-        self._path_notebooks = 'world/notebooks'
-
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific world.
-
-        :param identifier:  Identifier of the world.
-        :param granularity: The level of details of the returned metadata. Is a number from -1 to 2.
-        :return:            World metadata.
-        """
-        assert -1 <= granularity <= 2
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
-
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Create a new world. Required parameters for the creation of this entity are "title".
-
-        {
-            "title": "A bright new World"
-        }
-
-        :param content:     The fields and their values with which to create the new world.
-        :return:            The entity of the new world.
-        """
-        return self._put_request(self.path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """Update (patch) the world configuration and fields.
-
-        :param identifier:  The identifier of the world.
-        :param content:     The fields and values which should be updated.
-        :return:            The world entity.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a world.
-
-        :param identifier:  The id of the world to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+        super().__init__(client, 'world')
+        self.path_categories = f'{self.path}/categories'
+        self.path_block_folders = f'{self.path}/blockfolders'
+        self.path_variable_collections = f'{self.path}/variablecollections'
+        self.path_subscriber_groups = f'{self.path}/subscribergroups'
+        self.path_secrets = f'{self.path}/secrets'
+        self.path_manuscripts = f'{self.path}/manuscripts'
+        self.path_maps = f'{self.path}/maps'
+        self.path_images = f'{self.path}/images'
+        self.path_histories = f'{self.path}/histories'
+        self.path_timelines = f'{self.path}/timelines'
+        self.path_chronicles = f'{self.path}/chronicles'
+        self.path_canvases = f'{self.path}/canvases'
+        self.path_notebooks = f'{self.path}/notebooks'
 
     def categories(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
         Dict[str, Any]]:
@@ -320,4 +279,4 @@ class WorldEndpoint(Endpoint):
         :param identifier:  The identifier of the user that the worlds should be returned from.
         :return:            An iterable of the world entities.
         """
-        return self._scroll_collection(self._path_notebooks, {'id': identifier}, 'entities')
+        return self._scroll_collection(self.path_notebooks, {'id': identifier}, 'entities')

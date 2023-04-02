@@ -13,70 +13,111 @@
 #    limitations under the License.
 from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints.manuscript_tags import ManuscriptTagEndpoint
-from pywaclient.endpoints.manuscript_labels import ManuscriptLabelEndpoint
-from pywaclient.endpoints.manuscript_bookmarks import ManuscriptBookmarkEndpoint
-from pywaclient.endpoints.manuscript_versions import ManuscriptVersionEndpoint
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class ManuscriptEndpoint(Endpoint):
+class ManuscriptBeatCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self._path = 'manuscript'
-        self.bookmark = ManuscriptBookmarkEndpoint(client)
-        self._path_bookmarks = 'manuscript_bookmarks'
-        self.tag = ManuscriptTagEndpoint(client)
+        super().__init__(client, 'manuscript_beat')
+
+
+class ManuscriptPartCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_part')
+        self._path = 'manuscript_part'
+        self.beat = ManuscriptBeatCrudEndpoint(client)
+        self.path_beats = f'{self.path}/manuscript_beats'
+
+    def beats(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the beats of a manuscript part.
+
+        :param identifier:  Identifier of the manuscript version.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self.path_beats, {'id': identifier}, 'entities')
+
+
+class ManuscriptPlotCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_plot')
+
+
+class ManuscriptStatCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_stat')
+
+
+class ManuscriptVersionCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_version')
+        self.part = ManuscriptPartCrudEndpoint(client)
+        self.path_parts = f'{self.path}/manuscript_parts'
+        self.plot = ManuscriptPlotCrudEndpoint(client)
+        self.path_plots = f'{self.path}/manuscript_plots'
+        self.stat = ManuscriptStatCrudEndpoint(client)
+        self.path_stats = f'{self.path}/manuscript_stats'
+
+    def parts(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the parts of a manuscript version.
+
+        :param identifier:  Identifier of the manuscript version.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self.path_parts, {'id': identifier}, 'entities')
+
+    def plots(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the plots of a manuscript version.
+
+        :param identifier:  Identifier of the manuscript version.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self.path_plots, {'id': identifier}, 'entities')
+
+    def stats(self, identifier: str) -> Iterable[Dict[str, Any]]:
+        """Retrieve an iterable of all the stats of a manuscript version.
+
+        :param identifier:  Identifier of the manuscript version.
+        :return:            Iterable dictionary of the entities.
+        """
+        return self._scroll_collection(self.path_stats, {'id': identifier}, 'entities')
+
+
+class ManuscriptBookmarkCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_bookmark')
+
+
+class ManuscriptTagCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_tag')
+
+
+class ManuscriptLabelCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript_label')
+
+
+class ManuscriptCrudEndpoint(CrudEndpoint):
+
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'manuscript')
+        self.bookmark = ManuscriptBookmarkCrudEndpoint(client)
+        self._path_bookmarks = f'{self.path}/manuscript_bookmarks'
+        self.tag = ManuscriptTagCrudEndpoint(client)
         self._path_tags = 'manuscript_tags'
-        self.label = ManuscriptLabelEndpoint(client)
+        self.label = ManuscriptLabelCrudEndpoint(client)
         self._path_labels = 'manuscript_labels'
-        self.version = ManuscriptVersionEndpoint(client)
+        self.version = ManuscriptVersionCrudEndpoint(client)
         self._path_versions = 'manuscript_versions'
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific manuscript.
-
-        :param identifier:  The identifier of the manuscript.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Manuscript metadata
-        """
-        return self._get_request(self._path, {'id': identifier, 'granularity': str(granularity)})
-
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Create a new manuscript. Required parameters for the creation of this entity are "title" and "world.id".
-
-        {
-            "title":"Manuscript Title",
-            "world":{
-                "id": "{{worldId}}"
-            }
-        }
-
-        :param content:     Metadata of the new manuscript with at least he required fields.
-        :return:            Metadata of the created manuscript with the id.
-        """
-        return self._put_request(self._path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of a manuscript.
-
-        :param identifier:  The id of the manuscript to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the manuscript.
-        """
-        return self._patch_request(self._path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete a manuscript.
-
-        :param identifier:  The id of the manuscript to be deleted.
-        """
-        self._delete_request(self._path, {'id': identifier})
     def bookmarks(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Retrieve an iterable of all the bookmarks on a manuscript.
 
@@ -84,6 +125,7 @@ class ManuscriptEndpoint(Endpoint):
         :return:            Iterable dictionary of the entities.
         """
         return self._scroll_collection(self._path_bookmarks, {'id': identifier}, 'entities')
+
     def labels(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Retrieve an iterable of all the labels defined in a manuscript.
 
@@ -91,6 +133,7 @@ class ManuscriptEndpoint(Endpoint):
         :return:            Iterable dictionary of the entities.
         """
         return self._scroll_collection(self._path_labels, {'id': identifier}, 'entities')
+
     def tags(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Retrieve an iterable of all the tags added to a manuscript.
 
@@ -98,6 +141,7 @@ class ManuscriptEndpoint(Endpoint):
         :return:            Iterable dictionary of the entities.
         """
         return self._scroll_collection(self._path_tags, {'id': identifier}, 'entities')
+
     def versions(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Retrieve an iterable of all the versions of a manuscript.
 

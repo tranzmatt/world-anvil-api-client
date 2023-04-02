@@ -13,63 +13,10 @@
 #    limitations under the License.
 from typing import Dict, Any
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class ArticleEndpoint(Endpoint):
+class ArticleCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'article'
-
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific article.
-
-        :param identifier:  The identifier of the article.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Article metadata
-        """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
-
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Create a new article. Required parameters for the creation of this entity are "title", "templateType" and "world".
-
-        {
-            "title":"Article Title",
-            "templateType":"article",
-            "world":{
-                "id": "{{worldId}}"
-            }
-        }
-
-        :param content:     Metadata of the new article with at least he required fields.
-        :return:            Metadata of the created article with the id.
-        """
-        return self._put_request(self.path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of an article.
-
-        {
-            "authornotes":"This is the first draft of this article.",
-            "prompt":{
-                "id":"{{promptId}}"
-            }
-        }
-
-        :param identifier:  The id of the article to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the article.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete an article.
-
-        :param identifier:  The id of the article to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+        super().__init__(client, 'article')

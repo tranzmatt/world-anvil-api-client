@@ -13,58 +13,20 @@
 #    limitations under the License.
 from typing import Dict, Any, Iterable
 
-from pywaclient.endpoints import Endpoint
+from pywaclient.endpoints import CrudEndpoint
 
 
-class BlockTemplateEndpoint(Endpoint):
+class BlockTemplatePartCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client)
-        self.path = 'blocktemplate'
-        self.list_path = 'blocktemplate/blocktemplateparts'
+        super().__init__(client, 'blocktemplatepart')
 
-    def get(self, identifier: str, granularity: int) -> Dict[str, Any]:
-        """Get the metadata of a specific block template.
+class BlockTemplateCrudEndpoint(CrudEndpoint):
 
-        :param identifier:  The identifier of the block template.
-        :param granularity: The granularity is between -1 and 2. Determines the amount of information returned by the
-                            api.
-        :return:            Block template metadata
-        """
-        return self._get_request(self.path, {'id': identifier, 'granularity': str(granularity)})
-
-    def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-
-        :param content:     Metadata of the new block template with at least he required fields.
-        :return:            Metadata of the created block template with the id.
-        """
-        return self._put_request(self.path, content)
-
-    def patch(self, identifier: str, content: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Update (patch) the content of an block template.
-
-        {
-            "authornotes":"This is the first draft of this block template.",
-            "prompt":{
-                "id":"{{promptId}}"
-            }
-        }
-
-        :param identifier:  The id of the block template to be updated.
-        :param content:     All the fields that should be updated.
-        :return:            Metadata of the block template.
-        """
-        return self._patch_request(self.path, {'id': identifier}, content)
-
-    def delete(self, identifier: str):
-        """
-        Delete an block template.
-
-        :param identifier:  The id of the block template to be deleted.
-        """
-        self._delete_request(self.path, {'id': identifier})
+    def __init__(self, client: 'AragornApiClient'):
+        super().__init__(client, 'blocktemplate')
+        self.path_block_template_parts = f'{self.path}/blocktemplateparts'
+        self.block_template_part = BlockTemplatePartCrudEndpoint(client)
 
     def block_template_parts(self, block_template_id: str, complete: bool = True, limit: int = 50,
                              offset: int = 0) -> Iterable[Dict[str, Any]]:
@@ -78,7 +40,7 @@ class BlockTemplateEndpoint(Endpoint):
         :return:                    An iterable of block templates.
         """
         if complete:
-            return self._scroll_collection(self.list_path, {'id': block_template_id }, 'entities')
-        return self._post_request(self.list_path,
+            return self._scroll_collection(self.path_block_template_parts, {'id': block_template_id}, 'entities')
+        return self._post_request(self.path_block_template_parts,
                                   {'id': block_template_id},
                                   {'limit': limit, 'offset': offset})['entities']
