@@ -12,7 +12,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 import logging
-from typing import Optional, Iterable
+from typing import Iterable
 
 from pywaclient.models.entity import Entity
 from pywaclient.models.manuscript import Manuscript

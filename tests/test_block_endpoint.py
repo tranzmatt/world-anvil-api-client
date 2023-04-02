@@ -12,7 +12,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from init_client import world_id, client
+from init_client import client
 
 if __name__ == '__main__':
     test_block_1 = client.block.put(

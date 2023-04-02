@@ -14,7 +14,6 @@
 from typing import Dict, Any
 
 from pywaclient.models.entity import Entity
-from pywaclient.exceptions import NoParentCategoryException
 
 
 class Category(Entity):
@@ -83,7 +82,7 @@ class Category(Entity):
         if self.has_parent_category:
             return Category(self._client, self._client.category.get(self._metadata['parent']['id']))
         else:
-            raise NoParentCategoryException(f"The category {self.title} has no parent category.")
+            return None
 
     @property
     def book_cover(self) -> str:

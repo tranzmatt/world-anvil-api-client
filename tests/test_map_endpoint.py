@@ -13,7 +13,7 @@
 #    limitations under the License.
 import json
 
-from init_client import client, world_id
+from init_client import client
 
 if __name__ == '__main__':
 

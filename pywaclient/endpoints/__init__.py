@@ -43,7 +43,7 @@ def _parse_response(path: str, response: Response, params: Dict[str, Any], conte
     elif response.status_code == 422:
         raise UnprocessableDataProvided(path, response.json(), params, content)
     elif response.status_code == 500:
-        raise InternalServerException(path, params, content)
+        raise InternalServerException(500, path, params, content)
     else:
         raise UnexpectedStatusException(response.status_code, response.reason, path, params, content)
 
