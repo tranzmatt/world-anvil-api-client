@@ -15,12 +15,14 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
+
     test_article_1 = client.article.put(
         {
             'title': 'Test Article Creation',
             'templateType': 'article',
             'world': {
-                'id': world_id}
+                'id': world_id
+            }
         }
     )
     test_article_2 = client.article.put(

@@ -15,6 +15,19 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
+    for history in client.world.histories(world_id):
+        print(history['title'])
+        client.history.delete(history['id'])
+
+    test_timeline_1 = client.timeline.put(
+        {
+            'title': 'Test Timeline Creation',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
+
     test_histories_1 = client.history.put(
         {
             'title': 'Test Histories Creation',
@@ -30,7 +43,12 @@ if __name__ == '__main__':
             'year': '2992',
             'world': {
                 'id': world_id
-            }
+            },
+            # 'timelines': [
+            #     {
+            #         'id': test_timeline_1['id']
+            #     }
+            #]
         }
     )
     response_patch_histories_2 = client.history.patch(
@@ -49,3 +67,7 @@ if __name__ == '__main__':
 
     client.history.delete(test_histories_1['id'])
     client.history.delete(test_histories_2['id'])
+    client.history.delete(test_timeline_1['id'])
+
+    for history in client.world.histories(world_id):
+        client.history.delete(history['id'])

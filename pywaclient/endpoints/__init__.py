@@ -30,6 +30,8 @@ def download_binary(url: str, chunk_size: int = 8192) -> Iterable[bytes]:
 def _parse_response(path: str, response: Response, params: Dict[str, Any], content: Dict[str, Any]) -> Dict[str, Any]:
     if response.ok:
         data = response.json()
+        if 'success' not in data:
+            raise UnexpectedStatusException(response.status_code, 'Response contained no success flag.', path, params, content)
         if data['success']:
             return data
         else:
