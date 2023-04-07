@@ -46,6 +46,7 @@ class MapCrudEndpoint(CrudEndpoint):
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client, 'map')
         self.path_layers = f'{self.path}/layers'
+        self.layer = MapLayerCrudEndpoint(client)
         self.path_groups = f'{self.path}/markergroups'
         self.marker_group = MapMarkerGroupCrudEndpoint(client)
 
