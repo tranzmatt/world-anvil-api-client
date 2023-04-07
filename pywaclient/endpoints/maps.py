@@ -16,16 +16,17 @@ from typing import Dict, Any, Iterable
 from pywaclient.endpoints import CrudEndpoint
 
 
-class MapLayerCrudEndpoint(CrudEndpoint):
+class MapMarkerCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client, 'layer')
+        super().__init__(client, 'marker')
 
 
 class MapMarkerGroupCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
         super().__init__(client, 'markergroup')
+        self.marker = MapMarkerCrudEndpoint(client)
         self.path_markers = 'markergroup/markers'
 
     def markers(self, map_maker_group_id: str) -> Iterable[Dict[str, Any]]:
@@ -33,10 +34,11 @@ class MapMarkerGroupCrudEndpoint(CrudEndpoint):
         """
         return self._scroll_collection(self.path_markers, {'id': map_maker_group_id}, 'entities')
 
-class MapMarkerCrudEndpoint(CrudEndpoint):
+
+class MapLayerCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'AragornApiClient'):
-        super().__init__(client, 'marker')
+        super().__init__(client, 'layer')
 
 
 class MapCrudEndpoint(CrudEndpoint):
