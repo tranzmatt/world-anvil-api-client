@@ -4,3 +4,4 @@ dist/
 build/
 pywaclient.egg-info/
 .eggs/
+.hypothesis/
