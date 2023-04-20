@@ -112,11 +112,11 @@ class ManuscriptCrudEndpoint(CrudEndpoint):
         self.bookmark = ManuscriptBookmarkCrudEndpoint(client)
         self._path_bookmarks = f'{self.path}/manuscript_bookmarks'
         self.tag = ManuscriptTagCrudEndpoint(client)
-        self._path_tags = 'manuscript_tags'
+        self._path_tags = f'{self.path}/manuscript_tags'
         self.label = ManuscriptLabelCrudEndpoint(client)
-        self._path_labels = 'manuscript_labels'
+        self._path_labels = f'{self.path}/manuscript_labels'
         self.version = ManuscriptVersionCrudEndpoint(client)
-        self._path_versions = 'manuscript_versions'
+        self._path_versions = f'{self.path}/manuscript_versions'
 
     def bookmarks(self, identifier: str) -> Iterable[Dict[str, Any]]:
         """Retrieve an iterable of all the bookmarks on a manuscript.
