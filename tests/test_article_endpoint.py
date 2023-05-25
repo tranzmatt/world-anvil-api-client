@@ -36,7 +36,8 @@ if __name__ == '__main__':
     response_patch_article_2 = client.article.patch(
         test_article_2['id'],
         {
-            'excerpt': 'This is an excerpt for an article.'
+            'excerpt': 'This is an excerpt for an article.',
+            'sidebar': 'This is a sidebar for an article.'
         }
     )
 
@@ -46,6 +47,7 @@ if __name__ == '__main__':
     )
 
     assert full_test_article_2['excerpt'] == 'This is an excerpt for an article.'
+    print(full_test_article_2)
 
     client.article.delete(test_article_1['id'])
     client.article.delete(test_article_2['id'])

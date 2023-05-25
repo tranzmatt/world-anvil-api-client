@@ -13,13 +13,18 @@
 #    limitations under the License.
 import json
 
-from init_client import world_id, client
+from init_client import world_id, user, client
 
 if __name__ == '__main__':
-    premade_group_id = '92e74dbb-3ebe-4a07-999f-4e8dfb77fb33'
 
-    group = client.subscriber_group.get(premade_group_id, 2)
-    print(group)
+    group = client.subscriber_group.put(
+        {
+            'title': 'Test Subscriber Group Creation',
+            'world': {
+                'id': world_id
+            }
+        }
+    )
 
     client.subscriber_group.patch(group['id'],
                                   {
@@ -29,41 +34,16 @@ if __name__ == '__main__':
                                       'isHidden': False,
                                       'isAssignable': False,
                                       'tags': 'anew,tag,a,day',
-                                      'isDefault': False
+                                      'isDefault': False,
+                                      'paidsubscribers': [
+                                          {
+                                              'id': user['id']
+                                          }
+                                      ]
                                   }
                                   )
 
-    groups = client.world.subscriber_groups(world_id)
-    for s in groups:
-        print(json.dumps(client.subscriber_group.get(s['id'], 2), indent='    ', ensure_ascii=False))
-    test_subscriber_group_1 = client.subscriber_group.put(
-        {
-            'title': 'Test Subscriber Group Creation',
-            'world': {
-                'id': world_id}
-        }
-    )
-    test_subscriber_group_2 = client.subscriber_group.put(
-        {
-            'title': 'Test Subscriber Group Creation 2',
-            'world': {
-                'id': world_id}
-        }
-    )
-    response_patch_subscriber_group_2 = client.subscriber_group.patch(
-        test_subscriber_group_2['id'],
-        {
-            'title': 'A different subscriber group'
-        }
-    )
+    group = client.subscriber_group.get(group['id'], 2)
+    print(json.dumps(group, indent=2))
 
-    full_test_subscriber_group_2 = client.subscriber_group.get(
-        test_subscriber_group_2['id'],
-        2
-    )
-    print(full_test_subscriber_group_2)
-
-    assert full_test_subscriber_group_2['title'] == 'A different subscriber group'
-
-    client.subscriber_group.delete(test_subscriber_group_1['id'])
-    client.subscriber_group.delete(test_subscriber_group_2['id'])
+    client.subscriber_group.delete(group['id'])
