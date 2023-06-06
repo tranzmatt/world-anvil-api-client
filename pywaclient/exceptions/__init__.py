@@ -8,9 +8,10 @@ class WorldAnvilClientException(Exception):
 class WorldAnvilServerException(WorldAnvilClientException):
     """Exceptions returned by the server for requests made."""
 
-    def __init__(self, status: int, message: str, path: str = None, params: Dict[str, Any] = None, content: Dict[str, Any] = None):
+    def __init__(self, status: int, message: str, summary: str = "", path: str = None, params: Dict[str, Any] = None, content: Dict[str, Any] = None):
         self.status = status
         self.message = message
+        self.summary = summary
         self.path = path
         self.content = content
         self.params = params
@@ -27,28 +28,28 @@ class UnexpectedStatusException(WorldAnvilServerException):
     """An unexpected status exception occurred."""
 
     def __init__(self, status: int, message: str, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        super().__init__(status, message, path, params, content)
+        super().__init__(status, message, "", path, params, content)
 
 
 class InternalServerException(WorldAnvilServerException):
     """Internal Server Error in World Anvil Response."""
 
     def __init__(self, status: int, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        super().__init__(status, 'World Anvil was unable to process this request.', path, params, content)
+        super().__init__(status, 'World Anvil was unable to process this request.', "", path, params, content)
 
 
 class AccessForbidden(WorldAnvilServerException):
     """The user does not have permissions for the requested resources."""
 
     def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        super().__init__(403, "Permission denied.", path, params, content)
+        super().__init__(403, "Permission denied.", "", path, params, content)
 
 
 class ResourceNotFound(WorldAnvilServerException):
     """The requested resource does not exist or was moved."""
 
     def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        super().__init__(404, "Requested resource was not found.", path, params, content)
+        super().__init__(404, "Requested resource was not found.", "", path, params, content)
 
 
 class UnprocessableDataProvided(WorldAnvilServerException):
@@ -56,10 +57,10 @@ class UnprocessableDataProvided(WorldAnvilServerException):
 
     def __init__(self, path: str, data: Dict[str, Any], params: Dict[str, Any], content: Dict[str, Any]):
         if 'status' in data:
-            super().__init__(422, data['error']['summary'], path, params, content)
+            super().__init__(422, "Unprocessable data provided", data['error']['summary'], path, params, content)
             self.error_tracestack = data['error']['traceStack']
         else:
-            super().__init__(422, data['error'], path, params, content)
+            super().__init__(422, "Unprocessable data provided", data['error'], path, params, content)
             self.error_tracestack = data['trace']
 
 class FailedRequest(WorldAnvilServerException):
