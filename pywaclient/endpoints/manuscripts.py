@@ -89,25 +89,25 @@ class ManuscriptVersionCrudEndpoint(CrudEndpoint):
 
 class ManuscriptBookmarkCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'manuscript_bookmark')
 
 
 class ManuscriptTagCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'manuscript_tag')
 
 
 class ManuscriptLabelCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'manuscript_label')
 
 
 class ManuscriptCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'manuscript')
         self.bookmark = ManuscriptBookmarkCrudEndpoint(client)
         self._path_bookmarks = f'{self.path}/manuscript_bookmarks'

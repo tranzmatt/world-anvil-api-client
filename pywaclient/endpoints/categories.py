@@ -17,7 +17,7 @@ from pywaclient.endpoints import CrudEndpoint
 
 class CategoryCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'category')
         self.path_articles = f'{self.path}/articles'
 

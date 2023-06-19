@@ -17,14 +17,14 @@ from pywaclient.endpoints import CrudEndpoint
 
 class NoteCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'note')
 
 
 
 class NoteSectionCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'notesection')
         self.note = NoteCrudEndpoint(client)
         self.note_sections_path = f'{self.path}/notes'
@@ -48,7 +48,7 @@ class NoteSectionCrudEndpoint(CrudEndpoint):
 
 class NotebookCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'notebook')
         self.note_section = NoteSectionCrudEndpoint(client)
         self.path_notebook_sections = f'{self.path}/notesections'

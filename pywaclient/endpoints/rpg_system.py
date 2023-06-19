@@ -18,7 +18,7 @@ from pywaclient.endpoints import BasicEndpoint
 
 class RpgSystemCrudEndpoint(BasicEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'rpgsystem')
         self.list_path = 'rpgsystems'
 

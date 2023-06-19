@@ -17,5 +17,5 @@ from pywaclient.endpoints import CrudEndpoint
 
 class ChronicleCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'chronicle')

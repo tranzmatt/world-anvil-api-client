@@ -18,7 +18,7 @@ from pywaclient.endpoints import CrudEndpoint
 
 class MapMarkerTypeCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'markertype')
         self.path_list = 'markertypes'
 

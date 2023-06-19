@@ -18,13 +18,13 @@ from pywaclient.endpoints import CrudEndpoint
 
 class MapMarkerCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'marker')
 
 
 class MapMarkerGroupCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'markergroup')
         self.marker = MapMarkerCrudEndpoint(client)
         self.path_markers = 'markergroup/markers'
@@ -37,13 +37,13 @@ class MapMarkerGroupCrudEndpoint(CrudEndpoint):
 
 class MapLayerCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'layer')
 
 
 class MapCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'map')
         self.path_layers = f'{self.path}/layers'
         self.layer = MapLayerCrudEndpoint(client)

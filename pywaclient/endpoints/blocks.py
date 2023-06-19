@@ -17,12 +17,12 @@ from pywaclient.endpoints import CrudEndpoint
 
 class BlockCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'block')
 
 class BlockFolderCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'blockfolder')
         self.path_blocks = f'{self.path}/blocks'
         self.block = BlockCrudEndpoint(client)

@@ -18,12 +18,12 @@ from pywaclient.endpoints import CrudEndpoint
 
 class BlockTemplatePartCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'blocktemplatepart')
 
 class BlockTemplateCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'blocktemplate')
         self.path_block_template_parts = f'{self.path}/blocktemplateparts'
         self.block_template_part = BlockTemplatePartCrudEndpoint(client)

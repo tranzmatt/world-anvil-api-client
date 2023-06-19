@@ -19,7 +19,7 @@ from pywaclient.endpoints import CrudEndpoint
 
 class WorldCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'world')
         self.path_categories = f'{self.path}/categories'
         self.path_block_folders = f'{self.path}/blockfolders'

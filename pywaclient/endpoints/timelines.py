@@ -19,7 +19,7 @@ from pywaclient.endpoints import CrudEndpoint
 
 class TimelineCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'timeline')
         self.path_eras = 'eras'
         self.era = EraCrudEndpoint(client)

@@ -18,13 +18,13 @@ from pywaclient.endpoints import CrudEndpoint
 
 class VariableCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'variable')
 
 
 class VariableCollectionCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'variablecollection')
         self.variable = VariableCrudEndpoint(client)
         self.path_variables = f"{self.path}/variables"

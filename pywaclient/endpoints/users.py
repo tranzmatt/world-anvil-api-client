@@ -18,7 +18,7 @@ from pywaclient.endpoints import BasicEndpoint
 
 class UserCrudEndpoint(BasicEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'user')
         self.identity_path = 'identity'
         self.path_blocktemplates = f'{self.path}/blocktemplates'

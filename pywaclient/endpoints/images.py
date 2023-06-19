@@ -18,7 +18,7 @@ from pywaclient.endpoints import CrudEndpoint, download_binary
 
 class ImageCrudEndpoint(CrudEndpoint):
 
-    def __init__(self, client: 'AragornApiClient'):
+    def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'image')
 
     def get_binary(self, identifier: str) -> Iterable[bytes]:
