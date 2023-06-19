@@ -50,6 +50,8 @@ if __name__ == '__main__':
             }
         })
 
+
+
     test_timelines_1 = client.timeline.put(
         {
             'title': 'Test Timelines Creation',
@@ -81,14 +83,22 @@ if __name__ == '__main__':
             'showInToC': True,
             'calendar': {
                 'id': '102144'
-            },
-            # 'eras': [
-            #     {
-            #         'id': '79289b23-3efb-45f8-8f69-4cb4ff6ee3b'
-            #     }
-            # ],
+            }
         }
     )
+
+    test_era = client.timeline.era.put(
+        {
+            'title': 'Test Era Creation #1',
+            'world': {
+                'id': world_id
+            },
+            'timeline': {
+                'id': test_timelines_1['id']
+            }
+        }
+    )
+    print(test_era)
     test_timelines_2 = client.timeline.put(
         {
             'title': 'Test Timelines Creation 2',
