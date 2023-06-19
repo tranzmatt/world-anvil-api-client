@@ -13,11 +13,7 @@
 #    limitations under the License.
 from typing import Dict, Any, List
 
-import requests
-from requests import RequestException
-
-from exceptions import ConnectionException
-from pywaclient.endpoints import BasicEndpoint, _parse_response
+from pywaclient.endpoints import BasicEndpoint
 
 
 class RpgSystemCrudEndpoint(BasicEndpoint):
