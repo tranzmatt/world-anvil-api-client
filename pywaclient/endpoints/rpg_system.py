@@ -11,9 +11,13 @@
 #    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
-from typing import Dict, Any, Iterable
+from typing import Dict, Any, List
 
-from pywaclient.endpoints import BasicEndpoint
+import requests
+from requests import RequestException
+
+from exceptions import ConnectionException
+from pywaclient.endpoints import BasicEndpoint, _parse_response
 
 
 class RpgSystemCrudEndpoint(BasicEndpoint):
@@ -22,7 +26,7 @@ class RpgSystemCrudEndpoint(BasicEndpoint):
         super().__init__(client, 'rpgsystem')
         self.list_path = 'rpgsystems'
 
-    def list(self) -> Iterable[Dict[str, Any]]:
-        """Iterate over all RPG systems.
+    def list(self) -> List[Dict[str, Any]]:
+        """Get a list of all the RPG Systems present on World Anvil.
         """
-        return self._scroll_collection(self.list_path, {}, 'entities')
+        return self._post_request(self.list_path, {}, {})['entities']
