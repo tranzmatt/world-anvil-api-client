@@ -1,15 +1,25 @@
 # World Anvil API Python Client [WIP]
 
-I am currently in the process of adapting the library to the next
-version of the API. This next version is not public yet. If you wish to 
-get access please message the team to discuss it.
+This wrapper client is a work in progress. It is not feature complete and the API is subject to change.
+It works with the Boromir API released by World Anvil on 26th of August 2023. I will attempt to keep this 
+client up to date with the latest version of the API. If you find any issues feel free to open an issue and 
+I will try to fix it.
 
-The latest version which works with Aragorn is `0.12.1`. Use the 
-highest tag to work with Boromir.
+
 
 The World Anvil API provides endpoints to interact with the World Anvil database.
 
+Boromir API Documentation is available at:
+[Boromir API Documentation](https://www.worldanvil.com/api/boromir/documentation)
+
+[Boromir API Swagger Documentation](https://www.worldanvil.com/api/external/boromir/swagger-documentation)
+
+The Aragorn API is deprecated and will be removed in the future. It is still available at:
+
 [Aragorn API Documentation](https://www.worldanvil.com/api/aragorn/documentation)
+
+The latest version which works with Aragorn is `0.12.1`. After that the client only works with Boromir. I will not 
+maintain the Aragorn version of the client.
 ## Installation
 The package is published on PYPI and can be installed with pip.
 
