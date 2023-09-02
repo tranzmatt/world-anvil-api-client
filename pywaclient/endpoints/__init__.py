@@ -18,7 +18,7 @@ import requests
 from requests import RequestException, Response
 
 from pywaclient.exceptions import AccessForbidden, ResourceNotFound, InternalServerException, \
-    UnexpectedStatusException, ConnectionException, UnprocessableDataProvided, FailedRequest
+    UnexpectedStatusException, ConnectionException, UnprocessableDataProvided, FailedRequest, UnauthorizedRequest
 
 
 def download_binary(url: str, chunk_size: int = 8192) -> Iterable[bytes]:
@@ -37,7 +37,7 @@ def _parse_response(path: str, response: Response, params: Dict[str, Any], conte
         else:
             raise FailedRequest(response.status_code, path, data['error'], data, params, content)
     elif response.status_code == 401:
-        raise AccessForbidden(path, params, content)
+        raise UnauthorizedRequest(path, params, content)
     elif response.status_code == 403:
         raise AccessForbidden(path, params, content)
     elif response.status_code == 404:

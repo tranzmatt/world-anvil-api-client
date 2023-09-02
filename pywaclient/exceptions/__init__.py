@@ -38,11 +38,17 @@ class InternalServerException(WorldAnvilServerException):
         super().__init__(status, 'World Anvil was unable to process this request.', "", path, params, content)
 
 
+class UnauthorizedRequest(WorldAnvilServerException):
+    """The user is not authorized to access the requested resource. This can happen if no authentication token or application key was provided or the provided token or key are not valid."""
+
+    def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
+        super().__init__(401, "Unauthorized.", "Either no authentication token or application key was provided or the provided token or key are not valid.", path, params, content)
+
 class AccessForbidden(WorldAnvilServerException):
     """The user does not have permissions for the requested resources."""
 
     def __init__(self, path: str, params: Dict[str, Any], content: Dict[str, Any]):
-        super().__init__(403, "Permission denied.", "", path, params, content)
+        super().__init__(403, "Permission denied.", "The authentication token does not allow access to the requested resource.", path, params, content)
 
 
 class ResourceNotFound(WorldAnvilServerException):
