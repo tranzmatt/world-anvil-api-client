@@ -34,7 +34,7 @@ class WorldCrudEndpoint(CrudEndpoint):
         self.path_timelines = f'{self.path}/timelines'
         self.path_chronicles = f'{self.path}/chronicles'
         self.path_canvases = f'{self.path}/canvases'
-        self.path_notebooks = f'{self.path}/notebooks'
+        self.path_blocks = f'{self.path}/blocks'
 
     def articles(self, world_id: str, category_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
@@ -293,11 +293,20 @@ class WorldCrudEndpoint(CrudEndpoint):
                                   {'id': world_id},
                                   {'limit': limit, 'offset': offset})['entities']
 
-
-    def notebooks(self, identifier: str) -> Iterable[Dict[str, Any]]:
-        """Returns a list of all worlds owned by this user.
-
-        :param identifier:  The identifier of the user that the worlds should be returned from.
-        :return:            An iterable of the world entities.
+    def blocks(self, folder_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
-        return self._scroll_collection(self.path_notebooks, {'id': identifier}, 'entities')
+        A complete list of the statblocks within a folder.
+
+        :param folder_id:   This is the identifier of the parent folder. Set this to '-1' to get all statblocks without
+                            a folder.
+        :param complete:    Returns all the folders as an iterable.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        if complete:
+            return self._scroll_collection(self.path_blocks, {'id': folder_id}, 'entities')
+        return self._post_request(self.path_blocks,
+                                  {'id': folder_id},
+                                  {'limit': limit, 'offset': offset})['entities']
+

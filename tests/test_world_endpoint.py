@@ -36,7 +36,27 @@ if __name__ == '__main__':
         print(err.error_summary)
         print(err.error_tracestack)
 
-    client.world.articles(result['id'], category_id='061b880e-0f69-4eae-8b64-954b56ae26b4')
+    counter = Counter()
+    try:
+        for a in client.world.blocks(wbtv):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+    counter = Counter()
+    try:
+        for a in client.world.articles(wbtv, category_id='061b880e-0f69-4eae-8b64-954b56ae26b4'):
+            counter.update([a['id']])
+        print(counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_summary)
+        print(err.error_tracestack)
+
+
 
     counter = Counter()
     try:
