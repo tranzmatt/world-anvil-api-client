@@ -21,6 +21,7 @@ class WorldCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'world')
+        self.path_articles = f'{self.path}/articles'
         self.path_categories = f'{self.path}/categories'
         self.path_block_folders = f'{self.path}/blockfolders'
         self.path_variable_collections = f'{self.path}/variablecollections'
@@ -34,6 +35,26 @@ class WorldCrudEndpoint(CrudEndpoint):
         self.path_chronicles = f'{self.path}/chronicles'
         self.path_canvases = f'{self.path}/canvases'
         self.path_notebooks = f'{self.path}/notebooks'
+
+    def articles(self, world_id: str, category_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+        """
+        List all articles by a world and category given, filtered with a limit of entities shown and an offset.
+
+        :param world_id:    The id of the world the articles should be returned from.
+        :param category_id: The id of the category to return the articles from. To get articles without a category set
+                            this value to -1. This does not return articles that have a parent article instead of a
+                            category.
+        :param complete     Ignore limit and offset and return all the articles as an iterable. Will fetch a new batch
+                            every 50 articles.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        if complete:
+            return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities', 'category', category_id)
+        return self._post_request(self.path_articles,
+                                  {'id': world_id},
+                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})['entities']
 
     def categories(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
         Dict[str, Any]]:
