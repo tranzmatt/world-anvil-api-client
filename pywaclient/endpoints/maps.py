@@ -49,6 +49,8 @@ class MapCrudEndpoint(CrudEndpoint):
         self.layer = MapLayerCrudEndpoint(client)
         self.path_groups = f'{self.path}/markergroups'
         self.marker_group = MapMarkerGroupCrudEndpoint(client)
+        self.path_markers = f'{self.path}/markers'
+        self.marker = MapMarkerCrudEndpoint(client)
 
     def marker_groups(self, map_id: str) -> Iterable[Dict[str, Any]]:
         """
@@ -67,3 +69,12 @@ class MapCrudEndpoint(CrudEndpoint):
         :return:            Iterable of all layers.
         """
         return self._scroll_collection(self.path_layers, {'id': map_id}, 'entities')
+
+    def markers(self, map_id: str) -> Iterable[Dict[str, Any]]:
+        """
+        List the markers of a specific map.
+
+        :param map_id:      The id of the map.
+        :return:            Iterable of all markers.
+        """
+        return self._scroll_collection(self.path_markers, {'id': map_id}, 'entities')
