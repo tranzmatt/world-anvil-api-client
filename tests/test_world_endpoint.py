@@ -44,20 +44,22 @@ if __name__ == '__main__':
         print(err.status)
         print(err.error_tracestack)
 
-    counter = Counter()
     try:
+        count = 0
         for a in client.world.articles(wbtv, category_id='061b880e-0f69-4eae-8b64-954b56ae26b4'):
-            counter.update([a['id']])
-        print("Category article: ", counter)
+            count += 1
+            print(a['title'])
+        print("Category article: ", count)
     except UnprocessableDataProvided as err:
         print(err.status)
         print(err.error_tracestack)
 
-    counter = Counter()
     try:
+        count = 0
         for a in client.world.articles(wbtv, category_id='-1'):
-            counter.update([a['id']])
-        print("Top level articles:", counter)
+            count += 1
+            print(a['title'])
+        print("Top level articles:", count)
     except UnprocessableDataProvided as err:
         print(err.status)
         print(err.error_tracestack)
@@ -66,7 +68,7 @@ if __name__ == '__main__':
     try:
         for a in client.world.articles(wbtv):
             counter.update([a['id']])
-        print("All articles", counter)
+        print("All articles", len(counter))
     except UnprocessableDataProvided as err:
         print(err.status)
         print(err.error_tracestack)
