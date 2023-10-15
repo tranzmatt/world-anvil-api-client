@@ -13,7 +13,7 @@
 #    limitations under the License.
 from collections import Counter
 
-from init_client import client, user
+from init_client import client
 from pywaclient.exceptions import UnprocessableDataProvided
 
 if __name__ == '__main__':
@@ -33,7 +33,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -43,20 +42,34 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
     try:
         for a in client.world.articles(wbtv, category_id='061b880e-0f69-4eae-8b64-954b56ae26b4'):
             counter.update([a['id']])
-        print(counter)
+        print("Category article: ", counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
+    counter = Counter()
+    try:
+        for a in client.world.articles(wbtv, category_id='-1'):
+            counter.update([a['id']])
+        print("Top level articles:", counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_tracestack)
 
+    counter = Counter()
+    try:
+        for a in client.world.articles(wbtv):
+            counter.update([a['id']])
+        print("All articles", counter)
+    except UnprocessableDataProvided as err:
+        print(err.status)
+        print(err.error_tracestack)
 
     counter = Counter()
     try:
@@ -65,7 +78,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -75,7 +87,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -85,7 +96,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -95,7 +105,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -105,7 +114,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -115,7 +123,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -125,7 +132,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -135,7 +141,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -145,7 +150,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -155,7 +159,6 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)
 
     counter = Counter()
@@ -165,5 +168,4 @@ if __name__ == '__main__':
         print(counter)
     except UnprocessableDataProvided as err:
         print(err.status)
-        print(err.error_summary)
         print(err.error_tracestack)

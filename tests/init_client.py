@@ -13,8 +13,7 @@
 #    limitations under the License.
 import os
 
-from api import BoromirApiClient
-from models.user import User
+from pywaclient.api import BoromirApiClient
 
 world_id = 'daae0a12-f3c3-4978-b571-b5313e3c1741'
 client = BoromirApiClient(
@@ -24,4 +23,4 @@ client = BoromirApiClient(
     authentication_token=os.environ.get('WA_AUTH_TOKEN'),
     version='0.1.0'
 )
-user = User(client, client.user.identity()['id'])
+user_id = client.user.identity()['id']

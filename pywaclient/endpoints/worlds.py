@@ -36,12 +36,12 @@ class WorldCrudEndpoint(CrudEndpoint):
         self.path_canvases = f'{self.path}/canvases'
         self.path_blocks = f'{self.path}/blocks'
 
-    def articles(self, world_id: str, category_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+    def articles(self, world_id: str, category_id: str = None, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
-        List all articles by a world and category given, filtered with a limit of entities shown and an offset.
+        List all articles by a world, filtered with a limit of entities shown at an offset and optionally by a category.
 
         :param world_id:    The id of the world the articles should be returned from.
-        :param category_id: The id of the category to return the articles from. To get articles without a category set
+        :param category_id: (optional) The id of the category to return the articles from. To get articles without a category set
                             this value to -1. This does not return articles that have a parent article instead of a
                             category.
         :param complete     Ignore limit and offset and return all the articles as an iterable. Will fetch a new batch
@@ -51,10 +51,16 @@ class WorldCrudEndpoint(CrudEndpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities', 'category', category_id)
-        return self._post_request(self.path_articles,
-                                  {'id': world_id},
-                                  {'limit': limit, 'offset': offset, 'category': {'id': category_id}})['entities']
+            if category_id is None:
+                return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities')
+            else:
+                return self._scroll_collection(self.path_articles, {'id': world_id}, 'entities', 'category', category_id)
+        else:
+            request_body = {'limit': limit, 'offset': offset}
+            if category_id is not None:
+                request_body['category'] = {'id': category_id}
+            return self._post_request(self.path_articles,
+                                      {'id': world_id}, request_body)['entities']
 
     def categories(self, world_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[
         Dict[str, Any]]:
