@@ -20,10 +20,27 @@ class BlockCrudEndpoint(CrudEndpoint):
     def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'block')
 
+
 class BlockFolderCrudEndpoint(CrudEndpoint):
 
     def __init__(self, client: 'BoromirApiClient'):
         super().__init__(client, 'blockfolder')
-        self.block = BlockCrudEndpoint(client)
+        self.path_blocks = 'blockfolder/blocks'
+
+    def blocks(self, block_folder_id: str, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
+        """
+        Retrieve a list of blocks which are part of a specific block.
+
+        :param block_folder_id:    The id of the world the blocks should be returned from.
+        :param complete:    Returns all the folders as an iterable.
+        :param limit:       Determines how many articles are returned. Value between 1 and 50.
+        :param offset:      Determines the offset at which articles are returned. Has to be a positive integer.
+        :return:
+        """
+        if complete:
+            return self._scroll_collection(self.path_blocks, {'id': block_folder_id}, 'entities')
+        return self._post_request(self.path_blocks,
+                                  {'id': block_folder_id},
+                                  {'limit': limit, 'offset': offset})['entities']
 
 

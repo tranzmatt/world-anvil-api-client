@@ -5,3 +5,4 @@ build/
 pywaclient.egg-info/
 .eggs/
 .hypothesis/
+tests/requests

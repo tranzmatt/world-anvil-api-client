@@ -12,7 +12,6 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 import os
-
 from pywaclient.api import BoromirApiClient
 
 world_id = 'daae0a12-f3c3-4978-b571-b5313e3c1741'

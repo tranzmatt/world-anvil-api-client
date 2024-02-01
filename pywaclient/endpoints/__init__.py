@@ -52,7 +52,7 @@ def _parse_response(path: str, response: Response, params: Dict[str, Any], conte
 
 class BasicEndpoint:
 
-    def __init__(self, client: 'AragornApiClient', base_path: str):
+    def __init__(self, client: 'BoromirApiClient', base_path: str):
         self.client = client
         self.path = base_path
 
@@ -127,7 +127,7 @@ class BasicEndpoint:
 
 class CrudEndpoint(BasicEndpoint):
 
-    def __init__(self, client: 'AragornApiClient', base_path: str):
+    def __init__(self, client: 'BoromirApiClient', base_path: str):
         super().__init__(client, base_path)
 
     def put(self, content: Dict[str, Any]) -> Dict[str, Any]:
