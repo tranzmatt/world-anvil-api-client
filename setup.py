@@ -7,8 +7,7 @@ with open('README.md', 'r') as fp:
         setup_requires=['setuptools_scm'],
         author="Jonas Waeber",
         author_email="jonaswaeber@gmail.com",
-        description="A small wrapper library around the World Anvil Aragorn API: "
-                    "https://www.worldanvil.com/api/aragorn/documentation.",
+        description="A simple wrapper client library for the World Anvil API.",
         long_description=fp.read(),
         long_description_content_type="text/markdown",
         url="https://gitlab.com/SoulLink/world-anvil-api-client",
