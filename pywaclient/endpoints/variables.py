@@ -29,12 +29,11 @@ class VariableCollectionCrudEndpoint(CrudEndpoint):
         self.variable = VariableCrudEndpoint(client)
         self.path_variables = f"{self.path}/variables"
 
-    def variables(self, world_id: str, variable_collection_id: str, complete: bool = True, limit: int = 50,
+    def variables(self, variable_collection_id: str, complete: bool = True, limit: int = 50,
                   offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
         List all variables by a category given, filtered with a limit of entities shown and an offset.
 
-        :param world_id:                The id of the world the variables should be returned from.
         :param variable_collection_id:  The id of the variable collection to return the variables from.
         :param complete                 Ignore limit and offset and return all the variables as an iterable. Will fetch a new batch
                                         every 50 variables.
@@ -43,9 +42,7 @@ class VariableCollectionCrudEndpoint(CrudEndpoint):
         :return:
         """
         if complete:
-            return self._scroll_collection(self.path_variables, {'id': world_id}, 'entities', 'variableCollection',
-                                           variable_collection_id)
+            return self._scroll_collection(self.path_variables, {'id': variable_collection_id}, 'entities')
         return self._post_request(self.path_variables,
-                                  {'id': world_id},
-                                  {'limit': limit, 'offset': offset,
-                                   'variableCollection': {'id': variable_collection_id}})['entities']
+                                  {'id': variable_collection_id},
+                                  {'limit': limit, 'offset': offset})['entities']

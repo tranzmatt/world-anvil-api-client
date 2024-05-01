@@ -15,11 +15,21 @@
 from init_client import world_id, client
 
 if __name__ == '__main__':
+    for collection in client.world.variable_collections(world_id):
+        print(collection)
+        for variable in client.variable_collection.variables(collection['id']):
+            print(variable)
+
+
+
+
     test_variableCollection_1 = client.variable_collection.put(
         {
             "title": "Variables Collection",
             "description": "All variables used in this world.",
-            "world": world_id,
+            "world": {
+                "id": world_id
+            },
             "prefix": "test-prefix",
             "state": "public"
         }
@@ -28,7 +38,9 @@ if __name__ == '__main__':
         {
             "title": "Variables Collection 2",
             "description": "All variables used in this world.",
-            "world": world_id,
+            "world": {
+                "id": world_id
+            },
             "prefix": "test-prefix-2",
             "state": "public"
         }
@@ -62,5 +74,5 @@ if __name__ == '__main__':
     for x in client.variable_collection.variables(world_id, test_variableCollection_1['id']):
         print(x)
 
-    # client.variableCollection.delete(test_variableCollection_1['id'])
+    client.variableCollection.delete(test_variableCollection_1['id'])
     client.variable_collection.delete(test_variableCollection_2['id'])
