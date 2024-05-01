@@ -23,7 +23,6 @@ class UserCrudEndpoint(BasicEndpoint):
         self.identity_path = 'identity'
         self.path_blocktemplates = f'{self.path}/blocktemplates'
         self.path_worlds = f'{self.path}/worlds'
-        self.path_notebooks = f'{self.path}/notebooks'
 
     def identity(self):
         """Get the user that is associated with the authentication token provided."""
@@ -53,11 +52,3 @@ class UserCrudEndpoint(BasicEndpoint):
         :return:            An iterable of the world entities.
         """
         return self._scroll_collection(self.path_worlds, {'id': identifier}, 'entities')
-
-    def notebooks(self, identifier: str) -> Iterable[Dict[str, Any]]:
-        """Returns a list of all worlds owned by this user.
-
-        :param identifier:  The identifier of the user that the worlds should be returned from.
-        :return:            An iterable of the world entities.
-        """
-        return self._scroll_collection(self.path_notebooks, {'id': identifier}, 'entities')

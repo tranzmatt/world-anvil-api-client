@@ -17,7 +17,9 @@ from init_client import world_id, client
 if __name__ == '__main__':
     for collection in client.world.variable_collections(world_id):
         print(collection)
+        client.variable_collection.get(collection['id'], 2)
         for variable in client.variable_collection.variables(collection['id']):
+            client.variable_collection.variable.get(variable['id'], 2)
             print(variable)
 
 

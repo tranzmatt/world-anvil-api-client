@@ -12,10 +12,24 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from init_client import client, world_id
+from init_client import client, world_id, user_id
 
 if __name__ == '__main__':
 
+    for notebook in client.world.notebooks(user_id):
+        notebook = client.notebook.get(notebook['id'], 1)
+        print(notebook)
+        if 'notesections' in notebook:
+            for note_section in notebook['notesections']:
+                note_section = client.notebook.note_section.get(note_section['id'], 1)
+                print(note_section)
+                if 'notes' in note_section:
+                    for note in note_section['notes']:
+                        note = client.notebook.note_section.note.get(note['id'], 1)
+                        print(note)
+
+
+    print("extracted")
     notebook = client.notebook.put(
         {
             'title': 'A New Notebook',
@@ -27,7 +41,7 @@ if __name__ == '__main__':
     value = client.notebook.get(notebook['id'], 1)
     print(value)
 
-    note_section = client.note_section.put(
+    note_section = client.notebook.note_section.put(
          {
              'title': 'A new section',
              'notebook': {
@@ -35,9 +49,9 @@ if __name__ == '__main__':
              }
          }
     )
-    print(client.note_section.get(note_section['id'], 2))
+    print(client.notebook.note_section.get(note_section['id'], 2))
 
-    note = client.note.put(
+    note = client.notebook.note_section.note.put(
          {
              'title': "A New Note",
              'content': 'Some content',
@@ -46,8 +60,8 @@ if __name__ == '__main__':
              }
          }
      )
-    print(client.note.get(note['id'], 2))
+    print(client.notebook.note_section.note.get(note['id'], 2))
 
-    client.note.delete(note['id'])
-    client.note_section.delete(note_section['id'])
+    client.notebook.note_section.note.delete(note['id'])
+    client.notebook.note_section.delete(note_section['id'])
     client.notebook.delete(notebook['id'])
