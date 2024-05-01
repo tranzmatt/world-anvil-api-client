@@ -70,6 +70,20 @@ article = client.article.get(articles[0]['id'], 2)
 
 # gets the full content of the first category. Categories and most other resources do not have a granularity of 2.
 category = client.category.get(categories[0]['id'], 1)
+
+# change the title of category
+category = client.category.patch(category['id'], {
+    'title': 'A New title'
+})
+
+# create a new category
+new_category = client.category.put({
+    'title': 'A New Category',
+    'state': 'private',
+    'world': {
+        'id': worlds[0]['id']
+    }
+})
 ```
 
 ## Endpoints
