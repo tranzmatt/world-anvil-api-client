@@ -16,20 +16,9 @@ from init_client import client, world_id, user_id
 
 if __name__ == '__main__':
 
-    for notebook in client.world.notebooks(user_id):
-        notebook = client.notebook.get(notebook['id'], 1)
-        print(notebook)
-        if 'notesections' in notebook:
-            for note_section in notebook['notesections']:
-                note_section = client.notebook.note_section.get(note_section['id'], 1)
-                print(note_section)
-                if 'notes' in note_section:
-                    for note in note_section['notes']:
-                        note = client.notebook.note_section.note.get(note['id'], 1)
-                        print(note)
+    for n in client.user.notebooks(user_id):
+        print(n)
 
-
-    print("extracted")
     notebook = client.notebook.put(
         {
             'title': 'A New Notebook',

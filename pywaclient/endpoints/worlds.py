@@ -35,7 +35,6 @@ class WorldCrudEndpoint(CrudEndpoint):
         self.path_chronicles = f'{self.path}/chronicles'
         self.path_canvases = f'{self.path}/canvases'
         self.path_blocks = f'{self.path}/blocks'
-        self.path_notebooks = f'{self.path}/notebooks'
 
     def articles(self, world_id: str, category_id: str = None, complete: bool = True, limit: int = 50, offset: int = 0) -> Iterable[Dict[str, Any]]:
         """
@@ -299,11 +298,3 @@ class WorldCrudEndpoint(CrudEndpoint):
         return self._post_request(self.path_canvases,
                                   {'id': world_id},
                                   {'limit': limit, 'offset': offset})['entities']
-
-    def notebooks(self, identifier: str) -> Iterable[Dict[str, Any]]:
-        """Returns a list of all worlds owned by this user.
-
-        :param identifier:  The identifier of the user that the worlds should be returned from.
-        :return:            An iterable of the world entities.
-        """
-        return self._scroll_collection(self.path_notebooks, {'id': identifier}, 'entities')

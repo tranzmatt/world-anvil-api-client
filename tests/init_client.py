@@ -18,8 +18,8 @@ world_id = 'daae0a12-f3c3-4978-b571-b5313e3c1741'
 client = BoromirApiClient(
     name='TEST APPLICATION',
     url='https://gitlab.com/SoulLink/world-anvil-api-client',
-    application_key=os.environ.get('WA_APPLICATION_KEY'),
-    authentication_token=os.environ.get('WA_AUTH_TOKEN'),
+    application_key=os.environ.get('APPLICATION_KEY'),
+    authentication_token=os.environ.get('AUTHENTICATION_TOKEN'),
     version='0.1.0'
 )
 user_id = client.user.identity()['id']
