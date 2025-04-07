@@ -63,7 +63,7 @@ worlds = [world for world in client.user.worlds(authenticated_user['id'])]
 categories = [category for category in client.world.categories(worlds[0]['id'])]
 
 # gets a list of all the articles without a category in the first world
-articles = [article for article in client.category.articles(worlds[0]['id'], '-1')]
+articles = [article for article in client.world.articles(worlds[0]['id'], '-1')]
 
 # gets the full content of the first article
 article = client.article.get(articles[0]['id'], 2)
